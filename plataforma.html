@@ -3,41 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flujo CO₂ Altiplano</title>
+<title>Flujo CO₂ Altiplano — Plataforma de campo | Zykon LLC</title>
+<meta name="description" content="Consola de monitoreo, cierres de cámara y calibración barométrica para Flujo CO₂ Altiplano (Zykon LLC).">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0D6877">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%230D6877'/%3E%3Cpath d='M9 10h15L10 24h15' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://jkwbkunucjcbschditzn.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: consola de instrumento de campo. Riel de navegación a la izquierda, barra de estado del nodo arriba,
-   lectura principal (crudo → compensado) como pieza memorable; el resto, sobrio y denso.
-   Neutros minerales fríos (salar), acento azul-verde (lago). Gráficas con la paleta categórica validada. */
 :root {
   --page: #ECF0F1;
   --surface: #FAFCFC;
   --surface-2: #F1F5F6;
   --ink: #13212A;
   --ink-2: #4A5961;
-  --muted: #74838A;
+  --muted: #58676F;
   --line: #D3DCDF;
-  --line-strong: #AFBDC2;
+  --line-strong: #6E7F86;
   --accent: #0D6877;
   --accent-ink: #FFFFFF;
   --accent-wash: #DAECEF;
   --s1: #2a78d6;
   --s2: #eb6834;
-  --s3: #1baf7a;
-  --seq1: #b7d3f6;
-  --seq2: #6da7ec;
-  --seq3: #2a78d6;
-  --seq4: #1c5cab;
-  --seq5: #0d366b;
+  --s3: #128A60;
+  --seq1: #3B6FA8;
+  --seq2: #285A94;
+  --seq3: #1D4B82;
+  --seq4: #143A6B;
+  --seq5: #0B264A;
   --good: #0ca30c;
   --good-ink: #006300;
   --warn: #fab219;
   --warn-ink: #7A5200;
-  --crit: #d03b3b;
+  --crit: #B82D2D;
   --grid: #E2E9EB;
-  --axis: #B5C2C7;
+  --axis: #7B8B91;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r-panel: 10px;
@@ -51,24 +55,25 @@
     --surface-2: #1A242A;
     --ink: #E5ECEF;
     --ink-2: #A6B4BA;
-    --muted: #7F8E95;
+    --muted: #8E9EA5;
     --line: #26343B;
-    --line-strong: #3C4D55;
+    --line-strong: #6D818B;
     --accent: #4FB2C1;
     --accent-ink: #05262B;
     --accent-wash: #12333A;
-    --s1: #3987e5;
-    --s2: #d95926;
-    --s3: #199e70;
-    --seq1: #184f95;
-    --seq2: #256abf;
-    --seq3: #3987e5;
-    --seq4: #6da7ec;
-    --seq5: #b7d3f6;
+    --s1: #4B96F0;
+    --s2: #E56A39;
+    --s3: #22B07E;
+    --seq1: #4A83C9;
+    --seq2: #5E97DC;
+    --seq3: #74AAEB;
+    --seq4: #93C0F4;
+    --seq5: #B7D3F6;
     --good-ink: #2fc22f;
     --warn-ink: #fab219;
+    --crit: #F27474;
     --grid: #202C32;
-    --axis: #3A4A51;
+    --axis: #52646D;
     color-scheme: dark;
   }
 }
@@ -78,24 +83,25 @@
   --surface-2: #1A242A;
   --ink: #E5ECEF;
   --ink-2: #A6B4BA;
-  --muted: #7F8E95;
+  --muted: #8E9EA5;
   --line: #26343B;
-  --line-strong: #3C4D55;
+  --line-strong: #6D818B;
   --accent: #4FB2C1;
   --accent-ink: #05262B;
   --accent-wash: #12333A;
-  --s1: #3987e5;
-  --s2: #d95926;
-  --s3: #199e70;
-  --seq1: #184f95;
-  --seq2: #256abf;
-  --seq3: #3987e5;
-  --seq4: #6da7ec;
-  --seq5: #b7d3f6;
+  --s1: #4B96F0;
+  --s2: #E56A39;
+  --s3: #22B07E;
+  --seq1: #4A83C9;
+  --seq2: #5E97DC;
+  --seq3: #74AAEB;
+  --seq4: #93C0F4;
+  --seq5: #B7D3F6;
   --good-ink: #2fc22f;
   --warn-ink: #fab219;
+  --crit: #F27474;
   --grid: #202C32;
-  --axis: #3A4A51;
+  --axis: #52646D;
   color-scheme: dark;
 }
 
@@ -119,38 +125,51 @@ p { margin: 0; }
 small, .small { font-size: 13px; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { position: fixed; left: 12px; top: 10px; z-index: 60; background: var(--surface); color: var(--ink); padding: 9px 14px; border: 2px solid var(--accent); border-radius: var(--r-ctl); text-decoration: none; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* ---------- Controles */
 button, select, input, textarea { font: inherit; color: inherit; }
 .btn {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 8px 14px; border-radius: var(--r-ctl);
-  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink);
   cursor: pointer; font-weight: 500; font-size: 14px; white-space: nowrap; text-decoration: none;
 }
 .btn:hover { background: var(--surface-2); }
-.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn[disabled] { opacity: .6; border-style: dashed; background: var(--surface-2); cursor: not-allowed; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
 .btn-danger { border-color: var(--crit); color: var(--crit); }
-.btn-sm { padding: 5px 10px; font-size: 13px; }
+.btn-sm { padding: 5px 10px; font-size: 13px; min-height: 32px; }
+.row-btn {
+  background: transparent; border: 0; color: var(--accent); font: inherit; font-weight: 600;
+  cursor: pointer; padding: 4px 6px; border-radius: 4px; text-decoration: underline; min-height: 32px;
+}
+.row-btn:hover { background: var(--accent-wash); }
 .field { display: grid; gap: 4px; }
-.field label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.field label, .field-lbl { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.req-mark { color: var(--crit); font-weight: 700; margin-left: 2px; }
 .field input, .field select, .field textarea, select.inline {
-  padding: 7px 10px; border-radius: var(--r-ctl); border: 1px solid var(--line-strong);
+  padding: 7px 10px; border-radius: var(--r-ctl); border: 1.5px solid var(--line-strong);
   background: var(--surface); min-width: 0;
 }
+.field input[aria-invalid="true"] { border-color: var(--crit); border-width: 2px; }
 .field textarea { resize: vertical; }
-.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-ctl); overflow: hidden; }
+.seg { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: var(--r-ctl); }
 .seg button { border: 0; background: var(--surface); padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.seg button:first-child { border-radius: calc(var(--r-ctl) - 2px) 0 0 calc(var(--r-ctl) - 2px); }
+.seg button:last-child { border-radius: 0 calc(var(--r-ctl) - 2px) calc(var(--r-ctl) - 2px) 0; }
 .seg button + button { border-left: 1px solid var(--line-strong); }
 .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
-.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; }
+.seg button:focus-visible { position: relative; z-index: 1; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; min-height: 44px; }
 .switch input { width: 34px; height: 20px; appearance: none; border-radius: 20px; background: var(--line-strong); position: relative; cursor: pointer; margin: 0; flex: none; }
-.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .15s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: transform .15s; transform: translateX(0); }
 .switch input:checked { background: var(--accent); }
-.switch input:checked::after { left: 17px; }
+.switch input:checked::after { transform: translateX(14px); }
 
 /* ---------- Pills de estado (siempre con texto) */
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 500; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
@@ -160,23 +179,32 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .pill.crit .dot { background: var(--crit); }
 .pill.accent { background: var(--accent-wash); border-color: transparent; color: var(--ink); }
 
+/* ---------- Alertas persistentes */
+.alert-banner {
+  display: none; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-ctl);
+  border: 1.5px solid var(--crit); background: var(--surface); color: var(--crit); font-weight: 500;
+}
+.alert-banner.on { display: flex; }
+
 /* ---------- Login */
 .login { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .login-side { padding: 56px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: var(--surface); border-right: 1px solid var(--line); }
 .login-side .brand-big { font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1.02; letter-spacing: -0.02em; }
 .login-side .lede { max-width: 46ch; color: var(--ink-2); font-size: 16px; margin-top: 14px; }
 .altimetro { display: grid; gap: 8px; max-width: 420px; }
-.altimetro .bar { height: 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.altimetro .bar { height: 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line-strong); position: relative; overflow: hidden; }
 .altimetro .bar span { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
 .login-main { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 560px; }
-.role-card { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; text-align: left; padding: 18px 18px; border-radius: var(--r-panel); border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; width: 100%; }
+.login-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.role-card { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; text-align: left; padding: 18px 18px; border-radius: var(--r-panel); border: 1.5px solid var(--line-strong); background: var(--surface); cursor: pointer; width: 100%; }
 .role-card:hover { border-color: var(--accent); }
 .role-card strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
 .role-card p { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; }
 .role-card .go { color: var(--accent); font-weight: 600; font-size: 14px; }
-.login-form { display: grid; gap: 14px; max-width: 380px; padding: 22px; border-radius: var(--r-panel); border: 1px solid var(--line-strong); background: var(--surface); }
+.login-form { display: grid; gap: 14px; max-width: 380px; padding: 22px; border-radius: var(--r-panel); border: 1.5px solid var(--line-strong); background: var(--surface); }
 .login-form .btn { justify-self: start; min-width: 140px; }
-.error-msg { min-height: 1.4em; font-size: 14px; color: var(--crit); }
+.error-msg { min-height: 1.4em; font-size: 14px; color: var(--crit); font-weight: 500; }
 .error-msg:empty { min-height: 0; }
 
 /* ---------- Shell */
@@ -192,9 +220,9 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .nav svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .nav .sep { height: 1px; background: var(--line); margin: 8px 6px; }
 .rail-foot { margin-top: auto; padding: 0 8px; font-size: 12.5px; color: var(--muted); }
-.topbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.topbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .topbar .grow { flex: 1; }
-.topbar .who { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.topbar .who { display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; }
 .main { overflow-y: auto; padding: 22px 24px 48px; }
 .view { max-width: 1280px; display: grid; gap: 18px; }
 .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -214,11 +242,11 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .readout { display: grid; gap: 16px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 18px; }
 .readout .state { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .co2-big { font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.co2-big small { font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: 6px; }
+.co2-big small { font-family: var(--font-body); font-size: 20px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); margin-left: 6px; }
 .co2-chain { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 2px 10px; font-size: 14px; color: var(--ink-2); }
 .co2-chain .v { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; text-align: right; }
 .pbar { display: grid; gap: 6px; }
-.pbar .track { position: relative; height: 12px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+.pbar .track { position: relative; height: 12px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line-strong); }
 .pbar .fill { position: absolute; inset: 0 auto 0 0; background: var(--s3); border-radius: 2px 0 0 2px; }
 .pbar .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink-2); right: -1px; }
 .pbar .labels { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
@@ -227,12 +255,13 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-th { font-weight: 600; color: var(--ink-2); font-size: 13px; background: var(--surface); position: sticky; top: 0; }
+th { font-weight: 600; color: var(--ink-2); font-size: 13px; background: var(--surface); }
 td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr.click { cursor: pointer; }
 tbody tr.click:hover { background: var(--surface-2); }
-tbody tr[aria-selected="true"] { background: var(--accent-wash); }
+tbody tr.sel { background: var(--accent-wash); }
 table.wrap-first td:first-child { white-space: normal; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
 .kv div { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); display: grid; gap: 1px; }
 .kv dt { font-size: 12.5px; color: var(--muted); }
@@ -262,61 +291,107 @@ table.wrap-first td:first-child { white-space: normal; }
 /* ---------- Mapa */
 .map-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 18px; }
 .map-svg { width: 100%; height: auto; display: block; background: var(--surface-2); border-radius: 8px; }
+.pt { cursor: pointer; }
+.pt:focus-visible circle.vis { stroke: var(--accent); stroke-width: 3; }
 .legend-ramp { display: flex; gap: 0; align-items: stretch; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .legend-ramp span { flex: 1; height: 10px; }
 .legend-ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- Tooltip y toasts */
-.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.12); display: none; max-width: 260px; }
+.tip { position: fixed; left: 0; top: 0; z-index: 30; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 18px rgba(0,0,0,.16); display: none; max-width: 260px; }
 .toasts { position: fixed; right: 18px; bottom: 18px; display: grid; gap: 8px; z-index: 40; }
 .toast { background: var(--ink); color: var(--surface); padding: 10px 14px; border-radius: 8px; font-size: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.18); max-width: 360px; }
 .empty { padding: 28px; text-align: center; color: var(--muted); }
-textarea.csv { width: 100%; min-height: 260px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 10px; border-radius: var(--r-ctl); border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); white-space: pre; }
+textarea.csv { width: 100%; min-height: 260px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 10px; border-radius: var(--r-ctl); border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--ink); white-space: pre; }
+.noscript-msg { margin: 24px; padding: 16px; border: 1.5px solid var(--crit); border-radius: 8px; background: var(--surface); color: var(--ink); }
 
 /* ---------- Responsivo */
 @media (max-width: 1100px) {
   .grid-hero, .running, .map-wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
+  html, body, #app, .shell { height: auto; min-height: 100%; }
   .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
   .rail { grid-row: auto; flex-direction: row; align-items: center; padding: 8px 12px; gap: 12px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .brand span, .rail-foot, .nav .sep { display: none; }
   .nav { display: flex; gap: 4px; }
   .nav a { border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
   .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+  .main { overflow-y: visible; padding: 18px 16px 40px; }
   .grid-2, .stepper { grid-template-columns: minmax(0, 1fr); }
   .login { grid-template-columns: minmax(0, 1fr); }
   .login-side, .login-main { padding: 32px 20px; }
-  .main { padding: 18px 16px 40px; }
   .topbar { padding: 8px 16px; }
   .co2-big { font-size: 52px; }
+}
+@media (pointer: coarse) {
+  .btn, .btn-sm, .seg button, .nav a, .row-btn, .field input, .field select { min-height: 44px; }
 }
 </style>
 </head>
 <body>
 <div id="app"></div>
+<noscript><p class="noscript-msg">Flujo CO₂ Altiplano requiere JavaScript para cargar la telemetría, las gráficas y la consola.</p></noscript>
 <div class="tip" id="tip" role="tooltip"></div>
-<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="./lib/physics.js"></script>
+<script src="./lib/core.js"></script>
 <script>
 (() => {
 'use strict';
 
+const {
+  R, P0, T0, isFiniteNum, clamp, mean, sd, sampleSd, geometria,
+  corregir, regresion, calcularFlujo, qcAuto, ajusteN,
+} = globalThis.ZykonPhysics;
+const {
+  esc, parseTs, isoUTC, mmss, haceTexto, buildClosureIntervals,
+  csvLecturas, csvCierres, rampa,
+} = globalThis.ZykonCore;
+
 /* =====================================================================
-   0. CONFIGURACIÓN
-   Deja SUPABASE_URL vacío para usar el modo demostración (datos simulados).
-   Para datos reales: Supabase → Project Settings → API Keys.
-   La publishable key es segura en una página web; la secret key NUNCA va aquí.
+   0. CONFIGURACIÓN Y CARGA DIFERIDA
    ===================================================================== */
 const CONFIG = {
-  SUPABASE_URL: 'https://jkwbkunucjcbschditzn.supabase.co',          // p. ej. 'https://abcdefghijklm.supabase.co'
-  SUPABASE_KEY: 'sb_publishable_w0nAidHkIIjECU34fbwiQQ_7H2IC9gR',          // p. ej. 'sb_publishable_...'
-  DEVICE_ID: 'nodo-01',      // el mismo id que registraste con registrar_nodo()
+  SUPABASE_URL: 'https://jkwbkunucjcbschditzn.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_w0nAidHkIIjECU34fbwiQQ_7H2IC9gR',
+  DEVICE_ID: 'nodo-01',
 };
+const CHART_JS = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js';
-/** Modo demostración forzado: lo usa la web de Zykon al abrir la plataforma embebida (?demo=1). */
-const DEMO_FORZADO = window.name === 'zykon-demo' || /[?&]demo(=|&|$)/.test(location.search);
+const QS = new URLSearchParams(location.search);
+const DEMO_FORZADO = QS.has('demo');
+
+let themePref = QS.get('theme') === 'light' || QS.get('theme') === 'dark' ? QS.get('theme') : '';
+if (!themePref) {
+  try { const th = localStorage.getItem('zykon-theme'); if (th === 'light' || th === 'dark') themePref = th; } catch (e) { /* sandbox */ }
+}
+const effectiveTheme = () => themePref || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+const THEME = {};
+const TOKEN_KEYS = ['--font-body', '--ink', '--ink-2', '--muted', '--surface', '--surface-2', '--line-strong', '--grid', '--axis', '--accent', '--s1', '--s2', '--s3'];
+function refreshTheme() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of TOKEN_KEYS) THEME[k] = cs.getPropertyValue(k).trim();
+}
+const tok = name => THEME[name] || '';
+
+function applyTheme(next, persist = true) {
+  themePref = next;
+  if (next === 'light' || next === 'dark') document.documentElement.setAttribute('data-theme', next);
+  else document.documentElement.removeAttribute('data-theme');
+  if (persist) {
+    try { if (next) localStorage.setItem('zykon-theme', next); else localStorage.removeItem('zykon-theme'); } catch (e) { /* sandbox */ }
+  }
+  refreshTheme();
+  const btn = $('#theme-btn');
+  if (btn) {
+    const eff = effectiveTheme();
+    btn.textContent = eff === 'dark' ? 'Tema claro' : 'Tema oscuro';
+    btn.setAttribute('aria-label', eff === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+  }
+}
 
 /* =====================================================================
    1. UTILIDADES
@@ -325,149 +400,121 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const NF = {};
 function fmt(x, d = 1) {
-  if (x == null || !isFinite(x)) return '—';
+  if (!isFiniteNum(x)) return '—';
   if (!NF[d]) NF[d] = new Intl.NumberFormat('es-BO', { minimumFractionDigits: d, maximumFractionDigits: d });
   return NF[d].format(x);
 }
-function fmtSigned(x, d = 1) { if (x == null || !isFinite(x)) return '—'; return (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d); }
-const fin = v => (v == null || !isFinite(v)) ? null : v;
+function fmtSigned(x, d = 1) {
+  if (!isFiniteNum(x)) return '—';
+  return (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d);
+}
+const fin = v => isFiniteNum(v) ? v : null;
+const num = v => (v == null || v === '') ? null : (Number.isFinite(Number(v)) ? Number(v) : null);
+const int = v => { const x = num(v); return x == null ? null : Math.trunc(x); };
 const pad = n => String(n).padStart(2, '0');
-const TZ_H = -4; // Bolivia, UTC−4
+const TZ_H = -4;
 function lp(ms) { const d = new Date(ms + TZ_H * 3600e3); return { y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() }; }
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const hhmm = ms => { const p = lp(ms); return `${pad(p.h)}:${pad(p.mi)}`; };
 const hhmmss = ms => { const p = lp(ms); return `${pad(p.h)}:${pad(p.mi)}:${pad(p.s)}`; };
 const fecha = ms => { const p = lp(ms); return `${p.d} ${MESES[p.mo]}`; };
-const fechaHora = ms => `${fecha(ms)}, ${hhmm(ms)}`;
-const isoUTC = ms => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
-const mmss = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
-function haceTexto(s) { if (s < 90) return `${Math.round(s)} s`; if (s < 5400) return `${Math.round(s / 60)} min`; if (s < 172800) return `${Math.round(s / 3600)} h`; return `${Math.round(s / 86400)} días`; }
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const mean = a => a.reduce((s, v) => s + v, 0) / (a.length || 1);
-const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+const fechaHora = ms => isFiniteNum(ms) ? `${fecha(ms)}, ${hhmm(ms)}` : '—';
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function gaussOf(rng) { return () => { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }; }
-/** Convierte una marca de tiempo de Postgres o ISO a milisegundos */
-function parseTs(v) {
-  if (v == null) return null; if (typeof v === 'number') return v;
-  let t = String(v).trim().replace(' ', 'T'); if (/[+-]\d\d$/.test(t)) t += ':00';
-  const ms = Date.parse(t); return isNaN(ms) ? Date.parse(v) : ms;
+function cargarScript(src) {
+  return new Promise((ok, mal) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.crossOrigin = 'anonymous';
+    s.referrerPolicy = 'no-referrer';
+    s.onload = ok;
+    s.onerror = () => mal(new Error('No se pudo cargar una dependencia externa. Revisa la conexión y recarga la página.'));
+    document.head.appendChild(s);
+  });
 }
-function cargarScript(src) { return new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => mal(new Error('No se pudo cargar ' + src)); document.head.appendChild(s); }); }
+let chartPromise = null;
+function ensureChart() {
+  if (window.Chart) {
+    Chart.defaults.font.family = tok('--font-body') || 'system-ui';
+    return Promise.resolve();
+  }
+  if (!chartPromise) {
+    chartPromise = cargarScript(CHART_JS).then(() => {
+      Chart.defaults.font.family = tok('--font-body') || 'system-ui';
+    }).catch(e => { chartPromise = null; throw e; });
+  }
+  return chartPromise;
+}
 function guardarLocal(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
 function leerLocal(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 
 /* =====================================================================
-   2. FÍSICA Y ALGORITMOS
+   2. QC Y CONVERSIÓN ENTRE BASE DE DATOS Y APP
    ===================================================================== */
-const R = 8.314462618;   // J mol⁻¹ K⁻¹
-const P0 = 1013.25;      // hPa, referencia de fábrica del NDIR
-const T0 = 298.15;       // K
-
-/** Geometría de la cámara: A en m², V en m³ */
-function geometria(c) {
-  const r = c.diam / 200;
-  const hEf = Math.max(0.01, (c.alto - c.insercion) / 100);
-  return { A: Math.PI * r * r, V: Math.PI * r * r * hEf };
-}
-
-/** MODELO PROVISIONAL de compensación barométrica. Aquí va el algoritmo del taller.
- *  Hoy: X = crudo · (P0/P)^n · (T/T0) + offset.  n = 1 es gas ideal. */
-function compensarCO2(crudo, P_hPa, T_C, cal) {
-  return crudo * Math.pow(P0 / P_hPa, cal.n) * ((T_C + 273.15) / T0) + cal.co2Offset;
-}
-
-/** Aplica una calibración a una lectura cruda */
-function corregir(s, cal) {
-  const Pc = s.pIntRaw == null ? NaN : s.pIntRaw + cal.pOffInt;
-  const Pa = s.pExtRaw == null ? NaN : s.pExtRaw + cal.pOffExt;
-  const dP = s.dpRaw == null ? NaN : s.dpRaw - cal.dpZero;
-  const comp = (s.co2Raw == null || s.tc == null) ? NaN : compensarCO2(s.co2Raw, Pc, s.tc, cal);
-  return { Pc, Pa, dP, comp };
-}
-
-function regresion(xs, ys) {
-  const n = xs.length; if (n < 3) return { slope: NaN, intercept: NaN, r2: NaN };
-  const mx = mean(xs), my = mean(ys);
-  let sxx = 0, sxy = 0, syy = 0;
-  for (let i = 0; i < n; i++) { const dx = xs[i] - mx, dy = ys[i] - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
-  const slope = sxy / sxx;
-  return { slope, intercept: my - slope * mx, r2: syy ? (sxy * sxy) / (sxx * syy) : 0 };
-}
-
-/** Flujo de un cierre: F = (dX/dt) · P V / (R T A)  →  µmol m⁻² s⁻¹
- *  "Sin compensar" usa el ppm crudo del sensor como si fuera la fracción molar real. */
-function calcularFlujo(muestras, cal, tMuerto = 15) {
-  const g = geometria(cal.camara);
-  const usadas = muestras.filter(s => s.t >= tMuerto).map(s => ({ s, c: corregir(s, cal) })).filter(o => isFinite(o.c.comp) && isFinite(o.c.Pc));
-  const t = usadas.map(o => o.s.t);
-  const fit = regresion(t, usadas.map(o => o.c.comp));
-  const fitSin = regresion(t, usadas.map(o => o.s.co2Raw));
-  const Pm = mean(usadas.map(o => o.c.Pc)) * 100;
-  const Tm = mean(usadas.map(o => o.s.tc)) + 273.15;
-  const k = Pm * g.V / (R * Tm * g.A);
-  const flux = fit.slope * k, fluxSin = fitSin.slope * k;
-  const dps = usadas.map(o => o.c.dP).filter(isFinite);
-  return {
-    slope: fit.slope, intercept: fit.intercept, r2: fit.r2, flux, fluxSin,
-    difPct: (fluxSin - flux) / flux * 100, Pm: Pm / 100, Tm: Tm - 273.15,
-    dpMin: dps.length ? Math.min(...dps) : NaN, dpMax: dps.length ? Math.max(...dps) : NaN,
-    dpAbs: dps.length ? Math.max(...dps.map(Math.abs)) : NaN, V: g.V, A: g.A, n: usadas.length, tMuerto
-  };
-}
-function qcAuto(r) {
-  if (!(r.r2 >= 0.8)) return 'invalido';
-  if (r.r2 < 0.95 || r.dpAbs > 5) return 'revisar';
-  return 'valido';
-}
 const QC = { valido: ['good', 'Válido'], revisar: ['warn', 'Revisar'], invalido: ['crit', 'Inválido'], pendiente: ['', 'Sin calcular'] };
-
-/* =====================================================================
-   3. CONVERSIÓN ENTRE LA BASE DE DATOS Y LA APP
-   ===================================================================== */
 const COLS_LECTURA = 'device_id,seq,ts,lat,lon,alt_m,gps_fix,sats,co2_raw_ppm,p_chamber_raw_hpa,p_ambient_raw_hpa,dp_raw_pa,t_chamber_c,rh_chamber_pct,t_ambient_c,rh_ambient_pct,t_soil_c,soil_moisture_raw,soil_vwc_pct,batt_v,flags';
+const COLS_SITES = 'id,nombre,lat,lon,alt_m';
+const COLS_CALS = 'version,creado,nota,n,co2_offset,p_off_int,p_off_ext,dp_zero,camara_diam_cm,camara_alto_cm,camara_insercion_cm';
+const COLS_CLOSURES = 'id,codigo,site_id,t_start,t_end,duracion_obj_s,estado,cal_version,qc,qc_manual,flux_umol_m2_s,flux_sin_comp,slope_ppm_s,intercept_ppm,r2,n_points,t_muerto_s,p_mean_hpa,t_mean_c,dp_min_pa,dp_max_pa,volumen_l,area_m2,t_soil_c,soil_vwc_pct,lat,lon';
+const COLS_DEVICE = 'id,firmware,ultima_conexion';
+
 function deLectura(d) {
   return {
-    ms: parseTs(d.ts), seq: d.seq, device_id: d.device_id, lat: d.lat, lon: d.lon, alt: d.alt_m, gps_fix: d.gps_fix, sats: d.sats,
-    co2Raw: d.co2_raw_ppm, pIntRaw: d.p_chamber_raw_hpa, pExtRaw: d.p_ambient_raw_hpa, dpRaw: d.dp_raw_pa,
-    tc: d.t_chamber_c, rhc: d.rh_chamber_pct, ta: d.t_ambient_c, rha: d.rh_ambient_pct, ts: d.t_soil_c,
-    soilRaw: d.soil_moisture_raw, vwc: d.soil_vwc_pct, batt: d.batt_v, flags: d.flags || ''
+    ms: parseTs(d.ts), seq: int(d.seq), device_id: d.device_id, lat: num(d.lat), lon: num(d.lon), alt: num(d.alt_m),
+    gps_fix: int(d.gps_fix), sats: int(d.sats), co2Raw: num(d.co2_raw_ppm), pIntRaw: num(d.p_chamber_raw_hpa),
+    pExtRaw: num(d.p_ambient_raw_hpa), dpRaw: num(d.dp_raw_pa), tc: num(d.t_chamber_c), rhc: num(d.rh_chamber_pct),
+    ta: num(d.t_ambient_c), rha: num(d.rh_ambient_pct), ts: num(d.t_soil_c), soilRaw: int(d.soil_moisture_raw),
+    vwc: num(d.soil_vwc_pct), batt: num(d.batt_v), flags: typeof d.flags === 'string' ? d.flags : '',
   };
 }
 function deCal(d) {
-  return { version: d.version, fecha: parseTs(d.creado), nota: d.nota || '', n: d.n, co2Offset: d.co2_offset, pOffInt: d.p_off_int, pOffExt: d.p_off_ext, dpZero: d.dp_zero, camara: { diam: d.camara_diam_cm, alto: d.camara_alto_cm, insercion: d.camara_insercion_cm } };
+  return {
+    version: int(d.version) ?? 0, fecha: parseTs(d.creado), nota: typeof d.nota === 'string' ? d.nota : '',
+    n: num(d.n) ?? 1, co2Offset: num(d.co2_offset) ?? 0, pOffInt: num(d.p_off_int) ?? 0,
+    pOffExt: num(d.p_off_ext) ?? 0, dpZero: num(d.dp_zero) ?? 0,
+    camara: { diam: num(d.camara_diam_cm) ?? 20, alto: num(d.camara_alto_cm) ?? 18, insercion: num(d.camara_insercion_cm) ?? 3 },
+  };
 }
 function aCal(c) {
   return { nota: c.nota, n: c.n, co2_offset: c.co2Offset, p_off_int: c.pOffInt, p_off_ext: c.pOffExt, dp_zero: c.dpZero, camara_diam_cm: c.camara.diam, camara_alto_cm: c.camara.alto, camara_insercion_cm: c.camara.insercion };
 }
 function deCierre(d) {
-  const tieneRes = d.flux_umol_m2_s != null;
-  const res = tieneRes ? {
-    slope: d.slope_ppm_s, intercept: d.intercept_ppm, r2: d.r2, n: d.n_points, tMuerto: d.t_muerto_s ?? 15, flux: d.flux_umol_m2_s, fluxSin: d.flux_sin_comp,
-    difPct: (d.flux_sin_comp - d.flux_umol_m2_s) / d.flux_umol_m2_s * 100, Pm: d.p_mean_hpa, Tm: d.t_mean_c, dpMin: d.dp_min_pa, dpMax: d.dp_max_pa,
-    dpAbs: Math.max(Math.abs(d.dp_min_pa ?? 0), Math.abs(d.dp_max_pa ?? 0)), V: (d.volumen_l ?? 0) / 1000, A: d.area_m2
+  const flux = num(d.flux_umol_m2_s), fluxSin = num(d.flux_sin_comp);
+  const dpMin = num(d.dp_min_pa), dpMax = num(d.dp_max_pa);
+  const dpAbs = (dpMin == null && dpMax == null) ? NaN : Math.max(dpMin != null ? Math.abs(dpMin) : 0, dpMax != null ? Math.abs(dpMax) : 0);
+  const difPct = flux != null && Math.abs(flux) > 1e-9 && fluxSin != null ? (fluxSin - flux) / flux * 100 : NaN;
+  const res = flux != null ? {
+    slope: num(d.slope_ppm_s), intercept: num(d.intercept_ppm), r2: num(d.r2), n: int(d.n_points),
+    tMuerto: num(d.t_muerto_s) ?? 15, flux, fluxSin, difPct,
+    Pm: num(d.p_mean_hpa), Tm: num(d.t_mean_c), dpMin, dpMax, dpAbs,
+    V: (num(d.volumen_l) ?? 0) / 1000, A: num(d.area_m2),
   } : null;
   const inicio = parseTs(d.t_start), finMs = d.t_end ? parseTs(d.t_end) : null;
-  return { id: d.codigo, dbId: d.id, sitio: d.site_id, inicio, fin: finMs, dur: finMs ? Math.round((finMs - inicio) / 1000) : d.duracion_obj_s, durObj: d.duracion_obj_s, estado: d.estado, cal: d.cal_version, res, qc: d.qc || 'pendiente', qcManual: !!d.qc_manual, ts: d.t_soil_c, vwc: d.soil_vwc_pct, lat: d.lat, lon: d.lon, muestras: null };
+  const qcVal = typeof d.qc === 'string' && Object.hasOwn(QC, d.qc) ? d.qc : 'pendiente';
+  return {
+    id: d.codigo, dbId: d.id, sitio: d.site_id, inicio, fin: finMs,
+    dur: (finMs != null && inicio != null) ? Math.round((finMs - inicio) / 1000) : int(d.duracion_obj_s),
+    durObj: int(d.duracion_obj_s) ?? 180, estado: d.estado, cal: int(d.cal_version), res,
+    qc: qcVal, qcManual: !!d.qc_manual, ts: num(d.t_soil_c), vwc: num(d.soil_vwc_pct), lat: num(d.lat), lon: num(d.lon), muestras: null,
+  };
 }
-function resADb(r, muestras) {
+function resADb(r, muestras, tEndOverride) {
   const ult = muestras.length ? muestras[muestras.length - 1] : null;
-  const prom = k => { const v = muestras.map(m => m[k]).filter(x => x != null && isFinite(x)); return v.length ? mean(v) : null; };
+  const prom = k => { const v = muestras.map(m => m[k]).filter(isFiniteNum); return v.length ? mean(v) : null; };
+  const tEndMs = isFiniteNum(tEndOverride) ? tEndOverride : (ult ? ult.ms : undefined);
   return {
     slope_ppm_s: fin(r.slope), intercept_ppm: fin(r.intercept), r2: fin(r.r2), n_points: r.n, t_muerto_s: r.tMuerto,
     flux_umol_m2_s: fin(r.flux), flux_sin_comp: fin(r.fluxSin), p_mean_hpa: fin(r.Pm), t_mean_c: fin(r.Tm),
-    dp_min_pa: fin(r.dpMin), dp_max_pa: fin(r.dpMax), volumen_l: r.V * 1000, area_m2: r.A,
+    dp_min_pa: fin(r.dpMin), dp_max_pa: fin(r.dpMax), volumen_l: isFiniteNum(r.V) ? r.V * 1000 : null, area_m2: fin(r.A),
     t_soil_c: prom('ts'), soil_vwc_pct: prom('vwc'), lat: prom('lat'), lon: prom('lon'),
-    t_end: ult ? new Date(ult.ms).toISOString() : undefined,
+    t_end: tEndMs != null ? new Date(tEndMs).toISOString() : undefined,
   };
 }
 const SERIES = [['--s1', 'circle'], ['--s2', 'triangle'], ['--s3', 'rect'], ['--ink-2', 'rectRot'], ['--ink-2', 'star']];
 function decorarSitios(lista) { return lista.map((s, i) => ({ ...s, serie: SERIES[Math.min(i, SERIES.length - 1)][0], punto: SERIES[Math.min(i, SERIES.length - 1)][1] })); }
 
 /* =====================================================================
-   4. FUENTE DE DATOS: DEMOSTRACIÓN (simulador en el navegador)
+   3. FUENTE DE DATOS: DEMOSTRACIÓN
    ===================================================================== */
 const VERDAD = { nExp: 1.12, co2Zero: -7.5, offInt: +0.80, offExt: -0.35, dpZero: +1.6, co2Amb: 419 };
 const CAMARA_STD = { diam: 20, alto: 18, insercion: 3 };
@@ -476,7 +523,6 @@ const SITIOS_DEMO = decorarSitios([
   { id: 'B', nombre: 'Parcela convencional', lat: -16.6547, lon: -68.2957, alt: 3849, Pbase: 640.9, Fref: 1.15, vwc: 23 },
   { id: 'C', nombre: 'Pradera nativa', lat: -16.6580, lon: -68.3014, alt: 3861, Pbase: 639.7, Fref: 0.75, vwc: 14 },
 ]);
-/** Medianoche de hoy en hora boliviana, en ms UTC; el histórico de la demo se arma hacia atrás desde aquí */
 function hoyLocal() { const p = lp(Date.now()); return Date.UTC(p.y, p.mo, p.d) - TZ_H * 3600e3; }
 function calsDemo() {
   const d0 = hoyLocal();
@@ -527,7 +573,7 @@ class Simulador {
       lat: sit.lat + 2e-6 * g(), lon: sit.lon + 2e-6 * g(), alt: sit.alt + 0.8 * g(), gps_fix: 1, sats: 9,
       co2Raw, pIntRaw: pc + VERDAD.offInt + 0.012 * g(), pExtRaw: c.pa + VERDAD.offExt + 0.012 * g(),
       dpRaw: dp + VERDAD.dpZero + 0.3 * g(), tc, rhc, ta: c.ta, rha: 34 + 0.5 * g(), ts: c.ts,
-      soilRaw: Math.round(2800 - vwc / 40 * 1500 + 3 * g()), vwc, batt: this.batt, flags: ''
+      soilRaw: Math.round(2800 - vwc / 40 * 1500 + 3 * g()), vwc, batt: this.batt, flags: '',
     };
     if (this.camara) this.camara.muestras.push({ t: tcam, ...row });
     return row;
@@ -535,8 +581,14 @@ class Simulador {
   tick() {
     const nuevas = [];
     for (let i = 0; i < this.velocidad; i++) nuevas.push(this.muestra());
-    this.todas.push(...nuevas); if (this.todas.length > 6000) this.todas.splice(0, this.todas.length - 6000);
-    if (!this.online) { this.pendientes.push(...nuevas); this.emit({ tipo: 'datos' }); return; }
+    this.todas.push(...nuevas);
+    if (this.todas.length > 6000) this.todas.splice(0, this.todas.length - 6000);
+    if (!this.online) {
+      this.pendientes.push(...nuevas);
+      if (this.pendientes.length > 6000) this.pendientes.splice(0, this.pendientes.length - 6000);
+      this.emit({ tipo: 'datos' });
+      return;
+    }
     if (this.pendientes.length) { this.entregar(this.pendientes); this.pendientes = []; }
     this.entregar(nuevas);
     this.emit({ tipo: 'datos' });
@@ -583,30 +635,46 @@ function generarHistorico(cals) {
 class FuenteDemo {
   constructor() {
     this.modo = 'demo';
-    this.sim = new Simulador(42);
+    this.sim = null;
     this.cals = calsDemo();
     this.sitios = SITIOS_DEMO;
-    this.cierres = generarHistorico(this.cals);
-    const sim = this.sim; sim.t -= 600 * 1000;
-    for (let i = 0; i < 600; i++) { const r = sim.muestra(); sim.todas.push(r); sim.entregar([r]); }
-    setInterval(() => sim.tick(), 1000);
+    this.cierres = [];
+    this.pausado = false;
+    this.timer = 0;
   }
-  async iniciar() {}
-  get buffer() { return this.sim.buffer; }
-  get camara() { return this.sim.camara; }
-  get velocidad() { return this.sim.velocidad; }
-  set velocidad(v) { this.sim.velocidad = v; }
-  get online() { return this.sim.online; }
-  set online(v) { this.sim.online = v; if (v) this.sim.tick(); }
-  get pendientes() { return this.sim.pendientes.length; }
-  ultima() { return this.sim.buffer[this.sim.buffer.length - 1]; }
-  on(fn) { this.sim.subs.add(fn); return () => this.sim.subs.delete(fn); }
-  ahora() { return this.sim.t; }
+  ensureBoot() {
+    if (this.sim) { this.startTimer(); return; }
+    const sim = new Simulador(42);
+    this.sim = sim;
+    this.cierres = generarHistorico(this.cals);
+    sim.t -= 600 * 1000;
+    for (let i = 0; i < 600; i++) { const r = sim.muestra(); sim.todas.push(r); sim.entregar([r]); }
+    this.startTimer();
+  }
+  startTimer() {
+    if (this.timer || this.pausado || document.hidden) return;
+    this.timer = setInterval(() => { if (!this.pausado && !document.hidden && this.sim) this.sim.tick(); }, 1000);
+  }
+  stopTimer() {
+    if (this.timer) { clearInterval(this.timer); this.timer = 0; }
+  }
+  async iniciar() { this.ensureBoot(); }
+  get buffer() { return this.sim ? this.sim.buffer : []; }
+  get camara() { return this.sim ? this.sim.camara : null; }
+  get velocidad() { return this.sim ? this.sim.velocidad : 1; }
+  set velocidad(v) { if (this.sim) this.sim.velocidad = v; }
+  get online() { return this.sim ? this.sim.online : true; }
+  set online(v) { if (this.sim) { this.sim.online = v; if (v) this.sim.tick(); } }
+  get pendientes() { return this.sim ? this.sim.pendientes.length : 0; }
+  ultima() { return this.sim ? this.sim.buffer[this.sim.buffer.length - 1] : null; }
+  on(fn) { this.ensureBoot(); this.sim.subs.add(fn); return () => this.sim && this.sim.subs.delete(fn); }
+  ahora() { return this.sim ? this.sim.t : Date.now(); }
   conexion() {
     const r = this.ultima();
+    if (!r) return { ok: true, texto: 'Simulación lista' };
     return this.sim.online ? { ok: true, texto: `En línea, última lectura ${hhmmss(r.ms)}` } : { ok: false, texto: `Sin señal, ${this.sim.pendientes.length} filas guardadas en la SD` };
   }
-  bateria() { return this.sim.batt; }
+  bateria() { return this.sim ? this.sim.batt : null; }
   async iniciarCierre(sitioId, durS) { this.sim.iniciarCierre(sitioId, durS, calVigente()); }
   async terminarCierre(guardar) {
     const k = this.sim.camara; if (!k) return null; this.sim.camara = null; this.sim.velocidad = 1;
@@ -619,22 +687,22 @@ class FuenteDemo {
   async calcularCierre(c) { const cal = calVigente(); c.res = calcularFlujo(await this.cargarMuestras(c), cal); c.cal = cal.version; if (!c.qcManual) c.qc = qcAuto(c.res); return c; }
   async marcarQC(c, qc) { c.qc = qc; c.qcManual = true; return c; }
   async publicarCalibracion(cal) { cal.version = calVigente().version + 1; cal.fecha = this.ahora(); this.cals.push(cal); return cal; }
-  async lecturas(desde, hasta) { return this.sim.todas.filter(r => r.ms >= desde && r.ms <= hasta); }
-  dispositivo() { return { firmware: '0.1.0 (simulado)', ultima_conexion: this.ultima().ms }; }
-  async salir() {}
+  async lecturas(desde, hasta) { return this.sim ? this.sim.todas.filter(r => r.ms >= desde && r.ms <= hasta) : []; }
+  dispositivo() { const u = this.ultima(); return { firmware: '0.1.0 (simulado)', ultima_conexion: u ? u.ms : Date.now() }; }
+  async salir() { this.stopTimer(); }
 }
 
 /* =====================================================================
-   5. FUENTE DE DATOS: SUPABASE (datos reales en tiempo real)
+   4. FUENTE DE DATOS: SUPABASE
    ===================================================================== */
 function errorAmigable(e) {
-  const m = (e && (e.message || e.error_description)) || String(e);
-  if (e && e.code === '42501') return 'Permiso denegado por la base de datos. Vuelve a correr esquema.sql completo en el SQL Editor.';
-  if (e && e.code === '42P01') return 'Falta una tabla. Corre esquema.sql en el SQL Editor de Supabase.';
+  const m = (e && (e.message || e.error_description)) || String(e || '');
+  if (e && e.code === '42501') return 'Permiso denegado por la base de datos. Contacta al administrador.';
+  if (e && e.code === '42P01') return 'No se encontró una tabla requerida en la base de datos.';
   if (/Invalid login credentials/i.test(m)) return 'Correo o contraseña incorrectos.';
-  if (/Failed to fetch|NetworkError/i.test(m)) return 'No hay conexión con Supabase. Revisa la URL en CONFIG y tu internet.';
-  if (/row-level security/i.test(m)) return 'Tu usuario no tiene permiso para esto. Solo el rol Calibrador puede modificar datos.';
-  return m;
+  if (/Failed to fetch|NetworkError/i.test(m)) return 'No hay conexión con el servidor. Revisa tu conexión a internet.';
+  if (/row-level security/i.test(m)) return 'Tu usuario no tiene permiso para esta acción. Solo el rol Calibrador puede modificar datos.';
+  return 'Ocurrió un error al comunicarse con la plataforma. Intenta nuevamente.';
 }
 function chequear({ data, error }) { if (error) throw error; return data; }
 
@@ -647,23 +715,32 @@ class FuenteSupabase {
   }
   async sesion() { const { data } = await this.db.auth.getSession(); return data.session; }
   async login(email, password) { return chequear(await this.db.auth.signInWithPassword({ email, password })).session; }
-  async rol(userId) { const d = chequear(await this.db.from('profiles').select('rol').eq('user_id', userId).maybeSingle()); return d ? d.rol : 'visualizador'; }
-  async salir() { if (this.canal) await this.db.removeChannel(this.canal); this.canal = null; await this.db.auth.signOut(); }
-
+  async rol(userId) {
+    const d = chequear(await this.db.from('profiles').select('rol').eq('user_id', userId).maybeSingle());
+    return d && Object.hasOwn(ROLES, d.rol) ? d.rol : null;
+  }
+  async desuscribir() {
+    if (this.pend) { clearTimeout(this.pend); this.pend = null; }
+    if (this.canal) { await this.db.removeChannel(this.canal); this.canal = null; }
+  }
+  async salir() {
+    await this.desuscribir();
+    await this.db.auth.signOut();
+  }
   async iniciar() {
     const dev = this.dev, desde = new Date(Date.now() - 15 * 60e3).toISOString();
     const [sit, cals, cie, lec, disp] = await Promise.all([
-      this.db.from('sites').select('*').order('id'),
-      this.db.from('calibrations').select('*').order('version'),
-      this.db.from('closures').select('*').eq('device_id', dev).neq('estado', 'descartado').order('t_start', { ascending: false }).limit(2000),
+      this.db.from('sites').select(COLS_SITES).order('id'),
+      this.db.from('calibrations').select(COLS_CALS).order('version'),
+      this.db.from('closures').select(COLS_CLOSURES).eq('device_id', dev).neq('estado', 'descartado').order('t_start', { ascending: false }).limit(2000),
       this.db.from('readings').select(COLS_LECTURA).eq('device_id', dev).gte('ts', desde).order('ts', { ascending: false }).limit(1000),
-      this.db.from('devices').select('*').eq('id', dev).maybeSingle(),
+      this.db.from('devices').select(COLS_DEVICE).eq('id', dev).maybeSingle(),
     ]);
-    this.sitios = decorarSitios(chequear(sit).map(s => ({ id: s.id, nombre: s.nombre, lat: s.lat, lon: s.lon, alt: s.alt_m })));
+    this.sitios = decorarSitios(chequear(sit).map(s => ({ id: s.id, nombre: s.nombre, lat: num(s.lat), lon: num(s.lon), alt: num(s.alt_m) })));
     this.cals = chequear(cals).map(deCal);
-    if (!this.cals.length) throw new Error('No hay ninguna calibración. Corre esquema.sql completo: crea la versión 1.');
+    if (!this.cals.length) throw new Error('Sin calibración inicial');
     this.disp = chequear(disp);
-    if (!this.disp) throw new Error(`El nodo «${dev}» no existe. Regístralo en el SQL Editor con registrar_nodo().`);
+    if (!this.disp) throw new Error('Dispositivo no registrado');
     this.buffer = chequear(lec).map(deLectura).reverse();
     this.cierres = [];
     for (const d of chequear(cie)) {
@@ -678,6 +755,7 @@ class FuenteSupabase {
     this.suscribir();
   }
   suscribir() {
+    if (this.canal) return;
     const dev = this.dev;
     this.canal = this.db.channel('flujo-' + dev)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'readings', filter: `device_id=eq.${dev}` }, p => this.recibir(deLectura(p.new)))
@@ -686,12 +764,23 @@ class FuenteSupabase {
       .subscribe(st => { this.estadoRT = st; this.emit({ tipo: 'rt' }); });
   }
   recibir(r) {
+    if (!isFiniteNum(r.ms)) return;
     const b = this.buffer;
-    if (!b.length || r.ms >= b[b.length - 1].ms) b.push(r);
-    else { let i = b.length - 1; while (i >= 0 && b[i].ms > r.ms) i--; if (!(b[i] && b[i].seq === r.seq && b[i].ms === r.ms)) b.splice(i + 1, 0, r); }
-    const corte = b[b.length - 1].ms - 15 * 60e3; let q = 0; while (q < b.length && b[q].ms < corte) q++; if (q) b.splice(0, q);
+    const dup = b.some(x => x.seq === r.seq && x.ms === r.ms);
+    if (!dup) {
+      if (!b.length || r.ms >= b[b.length - 1].ms) b.push(r);
+      else { let i = b.length - 1; while (i >= 0 && b[i].ms > r.ms) i--; b.splice(i + 1, 0, r); }
+      const corte = b[b.length - 1].ms - 15 * 60e3; let q = 0; while (q < b.length && b[q].ms < corte) q++; if (q) b.splice(0, q);
+    }
     const k = this.camara;
-    if (k && r.ms >= k.inicio) { const m = { t: (r.ms - k.inicio) / 1000, ...r }; const a = k.muestras; if (!a.length || m.t >= a[a.length - 1].t) a.push(m); else { a.push(m); a.sort((x, y) => x.t - y.t); } }
+    if (k && r.ms >= k.inicio) {
+      const a = k.muestras;
+      if (!a.some(x => x.seq === r.seq && x.ms === r.ms)) {
+        const m = { t: (r.ms - k.inicio) / 1000, ...r };
+        if (!a.length || m.t >= a[a.length - 1].t) a.push(m);
+        else { a.push(m); a.sort((x, y) => x.t - y.t); }
+      }
+    }
     if (!this.pend) this.pend = setTimeout(() => { this.pend = null; this.emit({ tipo: 'datos' }); }, 250);
   }
   cambioCierre(d) {
@@ -720,22 +809,24 @@ class FuenteSupabase {
   }
   bateria() { const r = this.ultima(); return r ? r.batt : null; }
   async iniciarCierre(sitioId, durS) {
-    const d = chequear(await this.db.from('closures').insert({ device_id: this.dev, site_id: sitioId, duracion_obj_s: durS, cal_version: calVigente().version }).select().single());
+    const d = chequear(await this.db.from('closures').insert({ device_id: this.dev, site_id: sitioId, duracion_obj_s: durS, cal_version: calVigente().version }).select(COLS_CLOSURES).single());
     const c = deCierre(d); c.muestras = this.buffer.filter(r => r.ms >= c.inicio).map(r => ({ t: (r.ms - c.inicio) / 1000, ...r }));
     this.camara = c;
   }
-  async terminarCierre(guardar) {
+  async terminarCierre(guardar, porTiempo = false) {
     const k = this.camara; if (!k) return null; this.camara = null;
     try {
       if (!guardar) { chequear(await this.db.from('closures').update({ estado: 'descartado', t_end: new Date().toISOString() }).eq('id', k.dbId)); return null; }
+      const expectedEnd = k.inicio + k.durObj * 1000;
       if (k.muestras.length < 40) {
-        // Pocas muestras (p. ej. el nodo perdió señal): se cierra sin calcular; cuando lleguen las filas de la SD se calcula desde el detalle
-        const d = chequear(await this.db.from('closures').update({ estado: 'cerrado', t_end: new Date(k.inicio + k.durObj * 1000).toISOString() }).eq('id', k.dbId).select().single());
+        const d = chequear(await this.db.from('closures').update({ estado: 'cerrado', t_end: new Date(expectedEnd).toISOString() }).eq('id', k.dbId).select(COLS_CLOSURES).single());
         const c = deCierre(d); c.muestras = null; this.reemplazar(c); return c;
       }
       const cal = calVigente(), r = calcularFlujo(k.muestras, cal);
-      const campos = { estado: 'cerrado', cal_version: cal.version, qc: qcAuto(r), ...resADb(r, k.muestras) };
-      const d = chequear(await this.db.from('closures').update(campos).eq('id', k.dbId).select().single());
+      const ultMs = k.muestras[k.muestras.length - 1].ms;
+      const tEndOverride = porTiempo ? Math.max(ultMs, expectedEnd) : ultMs;
+      const campos = { estado: 'cerrado', cal_version: cal.version, qc: qcAuto(r), ...resADb(r, k.muestras, tEndOverride) };
+      const d = chequear(await this.db.from('closures').update(campos).eq('id', k.dbId).select(COLS_CLOSURES).single());
       const c = deCierre(d); c.muestras = k.muestras; this.reemplazar(c); return c;
     } catch (e) { this.camara = k; throw e; }
   }
@@ -752,15 +843,16 @@ class FuenteSupabase {
     if (m.length < 40) throw new Error(`Este cierre solo tiene ${m.length} lecturas en la nube. Si el nodo las guardó en la SD, espera a que las suba.`);
     const cal = calVigente(), r = calcularFlujo(m, cal);
     const campos = { cal_version: cal.version, ...resADb(r, m) }; if (!c.qcManual) campos.qc = qcAuto(r);
-    const d = chequear(await this.db.from('closures').update(campos).eq('id', c.dbId).select().single());
+    const d = chequear(await this.db.from('closures').update(campos).eq('id', c.dbId).select(COLS_CLOSURES).single());
     const n = deCierre(d); n.muestras = m; this.reemplazar(n); return n;
   }
-  async marcarQC(c, qc) { const d = chequear(await this.db.from('closures').update({ qc, qc_manual: true }).eq('id', c.dbId).select().single()); const n = deCierre(d); n.muestras = c.muestras; this.reemplazar(n); return n; }
-  async publicarCalibracion(cal) { const d = chequear(await this.db.from('calibrations').insert(aCal(cal)).select().single()); const c = deCal(d); if (!this.cals.some(x => x.version === c.version)) this.cals.push(c); return c; }
-  async lecturas(desde, hasta, max = 60000) {
-    const out = []; const paso = 1000;
-    for (let i = 0; i < max; i += paso) {
-      const d = chequear(await this.db.from('readings').select(COLS_LECTURA).eq('device_id', this.dev).gte('ts', new Date(desde).toISOString()).lte('ts', new Date(hasta).toISOString()).order('ts', { ascending: true }).range(i, i + paso - 1));
+  async marcarQC(c, qc) { const d = chequear(await this.db.from('closures').update({ qc, qc_manual: true }).eq('id', c.dbId).select(COLS_CLOSURES).single()); const n = deCierre(d); n.muestras = c.muestras; this.reemplazar(n); return n; }
+  async publicarCalibracion(cal) { const d = chequear(await this.db.from('calibrations').insert(aCal(cal)).select(COLS_CALS).single()); const c = deCal(d); if (!this.cals.some(x => x.version === c.version)) this.cals.push(c); return c; }
+  async lecturas(desde, hasta, max = 60000, limitExact = null) {
+    const out = []; const paso = limitExact ? Math.min(1000, limitExact) : 1000;
+    const cap = limitExact || max;
+    for (let i = 0; i < cap; i += paso) {
+      const d = chequear(await this.db.from('readings').select(COLS_LECTURA).eq('device_id', this.dev).gte('ts', new Date(desde).toISOString()).lte('ts', new Date(hasta).toISOString()).order('ts', { ascending: true }).range(i, Math.min(i + paso - 1, cap - 1)));
       out.push(...d.map(deLectura)); if (d.length < paso) break;
     }
     return out;
@@ -769,12 +861,12 @@ class FuenteSupabase {
 }
 
 /* =====================================================================
-   6. ESTADO DE LA INTERFAZ
+   5. ESTADO DE LA INTERFAZ Y ALERTAS
    ===================================================================== */
 let F = null;
 const calVigente = () => F.cals[F.cals.length - 1];
 const sitio = id => F.sitios.find(s => s.id === id) || { id, nombre: id || 'Sin sitio', serie: '--ink-2', punto: 'circle' };
-const cierresCalculados = () => F.cierres.filter(c => c.res && isFinite(c.res.flux));
+const cierresCalculados = () => F.cierres.filter(c => c.res && isFiniteNum(c.res.flux));
 
 const ROLES = {
   calibrador: { nombre: 'Calibrador', vistas: ['en-vivo', 'cierres', 'mapa', 'historicos', 'calibracion', 'dispositivo', 'exportar'] },
@@ -789,13 +881,31 @@ const VISTAS = {
   'dispositivo': { titulo: 'Dispositivo', icono: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4M12 17h0"/>' },
   'exportar': { titulo: 'Exportar', icono: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>' },
 };
-const ui = { rol: null, email: '', vista: 'en-vivo', cierreSel: null, limpiar: null, charts: [], hist: { periodo: 'todo', sitio: 'todos' }, calPaso: 0, borrador: null, puntosP: null, expo: 'lecturas', expoRango: 3600, ocupado: false };
+const ui = {
+  rol: null, email: '', vista: 'en-vivo', cierreSel: null, cierrePage: 0,
+  limpiar: null, charts: [], hist: { periodo: 'todo', sitio: 'todos' },
+  calPaso: 0, borrador: null, puntosP: null, expo: 'lecturas', expoRango: 3600, ocupado: false,
+  navSeq: 0, detReq: 0, expReq: 0,
+};
 
-function toast(msg, ms = 4200) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; $('#toasts').appendChild(el); setTimeout(() => el.remove(), ms); }
-function falla(e) { console.error(e); toast(errorAmigable(e), 7000); }
+function toast(msg, ms = 4200) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(() => el.remove(), ms);
+}
+function showAlert(msg) {
+  const b = $('#alert-banner');
+  if (!b) { toast(msg, 7000); return; }
+  $('#alert-txt').textContent = msg;
+  b.classList.add('on');
+}
+function hideAlert() { const b = $('#alert-banner'); if (b) b.classList.remove('on'); }
+function falla(e) { console.error(e); showAlert(errorAmigable(e)); }
 
 /* =====================================================================
-   7. GRÁFICAS (Chart.js)
+   6. GRÁFICAS (Chart.js)
    ===================================================================== */
 const crosshair = {
   id: 'crosshair',
@@ -806,68 +916,127 @@ const crosshair = {
     ctx.save(); ctx.strokeStyle = tok('--line-strong'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.restore();
   }
 };
-function opciones({ xTick, yTitle, xTitle, leyenda = true, modo = 'index', yMin, yMax }) {
+function opciones({ xTick, yTitle, xTitle, leyenda = true, modo = 'index', intersect = false, yMin, yMax, xMin, xMax, tipCallbacks, tipFilter, onClick }) {
   const font = { family: tok('--font-body') || 'system-ui', size: 12 };
   return {
     responsive: true, maintainAspectRatio: false, animation: false, spanGaps: false,
-    interaction: { mode: modo, axis: 'x', intersect: false },
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    interaction: { mode: modo, axis: 'x', intersect },
+    onClick,
     plugins: {
       legend: { display: leyenda, position: 'top', align: 'start', labels: { color: tok('--ink-2'), font, usePointStyle: true, boxWidth: 8, boxHeight: 8, padding: 14 } },
-      tooltip: { backgroundColor: tok('--surface'), titleColor: tok('--ink'), bodyColor: tok('--ink-2'), borderColor: tok('--line-strong'), borderWidth: 1, padding: 10, titleFont: { ...font, weight: '600' }, bodyFont: font, usePointStyle: true, boxPadding: 4 },
+      tooltip: {
+        backgroundColor: tok('--surface'), titleColor: tok('--ink'), bodyColor: tok('--ink-2'),
+        borderColor: tok('--line-strong'), borderWidth: 1, padding: 10,
+        titleFont: { ...font, weight: '600' }, bodyFont: font, usePointStyle: true, boxPadding: 4,
+        filter: tipFilter, callbacks: tipCallbacks,
+      },
     },
     scales: {
-      x: { type: 'linear', grid: { color: tok('--grid') }, border: { color: tok('--axis') }, ticks: { color: tok('--muted'), font, maxTicksLimit: 7, callback: xTick }, title: { display: !!xTitle, text: xTitle, color: tok('--ink-2'), font } },
+      x: { type: 'linear', min: xMin, max: xMax, grid: { color: tok('--grid') }, border: { color: tok('--axis') }, ticks: { color: tok('--muted'), font, maxTicksLimit: 7, callback: xTick }, title: { display: !!xTitle, text: xTitle, color: tok('--ink-2'), font } },
       y: { grid: { color: tok('--grid') }, border: { display: false }, ticks: { color: tok('--muted'), font, maxTicksLimit: 6 }, title: { display: !!yTitle, text: yTitle, color: tok('--ink-2'), font }, min: yMin, max: yMax },
     },
   };
 }
 const linea = (label, color, data, extra = {}) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0, ...extra });
 function grafica(canvas, config) { const ch = new Chart(canvas, config); ui.charts.push(ch); return ch; }
+function refreshChartsTheme() {
+  for (const ch of ui.charts) {
+    const o = ch.options;
+    if (o.plugins?.legend?.labels) o.plugins.legend.labels.color = tok('--ink-2');
+    if (o.plugins?.tooltip) {
+      o.plugins.tooltip.backgroundColor = tok('--surface');
+      o.plugins.tooltip.titleColor = tok('--ink');
+      o.plugins.tooltip.bodyColor = tok('--ink-2');
+      o.plugins.tooltip.borderColor = tok('--line-strong');
+    }
+    if (o.scales?.x) {
+      o.scales.x.grid.color = tok('--grid');
+      o.scales.x.border.color = tok('--axis');
+      o.scales.x.ticks.color = tok('--muted');
+      if (o.scales.x.title) o.scales.x.title.color = tok('--ink-2');
+    }
+    if (o.scales?.y) {
+      o.scales.y.grid.color = tok('--grid');
+      o.scales.y.ticks.color = tok('--muted');
+      if (o.scales.y.title) o.scales.y.title.color = tok('--ink-2');
+    }
+    ch.update('none');
+  }
+}
 
 /* =====================================================================
-   8. LOGIN, SHELL Y RUTEO
+   7. LOGIN, SHELL Y RUTEO
    ===================================================================== */
 function renderLogin(mensaje) {
   limpiarVista();
+  document.title = 'Entrar — Flujo CO₂ Altiplano | Zykon LLC';
   const demo = F.modo === 'demo';
   const last = F.ultima(), cal = calVigente();
   const c = last ? corregir(last, cal) : null;
-  const pa = c && isFinite(c.Pa) ? c.Pa : 640, frac = pa / P0 * 100;
+  const pa = c && isFiniteNum(c.Pa) ? c.Pa : 640, frac = pa / P0 * 100;
   $('#app').innerHTML = `
   <div class="login">
     <section class="login-side">
       <div>
-        <div class="brand-big">Flujo CO₂<br>Altiplano</div>
+        <div class="login-top">
+          <span class="small muted">Zykon LLC</span>
+          <button class="btn btn-sm" id="theme-btn" type="button"></button>
+        </div>
+        <div class="brand-big" style="margin-top:16px">Flujo CO₂<br>Altiplano</div>
         <p class="lede">Cámara cerrada para medir el flujo de CO₂ del suelo con compensación barométrica. El nodo sube cada lectura a la nube; aquí se calibra, se mide y se revisa.</p>
-        <p class="small muted" style="margin-top:14px">Una plataforma de Zykon LLC.</p>
       </div>
-      <div class="altimetro" aria-label="Presión ambiente frente a nivel del mar">
+      <div class="altimetro">
         <div class="small ink2">${c ? 'Presión en campo ahora' : 'Presión típica en el Altiplano'}: <b class="num">${fmt(pa, 1)} hPa</b>, el ${fmt(frac, 0)} % de la presión a nivel del mar.</div>
-        <div class="bar"><span style="width:${frac.toFixed(1)}%"></span></div>
+        <div class="bar" role="img" aria-label="${fmt(frac, 0)} por ciento de la presión a nivel del mar"><span style="width:${frac.toFixed(1)}%"></span></div>
         <div class="small muted">Un NDIR calibrado en fábrica a 1013 hPa lee aquí bastante menos de lo que hay. Eso es lo que corrige el algoritmo.</div>
       </div>
     </section>
-    <section class="login-main">
+    <main class="login-main" id="main" tabindex="-1">
       ${demo ? `
-      <div><h1>Entrar</h1><p class="ink2" style="margin-top:6px">${DEMO_FORZADO ? 'Modo demostración con datos simulados. Elige un rol para entrar; nada se guarda.' : 'Modo demostración con datos simulados. Para datos reales, completa CONFIG con tu proyecto de Supabase.'}</p></div>
+      <div><h1>Entrar</h1><p class="ink2" style="margin-top:6px">${DEMO_FORZADO ? 'Modo demostración con datos simulados. Elige un rol para entrar; nada se guarda.' : 'Modo demostración con datos simulados.'}</p></div>
       <button class="role-card" data-rol="calibrador" type="button"><strong>Calibrador</strong><span class="go">Entrar como calibrador</span><p>Inicia y cierra mediciones, calibra barómetros, ΔP y CO₂, publica versiones de calibración y revisa el estado del nodo.</p></button>
       <button class="role-card" data-rol="visualizador" type="button"><strong>Visualizador</strong><span class="go">Entrar como visualizador</span><p>Ve lecturas en vivo, cierres con su flujo, el mapa de puntos de muestreo e históricos. Puede exportar datos, no modificar nada.</p></button>` : `
       <div><h1>Entrar</h1><p class="ink2" style="margin-top:6px">Usa el correo y la contraseña que te creó el administrador del proyecto.</p></div>
       <form class="login-form" id="form-login" novalidate>
-        <div class="field"><label for="l-email">Correo</label><input id="l-email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="l-pass">Contraseña</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+        <p class="small muted"><span class="req-mark" aria-hidden="true">*</span> Campo obligatorio</p>
+        <div class="field"><label for="l-email">Correo<span class="req-mark" aria-hidden="true">*</span></label><input id="l-email" type="email" autocomplete="username" maxlength="160" required aria-describedby="l-err"></div>
+        <div class="field"><label for="l-pass">Contraseña<span class="req-mark" aria-hidden="true">*</span></label><input id="l-pass" type="password" autocomplete="current-password" maxlength="200" required aria-describedby="l-err"></div>
         <p class="error-msg" id="l-err" role="alert">${esc(mensaje || '')}</p>
-        <button class="btn btn-primary" id="l-btn" type="submit">Entrar</button>
+        <div class="actions">
+          <button class="btn btn-primary" id="l-btn" type="submit">Entrar</button>
+          <button class="btn" id="l-demo" type="button">Probar demostración</button>
+        </div>
       </form>`}
-    </section>
+    </main>
   </div>`;
+  applyTheme(themePref, false);
+  $('#theme-btn').onclick = () => applyTheme(effectiveTheme() === 'dark' ? 'light' : 'dark');
   if (demo) {
-    $$('.role-card').forEach(b => b.addEventListener('click', () => { ui.rol = b.dataset.rol; entrarShell(); }));
+    $$('.role-card').forEach(b => b.addEventListener('click', () => {
+      ui.rol = b.dataset.rol;
+      F.ensureBoot();
+      entrarShell();
+    }));
   } else {
+    $('#l-demo').onclick = async () => {
+      await F.desuscribir();
+      F = new FuenteDemo();
+      F.ensureBoot();
+      enganchesGlobales();
+      renderLogin();
+    };
     $('#form-login').addEventListener('submit', async e => {
       e.preventDefault();
-      const email = $('#l-email').value.trim(), pass = $('#l-pass').value;
-      if (!email || !pass) { $('#l-err').textContent = 'Escribe tu correo y tu contraseña.'; return; }
+      const emailEl = $('#l-email'), passEl = $('#l-pass');
+      const email = emailEl.value.trim(), pass = passEl.value;
+      emailEl.setAttribute('aria-invalid', email ? 'false' : 'true');
+      passEl.setAttribute('aria-invalid', pass ? 'false' : 'true');
+      if (!email || !pass) {
+        $('#l-err').textContent = 'Escribe tu correo y tu contraseña.';
+        (!email ? emailEl : passEl).focus();
+        return;
+      }
       $('#l-btn').disabled = true; $('#l-btn').textContent = 'Entrando…'; $('#l-err').textContent = '';
       let s;
       try { s = await F.login(email, pass); }
@@ -878,12 +1047,20 @@ function renderLogin(mensaje) {
 }
 
 async function trasLogin(sesion) {
-  $('#app').innerHTML = '<div class="empty" style="padding:80px">Cargando datos del nodo…</div>';
+  $('#app').innerHTML = '<div class="empty" role="status" style="padding:80px">Cargando datos del nodo…</div>';
   try {
-    ui.email = sesion.user.email; ui.rol = await F.rol(sesion.user.id);
+    const rol = await F.rol(sesion.user.id);
+    if (!rol) {
+      await F.salir();
+      renderLogin('Tu cuenta no tiene un rol asignado. Contacta al administrador.');
+      return;
+    }
+    ui.rol = rol;
+    ui.email = sesion.user.email || '';
     await F.iniciar();
   } catch (e) {
     console.error(e); ui.rol = null;
+    try { await F.desuscribir(); } catch (_) { /* nada */ }
     renderLogin(`Entraste, pero no se pudieron cargar los datos: ${errorAmigable(e)}`);
     return;
   }
@@ -893,13 +1070,14 @@ async function trasLogin(sesion) {
 function entrarShell() {
   const h = location.hash.slice(1);
   ui.vista = ROLES[ui.rol].vistas.includes(h) ? h : 'en-vivo';
-  renderShell();
+  renderShell(true);
 }
 
-function renderShell() {
+function renderShell(moveFocus = false) {
   const rol = ROLES[ui.rol];
   $('#app').innerHTML = `
   <div class="shell">
+    <a class="skip" href="#main">Saltar al contenido</a>
     <aside class="rail">
       <div class="brand"><b>Flujo CO₂</b><span>Cámara de suelo, Altiplano</span></div>
       <nav class="nav" aria-label="Secciones">
@@ -908,9 +1086,13 @@ function renderShell() {
       <div class="rail-foot">Zykon LLC<br>${F.modo === 'demo' ? 'Modo demostración<br>Datos simulados, se reinician al recargar.' : `Conectado a Supabase<br>Nodo ${esc(CONFIG.DEVICE_ID)}`}</div>
     </aside>
     <header class="topbar" id="topbar"></header>
-    <main class="main" id="main"></main>
+    <main class="main" id="main" tabindex="-1">
+      <div class="alert-banner" id="alert-banner" role="alert"><span id="alert-txt"></span><button class="btn btn-sm" id="alert-close" type="button">Cerrar</button></div>
+      <div id="view-host"></div>
+    </main>
   </div>`;
-  irA(ui.vista, true);
+  $('#alert-close').onclick = hideAlert;
+  irA(ui.vista, true, moveFocus);
 }
 
 function renderTopbar() {
@@ -918,77 +1100,111 @@ function renderTopbar() {
   if (!tb.dataset.listo) {
     tb.innerHTML = `
       <b>${esc(CONFIG.DEVICE_ID)}</b><span id="tb-conn"></span><span id="tb-bat"></span><span id="tb-gps"></span><span id="tb-cam"></span>
-      ${F.modo === 'demo' ? '<span class="pill accent">Datos simulados</span>' : ''}
+      ${F.modo === 'demo' ? '<span class="pill accent">Datos simulados</span><button class="btn btn-sm" id="demo-pause" type="button" aria-pressed="false">Pausar</button>' : ''}
       <span class="grow"></span>
-      <span class="who">${F.modo === 'demo' ? ROLES[ui.rol].nombre : `${esc(ui.email)}, ${ROLES[ui.rol].nombre.toLowerCase()}`}<button class="btn btn-sm" id="salir" type="button">${F.modo === 'demo' ? 'Cambiar de rol' : 'Cerrar sesión'}</button></span>`;
+      <button class="btn btn-sm" id="theme-btn" type="button"></button>
+      <span class="who">${F.modo === 'demo' ? esc(ROLES[ui.rol].nombre) : `${esc(ui.email)}, ${esc(ROLES[ui.rol].nombre.toLowerCase())}`}<button class="btn btn-sm" id="salir" type="button">${F.modo === 'demo' ? 'Cambiar de rol' : 'Cerrar sesión'}</button></span>`;
     tb.dataset.listo = '1';
+    applyTheme(themePref, false);
+    $('#theme-btn').onclick = () => { applyTheme(effectiveTheme() === 'dark' ? 'light' : 'dark'); refreshChartsTheme(); };
+    if (F.modo === 'demo') {
+      const dp = $('#demo-pause');
+      const syncDp = () => { dp.textContent = F.pausado ? 'Reanudar' : 'Pausar'; dp.setAttribute('aria-pressed', F.pausado ? 'true' : 'false'); };
+      syncDp();
+      dp.onclick = () => {
+        F.pausado = !F.pausado;
+        if (F.pausado) F.stopTimer(); else F.startTimer();
+        syncDp();
+      };
+    }
     $('#salir').onclick = async () => { try { await F.salir(); } catch (e) { /* nada */ } ui.rol = null; if (F.modo === 'demo') renderLogin(); else location.reload(); };
   }
   const r = F.ultima(), con = F.conexion(), v = F.bateria();
-  $('#tb-conn').innerHTML = `<span class="pill ${con.ok ? 'good' : 'warn'}"><span class="dot"></span>${esc(con.texto)}</span>`;
+  $('#tb-conn').innerHTML = `<span class="pill ${con.ok ? 'good' : 'warn'}"><span class="dot" aria-hidden="true"></span>${esc(con.texto)}</span>`;
   const pct = v == null ? null : clamp((v - 6.0) / 2.4 * 100, 0, 100);
-  $('#tb-bat').innerHTML = v == null ? '' : `<span class="pill ${pct < 25 ? 'warn' : 'good'}"><span class="dot"></span>Batería <span class="num">${fmt(v, 2)} V, ${fmt(pct, 0)} %</span></span>`;
-  $('#tb-gps').innerHTML = r && r.sats != null ? `<span class="pill ${r.gps_fix ? 'good' : 'warn'}"><span class="dot"></span>GPS ${r.gps_fix ? r.sats + ' satélites' : 'sin fix'}</span>` : '';
+  $('#tb-bat').innerHTML = v == null ? '' : `<span class="pill ${pct < 25 ? 'warn' : 'good'}"><span class="dot" aria-hidden="true"></span>Batería <span class="num">${fmt(v, 2)} V, ${fmt(pct, 0)} %</span></span>`;
+  $('#tb-gps').innerHTML = r && r.sats != null ? `<span class="pill ${r.gps_fix ? 'good' : 'warn'}"><span class="dot" aria-hidden="true"></span>GPS ${r.gps_fix ? esc(r.sats) + ' satélites' : 'sin fix'}</span>` : '';
   const k = F.camara;
-  $('#tb-cam').innerHTML = k ? `<span class="pill accent"><span class="dot" style="background:var(--accent)"></span>Cámara cerrada ${mmss(tiempoCierre(k))}</span>` : '';
+  $('#tb-cam').innerHTML = k ? `<span class="pill accent"><span class="dot" aria-hidden="true" style="background:var(--accent)"></span>Cámara cerrada ${mmss(tiempoCierre(k))}</span>` : '';
 }
 function tiempoCierre(k) { const m = k.muestras && k.muestras.length ? k.muestras[k.muestras.length - 1].t : 0; return Math.max(m, F.modo === 'demo' ? 0 : (F.ahora() - k.inicio) / 1000); }
 
+let chCurso = null;
+let chDet = [];
 function limpiarVista() {
   if (ui.limpiar) { ui.limpiar(); ui.limpiar = null; }
   ui.charts.forEach(c => c.destroy()); ui.charts = [];
+  chCurso = null;
+  chDet = [];
   ocultarTip();
 }
-function irA(v, reemplazar) {
+async function irA(v, reemplazar, moveFocus = false) {
   if (!ui.rol) return renderLogin();
   if (!ROLES[ui.rol].vistas.includes(v)) v = 'en-vivo';
+  const seq = ++ui.navSeq;
   ui.vista = v;
-  if (location.hash.slice(1) !== v) { if (reemplazar) history.replaceState(null, '', '#' + v); else location.hash = v; }
-  $$('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
-  limpiarVista(); renderTopbar();
-  const main = $('#main'); main.scrollTop = 0;
-  VISTA_FN[v](main);
+  document.title = `${VISTAS[v].titulo} — Flujo CO₂ Altiplano`;
+  if (location.hash.slice(1) !== v) {
+    if (reemplazar) {
+      try { history.replaceState(null, '', '#' + v); } catch (e) { location.hash = v; }
+    } else {
+      location.hash = v;
+    }
+  }
+  $$('.nav a').forEach(a => {
+    if (a.dataset.v === v) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  limpiarVista();
+  renderTopbar();
+  const host = $('#view-host'), main = $('#main');
+  if (!host || !main) return;
+  main.scrollTop = 0;
+  const needsChart = v === 'en-vivo' || v === 'cierres' || v === 'historicos' || (v === 'calibracion' && ui.calPaso === 3);
+  if (needsChart) {
+    host.innerHTML = '<div class="empty" role="status" aria-busy="true">Cargando visualizaciones…</div>';
+    try { await ensureChart(); }
+    catch (e) { if (seq === ui.navSeq) { host.innerHTML = `<div class="panel empty">${esc(e.message)}</div>`; } return; }
+    if (seq !== ui.navSeq) return;
+  }
+  VISTA_FN[v](host);
+  if (moveFocus) main.focus({ preventScroll: true });
 }
-window.addEventListener('hashchange', () => { if (ui.rol && $('#main')) { const v = location.hash.slice(1); if (v && v !== ui.vista) irA(v, true); } });
+window.addEventListener('hashchange', () => { if (ui.rol && $('#view-host')) { const v = location.hash.slice(1); if (v && v !== ui.vista) irA(v, true, true); } });
 
 /* =====================================================================
-   9. VISTA: EN VIVO
+   8. VISTA: EN VIVO
    ===================================================================== */
-function vistaEnVivo(main) {
+function vistaEnVivo(host) {
   const esCal = ui.rol === 'calibrador';
-  main.innerHTML = `
+  host.innerHTML = `
   <div class="view">
     <div class="view-head">
-      <div><h1>En vivo</h1><p>Lecturas del nodo en los últimos 10 minutos. El CO₂ compensado usa la calibración <span id="ev-cal">v${calVigente().version}</span>.</p></div>
+      <div><h1>En vivo</h1><p>Lecturas del nodo en los últimos 10 minutos. El CO₂ compensado usa la calibración <span id="ev-cal">v${esc(calVigente().version)}</span>.</p></div>
       <div class="actions">${esCal ? `<a class="btn btn-primary" href="#cierres">${F.camara ? 'Ver cierre en curso' : 'Iniciar un cierre'}</a>` : ''}</div>
     </div>
     <div class="grid-hero">
       <section class="readout" id="readout" aria-live="off"></section>
       <section class="panel">
         <div class="panel-head"><h2>CO₂ crudo y compensado</h2><p>ppm, últimos 10 min</p></div>
-        <div class="chart-box tall"><canvas id="ch-co2" aria-label="CO₂ crudo y compensado en los últimos 10 minutos"></canvas></div>
+        <div class="chart-box tall"><canvas id="ch-co2" role="img" aria-label="CO₂ crudo y compensado en los últimos 10 minutos"></canvas></div>
       </section>
     </div>
     <div class="grid-2">
-      <section class="panel"><div class="panel-head"><h2>Presión ambiente</h2><p>hPa, BME280 externo corregido</p></div><div class="chart-box short"><canvas id="ch-p" aria-label="Presión ambiente"></canvas></div></section>
-      <section class="panel"><div class="panel-head"><h2>ΔP cámara − ambiente</h2><p>Pa; líneas punteadas: umbral de control ±5 Pa</p></div><div class="chart-box short"><canvas id="ch-dp" aria-label="Diferencia de presión entre cámara y ambiente"></canvas></div></section>
+      <section class="panel"><div class="panel-head"><h2>Presión ambiente</h2><p>hPa, BME280 externo corregido</p></div><div class="chart-box short"><canvas id="ch-p" role="img" aria-label="Presión ambiente"></canvas></div></section>
+      <section class="panel"><div class="panel-head"><h2>ΔP cámara − ambiente</h2><p>Pa; líneas punteadas: umbral de control ±5 Pa</p></div><div class="chart-box short"><canvas id="ch-dp" role="img" aria-label="Diferencia de presión entre cámara y ambiente"></canvas></div></section>
     </div>
     <section class="panel"><div class="panel-head"><h2>Última fila recibida</h2><p>Lo que el nodo escribe en la SD y sube a la nube</p></div><dl class="kv" id="fila"></dl></section>
   </div>`;
   const xt = v => hhmm(v);
-  const chCO2 = grafica($('#ch-co2'), { type: 'line', data: { datasets: [linea('Compensado', tok('--s1'), []), linea('Crudo (K30 FR)', tok('--s2'), [])] }, options: opciones({ xTick: xt, yTitle: 'ppm' }), plugins: [crosshair] });
-  const chP = grafica($('#ch-p'), { type: 'line', data: { datasets: [linea('Presión ambiente', tok('--s3'), [])] }, options: opciones({ xTick: xt, yTitle: 'hPa', leyenda: false }), plugins: [crosshair] });
-  const chDP = grafica($('#ch-dp'), { type: 'line', data: { datasets: [linea('ΔP', tok('--s1'), []), linea('Umbral +5 Pa', tok('--muted'), [], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 }), linea('Umbral −5 Pa', tok('--muted'), [], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 })] }, options: opciones({ xTick: xt, yTitle: 'Pa', leyenda: false, yMin: -10, yMax: 10 }), plugins: [crosshair] });
-  [chCO2, chP, chDP].forEach(ch => { ch.options.plugins.tooltip.callbacks = { title: it => it.length ? hhmmss(it[0].parsed.x) : '' }; });
-  chDP.options.plugins.tooltip.filter = it => it.datasetIndex === 0;
-  chCO2.options.plugins.tooltip.callbacks.label = it => `${it.dataset.label}: ${fmt(it.parsed.y, 1)} ppm`;
-  chP.options.plugins.tooltip.callbacks.label = it => `${fmt(it.parsed.y, 2)} hPa`;
-  chDP.options.plugins.tooltip.callbacks.label = it => `ΔP: ${fmtSigned(it.parsed.y, 2)} Pa`;
+  const chCO2 = grafica($('#ch-co2'), { type: 'line', data: { datasets: [linea('Compensado', tok('--s1'), []), linea('Crudo (K30 FR)', tok('--s2'), [])] }, options: opciones({ xTick: xt, yTitle: 'ppm', tipCallbacks: { title: it => it.length ? hhmmss(it[0].parsed.x) : '', label: it => `${it.dataset.label}: ${fmt(it.parsed.y, 1)} ppm` } }), plugins: [crosshair] });
+  const chP = grafica($('#ch-p'), { type: 'line', data: { datasets: [linea('Presión ambiente', tok('--s3'), [])] }, options: opciones({ xTick: xt, yTitle: 'hPa', leyenda: false, tipCallbacks: { title: it => it.length ? hhmmss(it[0].parsed.x) : '', label: it => `${fmt(it.parsed.y, 2)} hPa` } }), plugins: [crosshair] });
+  const chDP = grafica($('#ch-dp'), { type: 'line', data: { datasets: [linea('ΔP', tok('--s1'), []), linea('Umbral +5 Pa', tok('--muted'), [], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 }), linea('Umbral −5 Pa', tok('--muted'), [], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 })] }, options: opciones({ xTick: xt, yTitle: 'Pa', leyenda: false, yMin: -10, yMax: 10, tipFilter: it => it.datasetIndex === 0, tipCallbacks: { title: it => it.length ? hhmmss(it[0].parsed.x) : '', label: it => `ΔP: ${fmtSigned(it.parsed.y, 2)} Pa` } }), plugins: [crosshair] });
   function pintar() {
     const cal = calVigente(), rows = F.buffer.slice(-600);
     const ec = $('#ev-cal'); if (ec) ec.textContent = 'v' + cal.version;
     if (!rows.length) {
-      $('#readout').innerHTML = `<div class="empty">Esperando la primera lectura del nodo.<br><span class="small">Revisa que el nodo esté encendido y conectado, o corre el simulador del nodo.</span></div>`;
+      $('#readout').innerHTML = `<div class="empty">Esperando la primera lectura del nodo.<br><span class="small">Revisa que el nodo esté encendido y conectado, o prueba la demostración.</span></div>`;
       $('#fila').innerHTML = ''; return;
     }
     const pts = rows.map(r => ({ r, c: corregir(r, cal) }));
@@ -1000,67 +1216,74 @@ function vistaEnVivo(main) {
     chDP.data.datasets[1].data = [{ x: x0, y: 5 }, { x: x1, y: 5 }];
     chDP.data.datasets[2].data = [{ x: x0, y: -5 }, { x: x1, y: -5 }];
     [chCO2, chP, chDP].forEach(ch => { ch.options.scales.x.min = x0; ch.options.scales.x.max = x1; ch.update('none'); });
-    pintarReadout(rows[rows.length - 1], cal);
-    pintarFila(rows[rows.length - 1], cal);
+    const ult = pts[pts.length - 1];
+    pintarReadout(ult.r, cal, ult.c);
+    pintarFila(ult.r, cal, ult.c);
   }
   pintar();
   ui.limpiar = F.on(ev => { if (ev.tipo === 'datos' || ev.tipo === 'cal') pintar(); });
 }
-function pintarReadout(r, cal) {
-  const c = corregir(r, cal), el = $('#readout'); if (!el) return;
-  const factor = c.comp / r.co2Raw, frac = c.Pc / P0 * 100, dpOk = !(Math.abs(c.dP) > 5);
+function pintarReadout(r, cal, c = corregir(r, cal)) {
+  const el = $('#readout'); if (!el) return;
+  const factor = (isFiniteNum(r.co2Raw) && Math.abs(r.co2Raw) > 1e-9 && isFiniteNum(c.comp)) ? c.comp / r.co2Raw : NaN;
+  const frac = isFiniteNum(c.Pc) ? c.Pc / P0 * 100 : NaN;
+  const hasDp = isFiniteNum(c.dP);
+  const dpOk = hasDp && Math.abs(c.dP) <= 5;
   const k = F.camara;
-  const cam = k ? `<span class="pill accent"><span class="dot" style="background:var(--accent)"></span>Cámara cerrada, ${mmss(tiempoCierre(k))}</span>` : `<span class="pill"><span class="dot"></span>Cámara abierta</span>`;
+  const cam = k ? `<span class="pill accent"><span class="dot" aria-hidden="true" style="background:var(--accent)"></span>Cámara cerrada, ${mmss(tiempoCierre(k))}</span>` : `<span class="pill"><span class="dot" aria-hidden="true"></span>Cámara abierta</span>`;
   const con = F.conexion();
+  const dpPill = !hasDp
+    ? `<span class="pill warn"><span class="dot" aria-hidden="true"></span>ΔP sin dato</span>`
+    : `<span class="pill ${dpOk ? 'good' : 'warn'}"><span class="dot" aria-hidden="true"></span>ΔP ${fmtSigned(c.dP, 1)} Pa, ${dpOk ? 'dentro del umbral' : 'fuera del umbral de ±5 Pa'}</span>`;
   el.innerHTML = `
-    <div class="state">${cam}${con.ok ? '' : '<span class="pill warn"><span class="dot"></span>Mostrando la última lectura recibida</span>'}</div>
+    <div class="state">${cam}${con.ok ? '' : '<span class="pill warn"><span class="dot" aria-hidden="true"></span>Mostrando la última lectura recibida</span>'}</div>
     <div><div class="small ink2">CO₂ compensado en la cámara</div><div class="co2-big">${fmt(c.comp, 1)}<small>ppm</small></div></div>
     <div class="co2-chain">
       <span>Lectura cruda del K30 FR</span><span class="v">${fmt(r.co2Raw, 1)}</span><span>ppm</span>
-      <span>Factor de compensación</span><span class="v">×${fmt(factor, 3)}</span><span>con v${cal.version}</span>
+      <span>Factor de compensación</span><span class="v">${isFiniteNum(factor) ? '×' + fmt(factor, 3) : '—'}</span><span>con v${esc(cal.version)}</span>
     </div>
     <div class="pbar">
       <div class="small ink2">Presión en la cámara: <b class="num" style="color:var(--ink)">${fmt(c.Pc, 2)} hPa</b>, ${fmt(frac, 1)} % de la de nivel del mar</div>
-      <div class="track" role="img" aria-label="${fmt(frac, 1)} por ciento de 1013,25 hPa"><div class="fill" style="width:${isFinite(frac) ? frac.toFixed(2) : 0}%"></div><div class="tick"></div></div>
+      <div class="track" role="img" aria-label="${fmt(frac, 1)} por ciento de 1013,25 hPa"><div class="fill" style="width:${isFiniteNum(frac) ? clamp(frac, 0, 100).toFixed(2) : 0}%"></div><div class="tick"></div></div>
       <div class="labels"><span>0 hPa</span><span>1013,25 hPa (referencia de fábrica)</span></div>
     </div>
-    <div class="state"><span class="pill ${dpOk ? 'good' : 'warn'}"><span class="dot"></span>ΔP ${fmtSigned(c.dP, 1)} Pa, ${dpOk ? 'dentro del umbral' : 'fuera del umbral de ±5 Pa'}</span></div>`;
+    <div class="state">${dpPill}</div>`;
 }
-function pintarFila(r, cal) {
-  const c = corregir(r, cal), el = $('#fila'); if (!el) return;
+function pintarFila(r, cal, c = corregir(r, cal)) {
+  const el = $('#fila'); if (!el) return;
+  const latLon = isFiniteNum(r.lat) && isFiniteNum(r.lon) ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : '—';
   const campos = [
-    ['timestamp_utc', isoUTC(r.ms), ''], ['CO2_raw_ppm', fmt(r.co2Raw, 1), 'ppm'], ['CO2_comp_ppm', fmt(c.comp, 1), 'ppm'],
+    ['timestamp_utc', isoUTC(r.ms) || '—', ''], ['CO2_raw_ppm', fmt(r.co2Raw, 1), 'ppm'], ['CO2_comp_ppm', fmt(c.comp, 1), 'ppm'],
     ['P_chamber_hPa', fmt(c.Pc, 2), 'hPa'], ['P_ambient_hPa', fmt(c.Pa, 2), 'hPa'], ['deltaP_Pa', fmtSigned(c.dP, 2), 'Pa'],
     ['T_chamber_C', fmt(r.tc, 1), '°C'], ['RH_chamber_pct', fmt(r.rhc, 0), '%'], ['T_ambient_C', fmt(r.ta, 1), '°C'],
     ['RH_ambient_pct', fmt(r.rha, 0), '%'], ['T_soil_C', fmt(r.ts, 1), '°C'], ['soil_moisture_raw', r.soilRaw ?? '—', 'cuentas ADC'],
-    ['soil_vwc_pct', fmt(r.vwc, 1), '%'], ['lat, lon', r.lat != null ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : '—', ''], ['batt_V', fmt(r.batt, 2), 'V'],
-    ['seq, cal_version', `${r.seq}, v${cal.version}`, ''],
+    ['soil_vwc_pct', fmt(r.vwc, 1), '%'], ['lat, lon', latLon, ''], ['batt_V', fmt(r.batt, 2), 'V'],
+    ['seq, cal_version', `${r.seq ?? '—'}, v${cal.version}`, ''],
   ];
-  el.innerHTML = campos.map(([k, v, u]) => `<div><dt>${k}</dt><dd>${v} <code>${u}</code></dd></div>`).join('');
+  el.innerHTML = campos.map(([k, v, u]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)} <code>${esc(u)}</code></dd></div>`).join('');
 }
 
 /* =====================================================================
-   10. VISTA: CIERRES
+   9. VISTA: CIERRES
    ===================================================================== */
-function vistaCierres(main) {
-  const esCal = ui.rol === 'calibrador';
-  main.innerHTML = `
+const CIERRES_POR_PAG = 50;
+function vistaCierres(host) {
+  host.innerHTML = `
   <div class="view">
     <div class="view-head"><div><h1>Cierres</h1><p>Cada cierre tapa la cámara unos minutos. El flujo sale de la pendiente del CO₂ compensado después del tiempo muerto de mezcla (15 s).</p></div></div>
     <section id="nuevo"></section>
-    <section class="panel"><div class="panel-head"><h2>Historial</h2><p>Toca una fila para ver el detalle</p></div><div class="table-wrap" id="tabla-cierres"></div></section>
+    <section class="panel"><div class="panel-head"><h2 id="hist-cierres-h">Historial</h2><p>Selecciona un cierre para ver su detalle</p></div><div class="table-wrap" id="tabla-cierres" tabindex="0" role="region" aria-labelledby="hist-cierres-h"></div><div class="pager" id="cierres-pager"></div></section>
     <section id="detalle"></section>
   </div>`;
   pintarNuevo(); pintarTablaCierres();
-  if (ui.cierreSel) pintarDetalle(ui.cierreSel);
+  if (ui.cierreSel) pintarDetalle(ui.cierreSel, false);
   let hayCamara = !!F.camara;
   ui.limpiar = F.on(ev => {
     if (ev.tipo === 'datos' && F.camara) actualizarCurso();
     if (ev.tipo === 'cierres' || (!!F.camara) !== hayCamara) { hayCamara = !!F.camara; pintarNuevo(); pintarTablaCierres(); }
   });
 }
-let chCurso = null;
-const segVel = () => F.modo === 'demo' ? `<div class="field"><label>Velocidad de la simulación</label><div class="seg" role="group" aria-label="Velocidad">${[1, 10, 30].map(v => `<button type="button" data-vel="${v}" aria-pressed="${F.velocidad === v}">×${v}</button>`).join('')}</div></div>` : '';
+const segVel = () => F.modo === 'demo' ? `<div class="field"><span class="field-lbl" id="vel-lbl">Velocidad de la simulación</span><div class="seg" role="group" aria-labelledby="vel-lbl">${[1, 10, 30].map(v => `<button type="button" data-vel="${v}" aria-pressed="${F.velocidad === v}">×${v}</button>`).join('')}</div></div>` : '';
 function engancharVel(el) { $$('[data-vel]', el).forEach(b => b.onclick = () => { F.velocidad = +b.dataset.vel; $$('[data-vel]', el).forEach(x => x.setAttribute('aria-pressed', x === b)); }); }
 function pintarNuevo() {
   const el = $('#nuevo'); if (!el) return;
@@ -1078,11 +1301,11 @@ function pintarNuevo() {
         ${segVel()}
         <div><button class="btn btn-primary" id="iniciar" type="button">Cerrar cámara e iniciar</button></div>
       </div>
-      <p class="small muted" style="margin-top:10px">Cámara de la calibración v${cal.version}: ${fmt(g.V * 1000, 2)} L, ${fmt(g.A * 1e4, 0)} cm² de suelo.${F.modo === 'vivo' && !F.conexion().ok ? ' <b>Ojo: el nodo no está enviando datos ahora.</b>' : ''}</p>`;
+      <p class="small muted" style="margin-top:10px">Cámara de la calibración v${esc(cal.version)}: ${fmt(g.V * 1000, 2)} L, ${fmt(g.A * 1e4, 0)} cm² de suelo.${F.modo === 'vivo' && !F.conexion().ok ? ' <b>Ojo: el nodo no está enviando datos ahora.</b>' : ''}</p>`;
     engancharVel(el);
     $('#iniciar').onclick = async () => {
       const b = $('#iniciar'); b.disabled = true;
-      try { await F.iniciarCierre($('#n-sitio').value, +$('#n-dur').value); pintarNuevo(); renderTopbar(); }
+      try { await F.iniciarCierre($('#n-sitio').value, +$('#n-dur').value); pintarNuevo(); renderTopbar(); $('#terminar')?.focus(); }
       catch (e) { falla(e); b.disabled = false; }
     };
     return;
@@ -1091,7 +1314,7 @@ function pintarNuevo() {
   el.innerHTML = `
     <div class="panel-head"><h2>Cierre en curso: ${esc(k.id)}, sitio ${esc(k.sitio)}</h2><p>${esc(sitio(k.sitio).nombre)}</p></div>
     <div class="running">
-      <div class="chart-box tall"><canvas id="ch-curso" aria-label="CO₂ compensado durante el cierre"></canvas></div>
+      <div class="chart-box tall"><canvas id="ch-curso" role="img" aria-label="CO₂ compensado durante el cierre"></canvas></div>
       <div class="stat-col">
         <div><span class="small muted">Tiempo</span><div class="timer" id="c-timer">00:00</div><div class="small muted">de ${mmss(k.durObj)}</div></div>
         <div class="stat"><span>Pendiente</span><b id="c-slope">—</b></div>
@@ -1103,9 +1326,13 @@ function pintarNuevo() {
           <button class="btn btn-danger btn-sm" id="cancelar" type="button">Descartar</button></div>` : '<p class="small muted">Solo el calibrador puede terminar el cierre.</p>'}
       </div>
     </div>`;
-  if (esCal) { engancharVel(el); $('#terminar').onclick = () => terminarCierre(true); $('#cancelar').onclick = () => terminarCierre(false); }
-  chCurso = grafica($('#ch-curso'), { type: 'line', data: { datasets: [linea('CO₂ compensado', tok('--s1'), [], { pointRadius: 1.5, borderWidth: 1.5 }), linea('Ajuste lineal', tok('--ink-2'), [], { borderDash: [6, 4], borderWidth: 1.5, pointHoverRadius: 0 })] }, options: opciones({ xTick: v => `${v} s`, yTitle: 'ppm', xTitle: 'segundos desde el cierre' }), plugins: [crosshair] });
-  chCurso.options.plugins.tooltip.callbacks = { title: it => it.length ? `${fmt(it[0].parsed.x, 0)} s` : '', label: it => `${it.dataset.label}: ${fmt(it.parsed.y, 1)} ppm` };
+  if (esCal) { engancharVel(el); $('#terminar').onclick = () => terminarCierre(true, false); $('#cancelar').onclick = () => terminarCierre(false, false); }
+  chCurso = grafica($('#ch-curso'), {
+    type: 'line',
+    data: { datasets: [linea('CO₂ compensado', tok('--s1'), [], { pointRadius: 1.5, borderWidth: 1.5 }), linea('Ajuste lineal', tok('--ink-2'), [], { borderDash: [6, 4], borderWidth: 1.5, pointHoverRadius: 0 })] },
+    options: opciones({ xTick: v => `${v} s`, yTitle: 'ppm', xTitle: 'segundos desde el cierre', xMin: 0, xMax: k.durObj, tipCallbacks: { title: it => it.length ? `${fmt(it[0].parsed.x, 0)} s` : '', label: it => `${it.dataset.label}: ${fmt(it.parsed.y, 1)} ppm` } }),
+    plugins: [crosshair],
+  });
   actualizarCurso();
 }
 function actualizarCurso() {
@@ -1117,65 +1344,93 @@ function actualizarCurso() {
   if (ult) $('#c-dp').textContent = `${fmtSigned(corregir(ult, cal).dP, 1)} Pa`;
   if (tSeg > 30 && k.muestras.length > 20) {
     const r = calcularFlujo(k.muestras, cal);
-    if (isFinite(r.slope)) {
+    if (isFiniteNum(r.slope)) {
       chCurso.data.datasets[1].data = [{ x: r.tMuerto, y: r.intercept + r.slope * r.tMuerto }, { x: tSeg, y: r.intercept + r.slope * tSeg }];
       $('#c-slope').textContent = `${fmt(r.slope, 3)} ppm/s`; $('#c-r2').textContent = fmt(r.r2, 3); $('#c-flux').textContent = fmt(r.flux, 2);
     }
   }
-  chCurso.options.scales.x.min = 0; chCurso.options.scales.x.max = k.durObj;
+  chCurso.options.scales.x.max = Math.max(k.durObj, tSeg);
   chCurso.update('none');
 }
-async function terminarCierre(guardar) {
+async function terminarCierre(guardar, porTiempo = false) {
   if (ui.ocupado || !F.camara) return; ui.ocupado = true;
   try {
-    const c = await F.terminarCierre(guardar);
+    const c = await F.terminarCierre(guardar, porTiempo);
     if (c && c.res) { ui.cierreSel = c.id; toast(`Cierre ${c.id} guardado: ${fmt(c.res.flux, 2)} µmol m⁻² s⁻¹, R² ${fmt(c.res.r2, 3)}`); }
     else if (c) { ui.cierreSel = c.id; toast(`Cierre ${c.id} guardado sin calcular: llegaron pocas lecturas. Calcúlalo desde su detalle cuando el nodo suba lo de la SD.`, 8000); }
     else toast(guardar ? 'Cierre demasiado corto, no se guardó (mínimo 40 s)' : 'Cierre descartado');
   } catch (e) { falla(e); }
   ui.ocupado = false;
   renderTopbar();
-  if (ui.vista === 'cierres') { limpiarVista(); vistaCierres($('#main')); }
+  if (ui.vista === 'cierres') { irA('cierres', true, true); }
 }
 function pintarTablaCierres() {
-  const el = $('#tabla-cierres'); if (!el) return;
-  const lista = [...F.cierres].sort((a, b) => b.inicio - a.inicio), vig = calVigente().version;
-  if (!lista.length) { el.innerHTML = '<div class="empty">Todavía no hay cierres. El calibrador puede iniciar uno arriba.</div>'; return; }
-  el.innerHTML = `<table>
-    <thead><tr><th>Cierre</th><th>Fecha</th><th>Sitio</th><th class="r">Flujo µmol m⁻² s⁻¹</th><th class="r">R²</th><th class="r">|ΔP| máx, Pa</th><th class="r">T suelo °C</th><th>Calibración</th><th>Control</th></tr></thead>
-    <tbody>${lista.map(c => `<tr class="click" data-id="${esc(c.id)}" tabindex="0" aria-selected="${c.id === ui.cierreSel}">
-      <td>${esc(c.id)}</td><td>${fechaHora(c.inicio)}</td><td>${esc(c.sitio)}: ${esc(sitio(c.sitio).nombre)}</td>
-      <td class="r"><b>${c.res ? fmt(c.res.flux, 2) : '—'}</b></td><td class="r">${c.res ? fmt(c.res.r2, 3) : '—'}</td><td class="r">${c.res ? fmt(c.res.dpAbs, 1) : '—'}</td><td class="r">${fmt(c.ts, 1)}</td>
-      <td>${c.cal ? 'v' + c.cal : '—'}${c.res && c.cal !== vig ? ' <span class="muted small">(hay v' + vig + ')</span>' : ''}</td>
-      <td><span class="pill ${QC[c.qc][0]}"><span class="dot"></span>${QC[c.qc][1]}</span></td></tr>`).join('')}</tbody></table>`;
-  $$('tr.click', el).forEach(tr => {
-    const abrir = () => { ui.cierreSel = tr.dataset.id; $$('tr.click', el).forEach(x => x.setAttribute('aria-selected', x === tr)); pintarDetalle(tr.dataset.id, true); };
-    tr.onclick = abrir; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } };
-  });
+  const el = $('#tabla-cierres'), pg = $('#cierres-pager'); if (!el || !pg) return;
+  const lista = [...F.cierres].sort((a, b) => (b.inicio || 0) - (a.inicio || 0)), vig = calVigente().version;
+  if (!lista.length) { el.innerHTML = '<div class="empty">Todavía no hay cierres. El calibrador puede iniciar uno arriba.</div>'; pg.innerHTML = ''; return; }
+  const totalPags = Math.max(1, Math.ceil(lista.length / CIERRES_POR_PAG));
+  ui.cierrePage = clamp(ui.cierrePage, 0, totalPags - 1);
+  const start = ui.cierrePage * CIERRES_POR_PAG;
+  const slice = lista.slice(start, start + CIERRES_POR_PAG);
+  el.innerHTML = `<table aria-labelledby="hist-cierres-h">
+    <thead><tr><th scope="col">Cierre</th><th scope="col">Fecha</th><th scope="col">Sitio</th><th scope="col" class="r">Flujo µmol m⁻² s⁻¹</th><th scope="col" class="r">R²</th><th scope="col" class="r">|ΔP| máx, Pa</th><th scope="col" class="r">T suelo °C</th><th scope="col">Calibración</th><th scope="col">Control</th></tr></thead>
+    <tbody>${slice.map(c => {
+      const q = QC[c.qc] || QC.pendiente;
+      const sel = c.id === ui.cierreSel;
+      return `<tr class="click${sel ? ' sel' : ''}" data-id="${esc(c.id)}">
+        <td><button type="button" class="row-btn" data-open="${esc(c.id)}"${sel ? ' aria-current="true"' : ''}>${esc(c.id)}</button></td>
+        <td>${fechaHora(c.inicio)}</td><td>${esc(c.sitio)}: ${esc(sitio(c.sitio).nombre)}</td>
+        <td class="r"><b>${c.res ? fmt(c.res.flux, 2) : '—'}</b></td><td class="r">${c.res ? fmt(c.res.r2, 3) : '—'}</td>
+        <td class="r">${c.res ? fmt(c.res.dpAbs, 1) : '—'}</td><td class="r">${fmt(c.ts, 1)}</td>
+        <td>${c.cal != null ? 'v' + esc(c.cal) : '—'}${c.res && c.cal !== vig ? ' <span class="muted small">(hay v' + esc(vig) + ')</span>' : ''}</td>
+        <td><span class="pill ${q[0]}"><span class="dot" aria-hidden="true"></span>${esc(q[1])}</span></td></tr>`;
+    }).join('')}</tbody></table>`;
+  el.onclick = e => {
+    const tr = e.target.closest('tr[data-id]');
+    if (!tr) return;
+    const id = tr.dataset.id;
+    ui.cierreSel = id;
+    $$('tr.click', el).forEach(x => {
+      const on = x.dataset.id === id;
+      x.classList.toggle('sel', on);
+      const btn = x.querySelector('.row-btn');
+      if (btn) { if (on) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current'); }
+    });
+    pintarDetalle(id, true);
+  };
+  if (totalPags > 1) {
+    pg.innerHTML = `<span class="small muted">Mostrando ${start + 1}–${start + slice.length} de ${lista.length} cierres</span>
+      <div class="actions"><button class="btn btn-sm" id="pg-prev" type="button" ${ui.cierrePage === 0 ? 'disabled' : ''}>Anterior</button><button class="btn btn-sm" id="pg-next" type="button" ${ui.cierrePage >= totalPags - 1 ? 'disabled' : ''}>Siguiente</button></div>`;
+    $('#pg-prev').onclick = () => { ui.cierrePage--; pintarTablaCierres(); };
+    $('#pg-next').onclick = () => { ui.cierrePage++; pintarTablaCierres(); };
+  } else {
+    pg.innerHTML = '';
+  }
 }
-let chDet = [];
 async function pintarDetalle(id, desplazar) {
   const c = F.cierres.find(x => x.id === id), el = $('#detalle'); if (!c || !el) return;
+  const req = ++ui.detReq;
   chDet.forEach(ch => { ch.destroy(); ui.charts = ui.charts.filter(x => x !== ch); }); chDet = [];
   const esCal = ui.rol === 'calibrador', vig = calVigente();
   el.className = 'panel';
-  el.innerHTML = `<div class="panel-head"><h2>Cierre ${esc(c.id)}, ${fechaHora(c.inicio)}</h2></div><div class="empty">Cargando lecturas del cierre…</div>`;
+  el.innerHTML = `<div class="panel-head"><h2 id="det-h" tabindex="-1">Cierre ${esc(c.id)}, ${fechaHora(c.inicio)}</h2></div><div class="empty" role="status" aria-busy="true">Cargando lecturas del cierre…</div>`;
   if (desplazar) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  let muestras;
-  try { muestras = await F.cargarMuestras(c); } catch (e) { falla(e); muestras = []; }
-  if (ui.cierreSel !== id || !$('#detalle')) return;
+  let muestras = [];
+  try { muestras = await F.cargarMuestras(c); } catch (e) { falla(e); }
+  if (req !== ui.detReq || ui.cierreSel !== id || !$('#detalle')) return;
   const r = c.res, cal = F.cals.find(x => x.version === c.cal) || vig;
-  const botonCalc = esCal && (!r || c.cal !== vig.version) ? `<button class="btn btn-sm" id="recalc" type="button">${r ? 'Recalcular' : 'Calcular'} con v${vig.version}</button>` : '';
+  const q = QC[c.qc] || QC.pendiente;
+  const botonCalc = esCal && (!r || c.cal !== vig.version) ? `<button class="btn btn-sm" id="recalc" type="button">${r ? 'Recalcular' : 'Calcular'} con v${esc(vig.version)}</button>` : '';
   el.innerHTML = `
-    <div class="panel-head"><h2>Cierre ${esc(c.id)}, ${fechaHora(c.inicio)}</h2>
+    <div class="panel-head"><h2 id="det-h" tabindex="-1">Cierre ${esc(c.id)}, ${fechaHora(c.inicio)}</h2>
       <div class="actions">
-        ${esCal && r ? `<label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span class="small ink2">Control</span><select class="inline" id="qc-sel">${['valido', 'revisar', 'invalido'].map(k => `<option value="${k}" ${k === c.qc ? 'selected' : ''}>${QC[k][1]}</option>`).join('')}</select></label>` : `<span class="pill ${QC[c.qc][0]}"><span class="dot"></span>${QC[c.qc][1]}</span>`}
+        ${esCal && r ? `<label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span class="small ink2">Control</span><select class="inline" id="qc-sel">${['valido', 'revisar', 'invalido'].map(k => `<option value="${k}" ${k === c.qc ? 'selected' : ''}>${QC[k][1]}</option>`).join('')}</select></label>` : `<span class="pill ${q[0]}"><span class="dot" aria-hidden="true"></span>${esc(q[1])}</span>`}
         ${botonCalc}
       </div>
     </div>
     ${muestras.length ? `<div class="grid-2">
-      <div><div class="small ink2" style="margin-bottom:6px">CO₂ compensado y ajuste (la franja gris es el tiempo muerto)</div><div class="chart-box"><canvas id="d-co2" aria-label="CO₂ del cierre con su ajuste lineal"></canvas></div></div>
-      <div><div class="small ink2" style="margin-bottom:6px">ΔP cámara − ambiente durante el cierre</div><div class="chart-box"><canvas id="d-dp" aria-label="ΔP durante el cierre"></canvas></div></div>
+      <div><div class="small ink2" style="margin-bottom:6px">CO₂ compensado y ajuste (la franja gris es el tiempo muerto)</div><div class="chart-box"><canvas id="d-co2" role="img" aria-label="CO₂ del cierre con su ajuste lineal"></canvas></div></div>
+      <div><div class="small ink2" style="margin-bottom:6px">ΔP cámara − ambiente durante el cierre</div><div class="chart-box"><canvas id="d-dp" role="img" aria-label="ΔP durante el cierre"></canvas></div></div>
     </div>` : '<div class="note warn">Todavía no hay lecturas de este cierre en la nube. Si el nodo perdió señal, las sube desde la SD al reconectarse.</div>'}
     ${r ? `<dl class="kv" style="margin-top:14px">
       <div><dt>Flujo compensado</dt><dd><b>${fmt(r.flux, 3)}</b> <code>µmol m⁻² s⁻¹</code></dd></div>
@@ -1183,14 +1438,14 @@ async function pintarDetalle(id, desplazar) {
       <div><dt>Diferencia sin compensar</dt><dd>${fmtSigned(r.difPct, 1)} %</dd></div>
       <div><dt>Pendiente</dt><dd>${fmt(r.slope, 4)} <code>ppm/s</code></dd></div>
       <div><dt>R²</dt><dd>${fmt(r.r2, 4)}</dd></div>
-      <div><dt>Muestras usadas</dt><dd>${r.n ?? '—'} <code>de ${muestras.length}</code></dd></div>
+      <div><dt>Muestras usadas</dt><dd>${esc(r.n ?? '—')} <code>de ${muestras.length}</code></dd></div>
       <div><dt>P media en la cámara</dt><dd>${fmt(r.Pm, 2)} <code>hPa</code></dd></div>
       <div><dt>T media en la cámara</dt><dd>${fmt(r.Tm, 1)} <code>°C</code></dd></div>
       <div><dt>ΔP mín / máx</dt><dd>${fmtSigned(r.dpMin, 1)} / ${fmtSigned(r.dpMax, 1)} <code>Pa</code></dd></div>
       <div><dt>Cámara</dt><dd>${fmt(r.V * 1000, 2)} L, ${fmt(r.A * 1e4, 0)} <code>cm²</code></dd></div>
-      <div><dt>Sitio y posición</dt><dd>${esc(c.sitio)}, ${c.lat != null ? c.lat.toFixed(5) + ', ' + c.lon.toFixed(5) : 'sin GPS'}</dd></div>
+      <div><dt>Sitio y posición</dt><dd>${esc(c.sitio)}, ${isFiniteNum(c.lat) && isFiniteNum(c.lon) ? c.lat.toFixed(5) + ', ' + c.lon.toFixed(5) : 'sin GPS'}</dd></div>
       <div><dt>Suelo</dt><dd>${fmt(c.ts, 1)} °C, ${fmt(c.vwc, 1)} % <code>VWC</code></dd></div>
-      <div><dt>Calibración</dt><dd>v${c.cal} <code>n = ${fmt(cal.n, 2)}</code></dd></div>
+      <div><dt>Calibración</dt><dd>v${esc(c.cal)} <code>n = ${fmt(cal.n, 2)}</code></dd></div>
     </dl>` : '<p class="small ink2" style="margin-top:12px">Este cierre todavía no tiene flujo calculado.</p>'}`;
   if (muestras.length) {
     const t1 = Math.max(muestras[muestras.length - 1].t, 30), tm = r ? r.tMuerto : 15;
@@ -1198,34 +1453,32 @@ async function pintarDetalle(id, desplazar) {
     const pts = muestras.map(m => ({ x: m.t, y: fin(corregir(m, cal).comp) }));
     const ds = [linea('CO₂ compensado', tok('--s1'), pts, { pointRadius: 1.5, borderWidth: 1.2 })];
     if (r) ds.push(linea('Ajuste lineal', tok('--ink-2'), [{ x: tm, y: r.intercept + r.slope * tm }, { x: t1, y: r.intercept + r.slope * t1 }], { borderDash: [6, 4], borderWidth: 1.5, pointHoverRadius: 0 }));
-    const ch1 = grafica($('#d-co2'), { type: 'line', data: { datasets: ds }, options: opciones({ xTick: v => `${v} s`, yTitle: 'ppm' }), plugins: [crosshair, banda] });
-    ch1.options.plugins.tooltip.callbacks = { title: it => it.length ? `${fmt(it[0].parsed.x, 0)} s` : '', label: it => `${it.dataset.label}: ${fmt(it.parsed.y, 1)} ppm` };
-    ch1.options.scales.x.min = 0; ch1.options.scales.x.max = t1; ch1.update('none');
+    const ch1 = grafica($('#d-co2'), { type: 'line', data: { datasets: ds }, options: opciones({ xTick: v => `${v} s`, yTitle: 'ppm', xMin: 0, xMax: t1, tipCallbacks: { title: it => it.length ? `${fmt(it[0].parsed.x, 0)} s` : '', label: it => `${it.dataset.label}: ${fmt(it.parsed.y, 1)} ppm` } }), plugins: [crosshair, banda] });
     const dps = muestras.map(m => ({ x: m.t, y: fin(corregir(m, cal).dP) }));
-    const ch2 = grafica($('#d-dp'), { type: 'line', data: { datasets: [linea('ΔP', tok('--s1'), dps), linea('+5 Pa', tok('--muted'), [{ x: 0, y: 5 }, { x: t1, y: 5 }], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 }), linea('−5 Pa', tok('--muted'), [{ x: 0, y: -5 }, { x: t1, y: -5 }], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 })] }, options: opciones({ xTick: v => `${v} s`, yTitle: 'Pa', leyenda: false, yMin: -10, yMax: 10 }), plugins: [crosshair, banda] });
-    ch2.options.plugins.tooltip.filter = it => it.datasetIndex === 0;
-    ch2.options.plugins.tooltip.callbacks = { title: it => it.length ? `${fmt(it[0].parsed.x, 0)} s` : '', label: it => `ΔP: ${fmtSigned(it.parsed.y, 2)} Pa` };
-    ch2.options.scales.x.min = 0; ch2.options.scales.x.max = t1; ch2.update('none');
+    const ch2 = grafica($('#d-dp'), { type: 'line', data: { datasets: [linea('ΔP', tok('--s1'), dps), linea('+5 Pa', tok('--muted'), [{ x: 0, y: 5 }, { x: t1, y: 5 }], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 }), linea('−5 Pa', tok('--muted'), [{ x: 0, y: -5 }, { x: t1, y: -5 }], { borderWidth: 1, borderDash: [4, 4], pointHoverRadius: 0 })] }, options: opciones({ xTick: v => `${v} s`, yTitle: 'Pa', leyenda: false, yMin: -10, yMax: 10, xMin: 0, xMax: t1, tipFilter: it => it.datasetIndex === 0, tipCallbacks: { title: it => it.length ? `${fmt(it[0].parsed.x, 0)} s` : '', label: it => `ΔP: ${fmtSigned(it.parsed.y, 2)} Pa` } }), plugins: [crosshair, banda] });
     chDet = [ch1, ch2];
   }
+  if (desplazar) $('#det-h')?.focus({ preventScroll: true });
   if (esCal) {
     const sel = $('#qc-sel');
-    if (sel) sel.onchange = async e => { try { const n = await F.marcarQC(c, e.target.value); pintarTablaCierres(); pintarDetalle(n.id); toast(`Cierre ${n.id} marcado como ${QC[n.qc][1].toLowerCase()}`); } catch (err) { falla(err); } };
+    if (sel) sel.onchange = async e => { try { const n = await F.marcarQC(c, e.target.value); if (ui.vista === 'cierres') { pintarTablaCierres(); pintarDetalle(n.id, false); } toast(`Cierre ${n.id} marcado como ${(QC[n.qc] || QC.pendiente)[1].toLowerCase()}`); } catch (err) { falla(err); } };
     const rb = $('#recalc');
-    if (rb) rb.onclick = async () => { rb.disabled = true; const antes = c.res ? c.res.flux : null; try { const n = await F.calcularCierre(c); pintarTablaCierres(); pintarDetalle(n.id); toast(antes != null ? `Recalculado con v${vig.version}: ${fmt(antes, 2)} → ${fmt(n.res.flux, 2)} µmol m⁻² s⁻¹` : `Calculado: ${fmt(n.res.flux, 2)} µmol m⁻² s⁻¹`); } catch (err) { falla(err); rb.disabled = false; } };
+    if (rb) rb.onclick = async () => { rb.disabled = true; const antes = c.res ? c.res.flux : null; try { const n = await F.calcularCierre(c); if (ui.vista === 'cierres') { pintarTablaCierres(); pintarDetalle(n.id, false); } toast(antes != null ? `Recalculado con v${vig.version}: ${fmt(antes, 2)} → ${fmt(n.res.flux, 2)} µmol m⁻² s⁻¹` : `Calculado: ${fmt(n.res.flux, 2)} µmol m⁻² s⁻¹`); } catch (err) { falla(err); rb.disabled = false; } };
   }
 }
 
 /* =====================================================================
-   11. VISTA: MAPA
+   10. VISTA: MAPA
    ===================================================================== */
-function rampa(v, lo, hi) { const i = clamp(Math.floor((v - lo) / ((hi - lo) || 1) * 5), 0, 4); return ['--seq1', '--seq2', '--seq3', '--seq4', '--seq5'][i]; }
-function vistaMapa(main) {
-  const lista = cierresCalculados().filter(c => c.qc !== 'invalido' && c.lat != null && c.lon != null);
-  const sitiosGeo = F.sitios.filter(s => s.lat != null && s.lon != null);
-  if (!lista.length && !sitiosGeo.length) { main.innerHTML = `<div class="view"><div class="view-head"><div><h1>Mapa de muestreo</h1></div></div><section class="panel empty">Todavía no hay cierres con posición GPS ni sitios con coordenadas.</section></div>`; return; }
+let tipSize = { w: 220, h: 80 };
+let tipRaf = 0, tipPos = { x: 0, y: 0 };
+function vistaMapa(host) {
+  const lista = cierresCalculados().filter(c => c.qc !== 'invalido' && isFiniteNum(c.lat) && isFiniteNum(c.lon));
+  const sitiosGeo = F.sitios.filter(s => isFiniteNum(s.lat) && isFiniteNum(s.lon));
+  if (!lista.length && !sitiosGeo.length) { host.innerHTML = `<div class="view"><div class="view-head"><div><h1>Mapa de muestreo</h1></div></div><section class="panel empty">Todavía no hay cierres con posición GPS ni sitios con coordenadas.</section></div>`; return; }
   const flujos = lista.map(c => c.res.flux);
   const lo = flujos.length ? Math.floor(Math.min(...flujos) * 2) / 2 : 0, hi = flujos.length ? Math.ceil(Math.max(...flujos) * 2) / 2 : 1;
+  const span = Math.max(0.1, hi - lo);
   const todos = [...lista.map(c => [c.lat, c.lon]), ...sitiosGeo.map(s => [s.lat, s.lon])];
   const lat0 = mean(todos.map(p => p[0])), lon0 = mean(todos.map(p => p[1]));
   const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
@@ -1236,16 +1489,21 @@ function vistaMapa(main) {
   const jg = gaussOf(mulberry32(7)), jit = F.modo === 'demo' ? 16 : 0;
   const puntos = lista.map(c => { const p = proy(c.lat, c.lon); return { c, x: p.x + jit * jg(), y: p.y + jit * jg() }; });
   const pasoM = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(m => m * escala >= 60) || 5000;
-  const grid = []; for (let m = -20; m <= 20; m++) { const d = m * pasoM * escala; grid.push(`<line x1="${W / 2 + d}" y1="0" x2="${W / 2 + d}" y2="${H}"/>`, `<line x1="0" y1="${H / 2 + d}" x2="${W}" y2="${H / 2 + d}"/>`); }
-  main.innerHTML = `
+  const cell = Math.max(12, pasoM * escala);
+  host.innerHTML = `
   <div class="view">
-    <div class="view-head"><div><h1>Mapa de muestreo</h1><p>Cada punto es un cierre válido o por revisar, en su posición GPS. El color indica el flujo.</p></div></div>
+    <div class="view-head"><div><h1>Mapa de muestreo</h1><p>Cada punto es un cierre válido o por revisar, en su posición GPS. El color y el tamaño indican el flujo.</p></div></div>
     <div class="map-wrap">
       <section class="panel">
-        <svg class="map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Puntos de muestreo coloreados por flujo">
-          <g stroke="var(--grid)" stroke-width="1">${grid.join('')}</g>
-          ${sitiosGeo.map(s => { const p = proy(s.lat, s.lon); const abajo = p.x > W * 0.55; const tx = abajo ? p.x : p.x + 50, an = abajo ? 'middle' : 'start', ty = abajo ? p.y + 66 : p.y - 34; return `<circle cx="${p.x}" cy="${p.y}" r="44" fill="none" stroke="var(--line-strong)" stroke-dasharray="3 4"/><text x="${tx}" y="${ty}" text-anchor="${an}" fill="var(--ink)" font-size="14" font-weight="600" font-family="var(--font-body)">${esc(s.id)}: ${esc(s.nombre)}</text>${s.alt != null ? `<text x="${tx}" y="${ty + 17}" text-anchor="${an}" fill="var(--muted)" font-size="12" font-family="var(--font-body)">${Math.round(s.alt)} m</text>` : ''}`; }).join('')}
-          ${puntos.map(p => `<circle class="pt" data-id="${esc(p.c.id)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="var(${rampa(p.c.res.flux, lo, hi)})" stroke="var(--surface)" stroke-width="2" tabindex="0" style="cursor:pointer"><title>${esc(p.c.id)}: ${fmt(p.c.res.flux, 2)} µmol m⁻² s⁻¹</title></circle>`).join('')}
+        <svg class="map-svg" id="map-svg" viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="Mapa de puntos de muestreo coloreados por flujo">
+          <defs><pattern id="map-grid" x="${(W / 2) % cell}" y="${(H / 2) % cell}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse"><path d="M ${cell} 0 L 0 0 0 ${cell}" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern></defs>
+          <rect width="${W}" height="${H}" fill="url(#map-grid)"/>
+          ${sitiosGeo.map(s => { const p = proy(s.lat, s.lon); const abajo = p.x > W * 0.55; const tx = clamp(abajo ? p.x : p.x + 50, 16, W - 16), an = abajo ? 'middle' : 'start', ty = clamp(abajo ? p.y + 66 : p.y - 34, 24, H - 28); return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="44" fill="none" stroke="var(--line-strong)" stroke-dasharray="3 4"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}" fill="var(--ink)" font-size="14" font-weight="600" font-family="var(--font-body)">${esc(s.id)}: ${esc(s.nombre)}</text>${s.alt != null ? `<text x="${tx.toFixed(1)}" y="${(ty + 17).toFixed(1)}" text-anchor="${an}" fill="var(--muted)" font-size="12" font-family="var(--font-body)">${Math.round(s.alt)} m</text>` : ''}`; }).join('')}
+          ${puntos.map(p => {
+            const rad = 5 + clamp((p.c.res.flux - lo) / span, 0, 1) * 5;
+            const lbl = `${esc(p.c.id)}, ${esc(sitio(p.c.sitio).nombre)}, flujo ${fmt(p.c.res.flux, 2)} µmol m⁻² s⁻¹`;
+            return `<a href="#cierres" class="pt" role="button" tabindex="0" data-id="${esc(p.c.id)}" aria-label="${lbl}" aria-describedby="tip"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="transparent"/><circle class="vis" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad.toFixed(1)}" fill="var(${rampa(p.c.res.flux, lo, hi)})" stroke="var(--ink)" stroke-width="1.5"/></a>`;
+          }).join('')}
           <g transform="translate(${W - 40 - pasoM * escala},${H - 30})"><line x1="0" y1="0" x2="${pasoM * escala}" y2="0" stroke="var(--ink-2)" stroke-width="2"/><line x1="0" y1="-5" x2="0" y2="5" stroke="var(--ink-2)" stroke-width="2"/><line x1="${pasoM * escala}" y1="-5" x2="${pasoM * escala}" y2="5" stroke="var(--ink-2)" stroke-width="2"/><text x="0" y="-9" fill="var(--ink-2)" font-size="12" font-family="var(--font-body)">${pasoM >= 1000 ? pasoM / 1000 + ' km' : pasoM + ' m'}</text></g>
           <g transform="translate(24,30)" fill="var(--ink-2)" font-size="12" font-family="var(--font-body)"><path d="M0 14 L6 -2 L12 14 L6 9 Z" fill="var(--ink-2)"/><text x="18" y="12">Norte</text></g>
         </svg>
@@ -1253,104 +1511,174 @@ function vistaMapa(main) {
         <p class="small muted" style="margin-top:10px">Dibujo de coordenadas, sin mapa base. ${F.modo === 'demo' ? 'Puntos dispersos a propósito para que no se tapen.' : ''}</p>
       </section>
       <section class="panel">
-        <div class="panel-head"><h2>Por sitio</h2></div>
-        <div class="table-wrap"><table class="wrap-first"><thead><tr><th>Sitio</th><th class="r">Cierres</th><th class="r">Flujo medio</th></tr></thead><tbody>
-          ${F.sitios.map(s => { const f = lista.filter(c => c.sitio === s.id).map(c => c.res.flux); return `<tr><td>${esc(s.id)}: ${esc(s.nombre)}</td><td class="r">${f.length}</td><td class="r">${f.length ? fmt(mean(f), 2) + ' ± ' + fmt(sd(f), 2) : '—'}</td></tr>`; }).join('')}
+        <div class="panel-head"><h2 id="map-sitio-h">Por sitio</h2></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="map-sitio-h"><table class="wrap-first" aria-labelledby="map-sitio-h"><thead><tr><th scope="col">Sitio</th><th scope="col" class="r">Cierres</th><th scope="col" class="r">Flujo medio</th></tr></thead><tbody>
+          ${F.sitios.map(s => { const f = lista.filter(c => c.sitio === s.id).map(c => c.res.flux); return `<tr><td>${esc(s.id)}: ${esc(s.nombre)}</td><td class="r">${f.length}</td><td class="r">${f.length > 1 ? fmt(mean(f), 2) + ' ± ' + fmt(sampleSd(f), 2) : (f.length === 1 ? fmt(f[0], 2) : '—')}</td></tr>`; }).join('')}
         </tbody></table></div>
-        <p class="small muted" style="margin-top:10px">Toca un punto para abrir el cierre.</p>
+        <p class="small muted" style="margin-top:10px">Selecciona un punto (Enter o clic) para abrir el cierre.</p>
       </section>
     </div>
   </div>`;
-  $$('.pt', main).forEach(el => {
-    const c = F.cierres.find(x => x.id === el.dataset.id);
-    const html = `<b>${esc(c.id)}</b>, ${fechaHora(c.inicio)}<br>Sitio ${esc(c.sitio)}: ${esc(sitio(c.sitio).nombre)}<br>Flujo <b>${fmt(c.res.flux, 2)}</b> µmol m⁻² s⁻¹<br>T suelo ${fmt(c.ts, 1)} °C, VWC ${fmt(c.vwc, 1)} %`;
-    el.addEventListener('mousemove', e => mostrarTip(html, e.clientX, e.clientY));
-    el.addEventListener('mouseleave', ocultarTip);
-    el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); mostrarTip(html, b.right, b.top); });
-    el.addEventListener('blur', ocultarTip);
-    const ir = () => { ui.cierreSel = c.id; irA('cierres'); };
-    el.addEventListener('click', ir); el.addEventListener('keydown', e => { if (e.key === 'Enter') ir(); });
+  const svg = $('#map-svg', host);
+  const byId = new Map(F.cierres.map(c => [c.id, c]));
+  const tipHtml = c => `<b>${esc(c.id)}</b>, ${fechaHora(c.inicio)}<br>Sitio ${esc(c.sitio)}: ${esc(sitio(c.sitio).nombre)}<br>Flujo <b>${fmt(c.res.flux, 2)}</b> µmol m⁻² s⁻¹<br>T suelo ${fmt(c.ts, 1)} °C, VWC ${fmt(c.vwc, 1)} %`;
+  let tipTimer = 0;
+  const cancelTipHide = () => { if (tipTimer) { clearTimeout(tipTimer); tipTimer = 0; } };
+  const scheduleTipHide = () => { cancelTipHide(); tipTimer = setTimeout(ocultarTip, 120); };
+  svg.addEventListener('pointerover', e => {
+    const pt = e.target.closest('.pt'); if (!pt) return;
+    cancelTipHide();
+    const c = byId.get(pt.dataset.id); if (!c) return;
+    mostrarTip(tipHtml(c), e.clientX, e.clientY);
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!e.target.closest('.pt')) return;
+    moverTip(e.clientX, e.clientY);
+  });
+  svg.addEventListener('pointerout', e => { if (e.target.closest('.pt')) scheduleTipHide(); });
+  svg.addEventListener('focusin', e => {
+    const pt = e.target.closest('.pt'); if (!pt) return;
+    const c = byId.get(pt.dataset.id); if (!c) return;
+    const b = pt.getBoundingClientRect();
+    mostrarTip(tipHtml(c), b.right, b.top);
+  });
+  svg.addEventListener('focusout', e => { if (e.target.closest('.pt')) scheduleTipHide(); });
+  const abrirPt = pt => { if (!pt) return; ui.cierreSel = pt.dataset.id; irA('cierres', false, true); };
+  svg.addEventListener('click', e => { const pt = e.target.closest('.pt'); if (pt) { e.preventDefault(); abrirPt(pt); } });
+  svg.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { ocultarTip(); return; }
+    const pt = e.target.closest('.pt');
+    if (pt && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirPt(pt); }
+  });
+  const tipEl = $('#tip');
+  tipEl.onmouseenter = cancelTipHide;
+  tipEl.onmouseleave = scheduleTipHide;
+}
+function mostrarTip(html, x, y) {
+  const t = $('#tip');
+  t.innerHTML = html;
+  t.style.display = 'block';
+  tipSize = { w: t.offsetWidth, h: t.offsetHeight };
+  moverTip(x, y);
+}
+function moverTip(x, y) {
+  tipPos = { x, y };
+  if (tipRaf) return;
+  tipRaf = requestAnimationFrame(() => {
+    tipRaf = 0;
+    const t = $('#tip'); if (!t || t.style.display === 'none') return;
+    const tx = Math.max(8, Math.min(tipPos.x + 14, innerWidth - tipSize.w - 8));
+    const ty = Math.max(8, tipPos.y - tipSize.h - 10);
+    t.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
   });
 }
-function mostrarTip(html, x, y) { const t = $('#tip'); t.innerHTML = html; t.style.display = 'block'; const w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.min(x + 14, innerWidth - w - 8) + 'px'; t.style.top = Math.max(8, y - h - 10) + 'px'; }
 function ocultarTip() { const t = $('#tip'); if (t) t.style.display = 'none'; }
 
 /* =====================================================================
-   12. VISTA: HISTÓRICOS
+   11. VISTA: HISTÓRICOS (sin destruir foco al filtrar)
    ===================================================================== */
-function vistaHistoricos(main) {
+function vistaHistoricos(host) {
+  const f = ui.hist;
+  host.innerHTML = `
+  <div class="view">
+    <div class="view-head">
+      <div><h1>Históricos</h1><p id="hist-sub"></p></div>
+      <div class="actions">
+        <div class="seg" id="hist-per" role="group" aria-label="Período">${[['7', '7 días'], ['30', '30 días'], ['todo', 'Todo']].map(([v, l]) => `<button type="button" data-per="${v}" aria-pressed="${f.periodo === v}">${l}</button>`).join('')}</div>
+        <label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span class="small ink2">Sitio</span><select class="inline" id="h-sitio"><option value="todos">Todos</option>${F.sitios.map(s => `<option value="${esc(s.id)}" ${f.sitio === s.id ? 'selected' : ''}>${esc(s.id)}: ${esc(s.nombre)}</option>`).join('')}</select></label>
+      </div>
+    </div>
+    <div id="hist-body" class="view" style="gap:18px"></div>
+  </div>`;
+  $$('[data-per]', host).forEach(b => b.onclick = () => {
+    f.periodo = b.dataset.per;
+    $$('[data-per]', host).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    renderHistoricosBody();
+  });
+  $('#h-sitio').onchange = e => { f.sitio = e.target.value; renderHistoricosBody(); };
+  renderHistoricosBody();
+  ui.limpiar = F.on(ev => { if (ev.tipo === 'cierres') renderHistoricosBody(); });
+}
+function renderHistoricosBody() {
+  const body = $('#hist-body'), sub = $('#hist-sub');
+  if (!body || !sub) return;
+  ui.charts.forEach(c => c.destroy()); ui.charts = [];
   const f = ui.hist, ahora = F.ahora();
   let lista = cierresCalculados().filter(c => c.qc !== 'invalido');
   if (f.periodo !== 'todo') lista = lista.filter(c => c.inicio >= ahora - (+f.periodo) * 864e5);
   if (f.sitio !== 'todos') lista = lista.filter(c => c.sitio === f.sitio);
+  sub.textContent = `${lista.length} cierres válidos o por revisar. Los inválidos y los que no tienen flujo calculado quedan fuera.`;
+  if (!lista.length) {
+    body.innerHTML = '<section class="panel empty">No hay cierres calculados en este período. Prueba con «Todo» o con otro sitio.</section>';
+    return;
+  }
   const sitios = F.sitios.filter(s => lista.some(c => c.sitio === s.id));
-  main.innerHTML = `
-  <div class="view">
-    <div class="view-head">
-      <div><h1>Históricos</h1><p>${lista.length} cierres válidos o por revisar. Los inválidos y los que no tienen flujo calculado quedan fuera.</p></div>
-      <div class="actions">
-        <div class="seg" role="group" aria-label="Período">${[['7', '7 días'], ['30', '30 días'], ['todo', 'Todo']].map(([v, l]) => `<button type="button" data-per="${v}" aria-pressed="${f.periodo === v}">${l}</button>`).join('')}</div>
-        <label class="field" style="grid-auto-flow:column;align-items:center;gap:8px"><span class="small ink2">Sitio</span><select class="inline" id="h-sitio"><option value="todos">Todos</option>${F.sitios.map(s => `<option value="${esc(s.id)}" ${f.sitio === s.id ? 'selected' : ''}>${esc(s.id)}: ${esc(s.nombre)}</option>`).join('')}</select></label>
-      </div>
-    </div>
-    ${lista.length ? `
+  body.innerHTML = `
     <section class="panel"><div class="panel-head"><h2>Efecto de la compensación barométrica</h2><p>Flujo medio por sitio; círculo vacío: con ppm crudo, círculo lleno: compensado</p></div><div id="dumbbell"></div></section>
-    <section class="panel"><div class="panel-head"><h2>Flujo por cierre</h2><p>µmol m⁻² s⁻¹</p></div><div class="chart-box"><canvas id="h-tiempo" aria-label="Flujo por cierre en el tiempo"></canvas></div></section>
+    <section class="panel"><div class="panel-head"><h2>Flujo por cierre</h2><p>µmol m⁻² s⁻¹</p></div><div class="chart-box"><canvas id="h-tiempo" role="img" aria-label="Flujo por cierre en el tiempo"></canvas></div></section>
     <div class="grid-2">
-      <section class="panel"><div class="panel-head"><h2>Flujo y temperatura del suelo</h2><p>Línea: ajuste exponencial (Q10)</p></div><div class="chart-box"><canvas id="h-ts" aria-label="Flujo contra temperatura del suelo"></canvas></div><p class="small ink2" id="q10" style="margin-top:8px"></p></section>
-      <section class="panel"><div class="panel-head"><h2>Flujo y humedad del suelo</h2><p>VWC, %</p></div><div class="chart-box"><canvas id="h-vwc" aria-label="Flujo contra humedad del suelo"></canvas></div></section>
+      <section class="panel"><div class="panel-head"><h2>Flujo y temperatura del suelo</h2><p>Línea: ajuste exponencial (Q10)</p></div><div class="chart-box"><canvas id="h-ts" role="img" aria-label="Flujo contra temperatura del suelo"></canvas></div><p class="small ink2" id="q10" style="margin-top:8px"></p></section>
+      <section class="panel"><div class="panel-head"><h2>Flujo y humedad del suelo</h2><p>VWC, %</p></div><div class="chart-box"><canvas id="h-vwc" role="img" aria-label="Flujo contra humedad del suelo"></canvas></div></section>
     </div>
-    <section class="panel"><div class="panel-head"><h2>Resumen por sitio</h2></div><div class="table-wrap"><table><thead><tr><th>Sitio</th><th class="r">Cierres</th><th class="r">Flujo medio ± DE</th><th class="r">Sin compensar</th><th class="r">Diferencia</th><th class="r">T suelo media</th><th class="r">VWC media</th></tr></thead><tbody>
-      ${sitios.map(s => { const l = lista.filter(c => c.sitio === s.id); const fc = mean(l.map(c => c.res.flux)), fs = mean(l.map(c => c.res.fluxSin)); const ts = l.map(c => c.ts).filter(v => v != null), vw = l.map(c => c.vwc).filter(v => v != null); return `<tr><td>${esc(s.id)}: ${esc(s.nombre)}</td><td class="r">${l.length}</td><td class="r">${fmt(fc, 2)} ± ${fmt(sd(l.map(c => c.res.flux)), 2)}</td><td class="r">${fmt(fs, 2)}</td><td class="r">${fmtSigned((fs - fc) / fc * 100, 0)} %</td><td class="r">${ts.length ? fmt(mean(ts), 1) + ' °C' : '—'}</td><td class="r">${vw.length ? fmt(mean(vw), 1) + ' %' : '—'}</td></tr>`; }).join('')}
-    </tbody></table></div></section>` : '<section class="panel empty">No hay cierres calculados en este período. Prueba con «Todo» o con otro sitio.</section>'}
-  </div>`;
-  $$('[data-per]', main).forEach(b => b.onclick = () => { f.periodo = b.dataset.per; irA('historicos', true); });
-  $('#h-sitio').onchange = e => { f.sitio = e.target.value; irA('historicos', true); };
-  ui.limpiar = F.on(ev => { if (ev.tipo === 'cierres') irA('historicos', true); });
-  if (!lista.length) return;
+    <section class="panel"><div class="panel-head"><h2 id="h-res-sitio">Resumen por sitio</h2></div><div class="table-wrap" tabindex="0" role="region" aria-labelledby="h-res-sitio"><table aria-labelledby="h-res-sitio"><thead><tr><th scope="col">Sitio</th><th scope="col" class="r">Cierres</th><th scope="col" class="r">Flujo medio ± DE</th><th scope="col" class="r">Sin compensar</th><th scope="col" class="r">Diferencia</th><th scope="col" class="r">T suelo media</th><th scope="col" class="r">VWC media</th></tr></thead><tbody>
+      ${sitios.map(s => {
+        const l = lista.filter(c => c.sitio === s.id);
+        const fluxes = l.map(c => c.res.flux);
+        const fc = mean(fluxes), fs = mean(l.map(c => c.res.fluxSin));
+        const de = l.length > 1 ? ` ± ${fmt(sampleSd(fluxes), 2)}` : '';
+        const dif = isFiniteNum(fc) && Math.abs(fc) > 1e-9 ? fmtSigned((fs - fc) / fc * 100, 0) + ' %' : '—';
+        const ts = l.map(c => c.ts).filter(isFiniteNum), vw = l.map(c => c.vwc).filter(isFiniteNum);
+        return `<tr><td>${esc(s.id)}: ${esc(s.nombre)}</td><td class="r">${l.length}</td><td class="r">${fmt(fc, 2)}${de}</td><td class="r">${fmt(fs, 2)}</td><td class="r">${dif}</td><td class="r">${ts.length ? fmt(mean(ts), 1) + ' °C' : '—'}</td><td class="r">${vw.length ? fmt(mean(vw), 1) + ' %' : '—'}</td></tr>`;
+      }).join('')}
+    </tbody></table></div></section>
+    <section class="panel"><div class="panel-head"><h2 id="h-det-list">Cierres incluidos</h2><p>Acceso directo por teclado al detalle de cada cierre</p></div><div class="actions">${lista.slice(0, 30).map(c => `<button type="button" class="btn btn-sm" data-open-h="${esc(c.id)}">${esc(c.id)}: ${fmt(c.res.flux, 2)} µmol</button>`).join('')}</div></section>`;
+  $$('[data-open-h]', body).forEach(b => b.onclick = () => { ui.cierreSel = b.dataset.openH; irA('cierres', false, true); });
   const porSitio = sitios.map(s => ({ s, l: lista.filter(c => c.sitio === s.id).sort((a, b) => a.inicio - b.inicio) }));
   const ds = (fnX, conLinea) => porSitio.map(({ s, l }) => ({ label: `${s.id}: ${s.nombre}`, data: l.filter(c => fnX(c) != null).map(c => ({ x: fnX(c), y: c.res.flux, id: c.id })), borderColor: tok(s.serie), backgroundColor: tok(s.serie), pointStyle: s.punto, pointRadius: 5, pointHoverRadius: 7, borderWidth: conLinea ? 1.5 : 0, showLine: conLinea, tension: 0 }));
   const tipFlux = it => `${it.dataset.label}: ${fmt(it.parsed.y, 2)} µmol m⁻² s⁻¹`;
-  const c1 = grafica($('#h-tiempo'), { type: 'scatter', data: { datasets: ds(c => c.inicio, true) }, options: opciones({ xTick: v => fecha(v), yTitle: 'µmol m⁻² s⁻¹', modo: 'nearest' }) });
-  c1.options.plugins.tooltip.callbacks = { title: it => it.length ? fechaHora(it[0].parsed.x) : '', label: tipFlux };
-  c1.options.interaction = { mode: 'nearest', intersect: true }; c1.update('none');
-  const c2 = grafica($('#h-ts'), { type: 'scatter', data: { datasets: ds(c => c.ts, false) }, options: opciones({ xTick: v => `${fmt(v, 0)} °C`, yTitle: 'µmol m⁻² s⁻¹', xTitle: 'T suelo, °C', modo: 'nearest' }) });
-  const conT = lista.filter(c => c.ts != null && c.res.flux > 0);
+  const onPtClick = chRef => (e, els) => { if (!els.length) return; const p = chRef().data.datasets[els[0].datasetIndex].data[els[0].index]; if (p && p.id) { ui.cierreSel = p.id; irA('cierres', false, true); } };
+  let c1 = null, c2 = null, c3 = null;
+  c1 = grafica($('#h-tiempo'), { type: 'scatter', data: { datasets: ds(c => c.inicio, true) }, options: opciones({ xTick: v => fecha(v), yTitle: 'µmol m⁻² s⁻¹', modo: 'nearest', intersect: true, tipCallbacks: { title: it => it.length ? fechaHora(it[0].parsed.x) : '', label: tipFlux }, onClick: onPtClick(() => c1) }) });
+  const conT = lista.filter(c => isFiniteNum(c.ts) && c.res.flux > 0);
+  const c2Datasets = ds(c => c.ts, false);
+  let q10Txt = 'Hacen falta al menos 3 cierres con temperatura de suelo distinta para estimar Q10.';
   if (conT.length >= 3) {
     const fitE = regresion(conT.map(c => c.ts), conT.map(c => Math.log(c.res.flux)));
-    const xa = Math.min(...conT.map(c => c.ts)), xb = Math.max(...conT.map(c => c.ts));
-    c2.data.datasets.push({ label: 'Ajuste Q10', data: Array.from({ length: 30 }, (_, i) => { const x = xa + (xb - xa) * i / 29; return { x, y: Math.exp(fitE.intercept + fitE.slope * x) }; }), type: 'line', borderColor: tok('--ink-2'), borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 0 });
-    $('#q10').textContent = `Q10 estimado: ${fmt(Math.exp(10 * fitE.slope), 2)} (R² ${fmt(fitE.r2, 2)} en escala log, ${conT.length} cierres).`;
-  } else $('#q10').textContent = 'Hacen falta al menos 3 cierres con temperatura de suelo para estimar Q10.';
-  c2.options.plugins.tooltip.filter = it => it.dataset.label !== 'Ajuste Q10';
-  c2.options.plugins.tooltip.callbacks = { title: it => it.length ? `${fmt(it[0].parsed.x, 1)} °C` : '', label: tipFlux };
-  c2.options.interaction = { mode: 'nearest', intersect: true }; c2.update('none');
-  const c3 = grafica($('#h-vwc'), { type: 'scatter', data: { datasets: ds(c => c.vwc, false) }, options: opciones({ xTick: v => `${fmt(v, 0)} %`, yTitle: 'µmol m⁻² s⁻¹', xTitle: 'humedad volumétrica, %', modo: 'nearest' }) });
-  c3.options.plugins.tooltip.callbacks = { title: it => it.length ? `VWC ${fmt(it[0].parsed.x, 1)} %` : '', label: tipFlux };
-  c3.options.interaction = { mode: 'nearest', intersect: true }; c3.update('none');
-  [c1, c2, c3].forEach(ch => ch.options.onClick = (e, els) => { if (!els.length) return; const p = ch.data.datasets[els[0].datasetIndex].data[els[0].index]; if (p && p.id) { ui.cierreSel = p.id; irA('cierres'); } });
+    if (isFiniteNum(fitE.slope) && Math.abs(fitE.slope) < 2) {
+      const xa = Math.min(...conT.map(c => c.ts)), xb = Math.max(...conT.map(c => c.ts));
+      c2Datasets.push({ label: 'Ajuste Q10', data: Array.from({ length: 30 }, (_, i) => { const x = xa + (xb - xa) * i / 29; return { x, y: Math.exp(fitE.intercept + fitE.slope * x) }; }), type: 'line', borderColor: tok('--ink-2'), borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 0 });
+      q10Txt = `Q10 estimado: ${fmt(Math.exp(10 * fitE.slope), 2)} (R² ${fmt(fitE.r2, 2)} en escala log, ${conT.length} cierres).`;
+    }
+  }
+  c2 = grafica($('#h-ts'), { type: 'scatter', data: { datasets: c2Datasets }, options: opciones({ xTick: v => `${fmt(v, 0)} °C`, yTitle: 'µmol m⁻² s⁻¹', xTitle: 'T suelo, °C', modo: 'nearest', intersect: true, tipFilter: it => it.dataset.label !== 'Ajuste Q10', tipCallbacks: { title: it => it.length ? `${fmt(it[0].parsed.x, 1)} °C` : '', label: tipFlux }, onClick: onPtClick(() => c2) }) });
+  $('#q10').textContent = q10Txt;
+  c3 = grafica($('#h-vwc'), { type: 'scatter', data: { datasets: ds(c => c.vwc, false) }, options: opciones({ xTick: v => `${fmt(v, 0)} %`, yTitle: 'µmol m⁻² s⁻¹', xTitle: 'humedad volumétrica, %', modo: 'nearest', intersect: true, tipCallbacks: { title: it => it.length ? `VWC ${fmt(it[0].parsed.x, 1)} %` : '', label: tipFlux }, onClick: onPtClick(() => c3) }) });
   pintarDumbbell($('#dumbbell'), porSitio);
 }
 function pintarDumbbell(el, porSitio) {
   const filas = porSitio.map(({ s, l }) => ({ s, comp: mean(l.map(c => c.res.flux)), sin: mean(l.map(c => c.res.fluxSin)) }));
-  const max = Math.max(0.5, ...filas.map(f => Math.max(f.comp, f.sin))) * 1.15;
-  const W = 760, izq = 190, der = 90, rowH = 44, H = filas.length * rowH + 34;
+  const max = Math.max(0.5, ...filas.map(f => Math.max(f.comp, f.sin))) * 1.25;
+  const W = 780, izq = 230, der = 135, rowH = 44, H = filas.length * rowH + 34;
   const X = v => izq + Math.max(0, v) / max * (W - izq - der);
   const paso = max > 6 ? 2 : max > 3 ? 1 : 0.5, ticks = []; for (let v = 0; v <= max; v += paso) ticks.push(v);
-  el.innerHTML = `<div class="table-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Flujo medio por sitio con y sin compensación" style="min-width:520px;display:block">
+  el.innerHTML = `<div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de flujo compensado contra crudo"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Flujo medio por sitio con y sin compensación" style="min-width:540px;display:block">
     <g font-family="var(--font-body)" font-size="12" fill="var(--muted)">${ticks.map(v => `<line x1="${X(v)}" y1="4" x2="${X(v)}" y2="${H - 24}" stroke="var(--grid)"/><text x="${X(v)}" y="${H - 8}" text-anchor="middle">${fmt(v, 1)}</text>`).join('')}</g>
-    ${filas.map((f, i) => { const y = 22 + i * rowH, col = `var(${f.s.serie})`, dif = (f.sin - f.comp) / f.comp * 100; return `
+    ${filas.map((f, i) => {
+      const y = 22 + i * rowH, col = `var(${f.s.serie})`;
+      const dif = isFiniteNum(f.comp) && Math.abs(f.comp) > 1e-9 ? (f.sin - f.comp) / f.comp * 100 : NaN;
+      const xRight = Math.max(X(f.comp), X(f.sin)) + 12;
+      return `
       <text x="0" y="${y + 4}" font-family="var(--font-body)" font-size="13.5" fill="var(--ink)">${esc(f.s.id)}: ${esc(f.s.nombre)}</text>
       <line x1="${X(f.sin)}" y1="${y}" x2="${X(f.comp)}" y2="${y}" stroke="${col}" stroke-width="2"/>
       <circle cx="${X(f.sin)}" cy="${y}" r="7" fill="var(--surface)" stroke="${col}" stroke-width="2"><title>Sin compensar: ${fmt(f.sin, 2)}</title></circle>
       <circle cx="${X(f.comp)}" cy="${y}" r="7" fill="${col}" stroke="var(--surface)" stroke-width="2"><title>Compensado: ${fmt(f.comp, 2)}</title></circle>
-      <text x="${Math.max(X(f.comp), X(f.sin)) + 12}" y="${y + 4}" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--ink)">${fmt(f.comp, 2)}</text>
-      <text x="${Math.min(X(f.comp), X(f.sin)) - 12}" y="${y + 4}" text-anchor="end" font-family="var(--font-body)" font-size="12.5" fill="var(--ink-2)">${fmt(f.sin, 2)} (${fmtSigned(dif, 0)} %)</text>`; }).join('')}
+      <text x="${xRight}" y="${y + 4}" font-family="var(--font-body)" font-size="12.5" fill="var(--ink)"><tspan font-weight="600">${fmt(f.comp, 2)}</tspan><tspan fill="var(--ink-2)"> vs ${fmt(f.sin, 2)} (${fmtSigned(dif, 0)} %)</tspan></text>`;
+    }).join('')}
   </svg></div><p class="small ink2" style="margin-top:6px">Usar el ppm crudo del sensor a esta altura cambia el flujo. Esa brecha es lo que tu algoritmo tiene que cerrar y justificar.</p>`;
 }
 
 /* =====================================================================
-   13. VISTA: CALIBRACIÓN (solo calibrador)
+   12. VISTA: CALIBRACIÓN (solo calibrador)
    ===================================================================== */
 const PASOS = ['Barómetros lado a lado', 'Cero de ΔP', 'CO₂ con aire exterior', 'Respuesta a la presión', 'Geometría de la cámara', 'Publicar versión'];
 function puntosGradiente() {
@@ -1361,153 +1689,235 @@ function puntosGradiente() {
     return { nombre, alt, P, T, raw };
   });
 }
-const ajusteN = pts => regresion(pts.map(p => Math.log(p.P / P0)), pts.map(p => Math.log(p.raw * (p.T + 273.15) / T0)));
-/** Lecturas seguidas con la cámara abierta, contando hacia atrás desde la última */
 function abiertas(n) {
   const k = F.camara, out = [];
-  for (let i = F.buffer.length - 1; i >= 0 && out.length < n; i--) { const r = F.buffer[i]; if (r.closure_id || (k && r.ms >= k.inicio) || dentroDeCierre(r.ms)) break; if (r.co2Raw == null) continue; out.push(r); }
+  for (let i = F.buffer.length - 1; i >= 0 && out.length < n; i--) {
+    const r = F.buffer[i];
+    if (r.closure_id || (k && r.ms >= k.inicio) || dentroDeCierre(r.ms)) break;
+    if (!isFiniteNum(r.co2Raw)) continue;
+    out.push(r);
+  }
   return out.reverse();
 }
-/** ¿La lectura cae dentro de un cierre guardado (más 60 s de ventilación después)? */
 function dentroDeCierre(ms) { return F.cierres.some(c => c.fin && ms >= c.inicio && ms <= c.fin + 60e3); }
-function listas(n = 30) { const a = abiertas(n); if (a.length < n) { toast(`Faltan ${n - a.length} lecturas con la cámara abierta. Espera y vuelve a capturar.`); return null; } return a; }
+function listas(n = 30, sensorKey = 'co2Raw') {
+  const a = abiertas(n);
+  if (a.length < n) { showAlert(`Faltan ${n - a.length} lecturas con la cámara abierta. Espera y vuelve a capturar.`); return null; }
+  const validCount = a.filter(r => isFiniteNum(r[sensorKey])).length;
+  if (validCount < Math.min(20, n)) { showAlert(`El sensor requerido no tiene suficientes lecturas válidas (${validCount}/${n}).`); return null; }
+  return a;
+}
 
-function vistaCalibracion(main) {
+function vistaCalibracion(host) {
   if (!ui.borrador) { const v = calVigente(); ui.borrador = { ...v, camara: { ...v.camara }, hecho: {} }; }
-  if (!ui.puntosP) ui.puntosP = F.modo === 'demo' ? puntosGradiente() : (leerLocal('flujo-puntos-presion') || []);
-  main.innerHTML = `
+  if (!ui.puntosP) {
+    const saved = leerLocal('flujo-puntos-presion');
+    ui.puntosP = F.modo === 'demo' ? puntosGradiente() : (Array.isArray(saved) ? saved : []);
+  }
+  host.innerHTML = `
   <div class="view">
     <div class="view-head"><div><h1>Calibración</h1><p>Cada paso cambia un borrador. Nada afecta los datos hasta que publicas la versión; las lecturas crudas nunca se sobreescriben.</p></div>
-      <span class="pill accent">Vigente: v${calVigente().version}</span></div>
+      <span class="pill accent">Vigente: v${esc(calVigente().version)}</span></div>
     <div class="stepper"><ol class="steps" id="pasos"></ol><section class="panel" id="paso"></section></div>
-    <section class="panel"><div class="panel-head"><h2>Versiones publicadas</h2></div><div class="table-wrap" id="versiones"></div></section>
+    <section class="panel"><div class="panel-head"><h2 id="ver-h">Versiones publicadas</h2></div><div class="table-wrap" id="versiones" tabindex="0" role="region" aria-labelledby="ver-h"></div></section>
   </div>`;
   pintarVersiones(); pintarPasos(); pintarPaso();
   ui.limpiar = F.on(ev => { if (ev.tipo === 'datos' && $('#vivo-cal')) pintarVivoCal(); if (ev.tipo === 'cal') pintarVersiones(); });
 }
 function pintarVersiones() {
   const el = $('#versiones'); if (!el) return;
-  el.innerHTML = `<table><thead><tr><th>Versión</th><th>Fecha</th><th class="r">n</th><th class="r">CO₂ offset</th><th class="r">Offset BME int.</th><th class="r">Offset BME ext.</th><th class="r">Cero ΔP</th><th class="r">Cámara</th><th>Nota</th></tr></thead><tbody>
-    ${[...F.cals].reverse().map(c => `<tr><td>v${c.version}${c === calVigente() ? ' <span class="pill accent">vigente</span>' : ''}</td><td>${fechaHora(c.fecha)}</td><td class="r">${fmt(c.n, 3)}</td><td class="r">${fmtSigned(c.co2Offset, 1)} ppm</td><td class="r">${fmtSigned(c.pOffInt, 2)} hPa</td><td class="r">${fmtSigned(c.pOffExt, 2)} hPa</td><td class="r">${fmt(c.dpZero, 2)} Pa</td><td class="r">${fmt(geometria(c.camara).V * 1000, 2)} L</td><td style="white-space:normal;min-width:260px">${esc(c.nota)}</td></tr>`).join('')}
+  el.innerHTML = `<table aria-labelledby="ver-h"><thead><tr><th scope="col">Versión</th><th scope="col">Fecha</th><th scope="col" class="r">n</th><th scope="col" class="r">CO₂ offset</th><th scope="col" class="r">Offset BME int.</th><th scope="col" class="r">Offset BME ext.</th><th scope="col" class="r">Cero ΔP</th><th scope="col" class="r">Cámara</th><th scope="col">Nota</th></tr></thead><tbody>
+    ${[...F.cals].reverse().map(c => `<tr><td>v${esc(c.version)}${c === calVigente() ? ' <span class="pill accent">vigente</span>' : ''}</td><td>${fechaHora(c.fecha)}</td><td class="r">${fmt(c.n, 3)}</td><td class="r">${fmtSigned(c.co2Offset, 1)} ppm</td><td class="r">${fmtSigned(c.pOffInt, 2)} hPa</td><td class="r">${fmtSigned(c.pOffExt, 2)} hPa</td><td class="r">${fmt(c.dpZero, 2)} Pa</td><td class="r">${fmt(geometria(c.camara).V * 1000, 2)} L</td><td style="white-space:normal;min-width:260px">${esc(c.nota)}</td></tr>`).join('')}
   </tbody></table>`;
 }
 function pintarPasos() {
-  $('#pasos').innerHTML = PASOS.map((p, i) => `<li><button type="button" data-p="${i}" class="${ui.borrador.hecho[i] ? 'done' : ''}" aria-current="${ui.calPaso === i ? 'step' : 'false'}"><span class="n">${ui.borrador.hecho[i] ? '✓' : i + 1}</span>${p}</button></li>`).join('');
-  $$('#pasos button').forEach(b => b.onclick = () => { ui.calPaso = +b.dataset.p; ui.charts.forEach(c => c.destroy()); ui.charts = []; pintarPasos(); pintarPaso(); });
+  $('#pasos').innerHTML = PASOS.map((p, i) => `<li><button type="button" data-p="${i}" class="${ui.borrador.hecho[i] ? 'done' : ''}"${ui.calPaso === i ? ' aria-current="step"' : ''}><span class="n" aria-hidden="true">${ui.borrador.hecho[i] ? '✓' : i + 1}</span>${p}</button></li>`).join('');
+  $$('#pasos button').forEach(b => b.onclick = async () => {
+    const step = +b.dataset.p;
+    ui.calPaso = step;
+    ui.charts.forEach(c => c.destroy()); ui.charts = [];
+    if (step === 3) {
+      try { await ensureChart(); } catch (e) { falla(e); return; }
+      if (ui.vista !== 'calibracion' || !$('#pasos') || ui.calPaso !== step) return;
+    }
+    pintarPasos(); pintarPaso();
+  });
 }
 function pintarVivoCal() {
   const el = $('#vivo-cal'); if (!el) return; const b = ui.borrador, r = abiertas(30), p = ui.calPaso;
   if (r.length < 30) { el.innerHTML = `<div style="grid-column:1/-1"><dt>Esperando lecturas estables</dt><dd>${r.length} de 30 lecturas con la cámara abierta</dd></div>`; return; }
-  const m = k => mean(r.map(x => x[k]).filter(v => v != null));
+  const m = k => mean(r.map(x => x[k]));
   if (p === 0) el.innerHTML = `<div><dt>BME280 interno, crudo</dt><dd>${fmt(m('pIntRaw'), 2)} <code>hPa, media 30 lecturas</code></dd></div><div><dt>BME280 externo, crudo</dt><dd>${fmt(m('pExtRaw'), 2)} <code>hPa, media 30 lecturas</code></dd></div><div><dt>Diferencia entre sensores</dt><dd>${fmtSigned((m('pIntRaw') - m('pExtRaw')) * 100, 0)} <code>Pa</code></dd></div>`;
-  if (p === 1) el.innerHTML = `<div><dt>ΔP crudo, puertos abiertos</dt><dd>${fmtSigned(m('dpRaw'), 2)} <code>Pa, media 30 lecturas</code></dd></div><div><dt>Ruido (desv. estándar)</dt><dd>${fmt(sd(r.map(x => x.dpRaw).filter(v => v != null)), 2)} <code>Pa</code></dd></div><div><dt>Con el cero del borrador</dt><dd>${fmtSigned(m('dpRaw') - b.dpZero, 2)} <code>Pa</code></dd></div>`;
-  if (p === 2) { const sinOff = { ...b, co2Offset: 0 }; el.innerHTML = `<div><dt>CO₂ crudo</dt><dd>${fmt(m('co2Raw'), 1)} <code>ppm, media 30 lecturas</code></dd></div><div><dt>Compensado sin offset</dt><dd>${fmt(mean(r.map(x => corregir(x, sinOff).comp).filter(isFinite)), 1)} <code>ppm</code></dd></div><div><dt>Compensado con el borrador</dt><dd>${fmt(mean(r.map(x => corregir(x, b).comp).filter(isFinite)), 1)} <code>ppm</code></dd></div>`; }
+  if (p === 1) el.innerHTML = `<div><dt>ΔP crudo, puertos abiertos</dt><dd>${fmtSigned(m('dpRaw'), 2)} <code>Pa, media 30 lecturas</code></dd></div><div><dt>Ruido (desv. estándar)</dt><dd>${fmt(sd(r.map(x => x.dpRaw)), 2)} <code>Pa</code></dd></div><div><dt>Con el cero del borrador</dt><dd>${fmtSigned(m('dpRaw') - b.dpZero, 2)} <code>Pa</code></dd></div>`;
+  if (p === 2) { const sinOff = { ...b, co2Offset: 0 }; el.innerHTML = `<div><dt>CO₂ crudo</dt><dd>${fmt(m('co2Raw'), 1)} <code>ppm, media 30 lecturas</code></dd></div><div><dt>Compensado sin offset</dt><dd>${fmt(mean(r.map(x => corregir(x, sinOff).comp)), 1)} <code>ppm</code></dd></div><div><dt>Compensado con el borrador</dt><dd>${fmt(mean(r.map(x => corregir(x, b).comp)), 1)} <code>ppm</code></dd></div>`; }
 }
 function marcar(i, msg) { ui.borrador.hecho[i] = true; pintarPasos(); toast(msg); }
 function pintarPaso() {
   const el = $('#paso'), b = ui.borrador, p = ui.calPaso, vig = calVigente();
   const tit = `<div class="panel-head"><h2>${p + 1}. ${PASOS[p]}</h2></div>`;
-  const media = (rows, k) => mean(rows.map(x => x[k]).filter(v => v != null));
+  const media = (rows, k) => mean(rows.map(x => x[k]));
   if (p === 0) {
-    const r = abiertas(30); const ref = r.length ? (media(r, 'pExtRaw') + vig.pOffExt).toFixed(2) : '';
+    const r = abiertas(30), mExt = media(r, 'pExtRaw');
+    const ref = isFiniteNum(mExt) ? (mExt + vig.pOffExt).toFixed(2) : '';
     el.innerHTML = `${tit}
       <p class="ink2">Pon los dos BME280 juntos, con la cámara abierta, al lado del barómetro de referencia. Espera a que se estabilicen y captura.</p>
       <dl class="kv" id="vivo-cal" style="margin:14px 0"></dl>
-      <div class="form-row"><div class="field"><label for="ref-p">Barómetro de referencia, hPa</label><input id="ref-p" type="number" step="0.01" value="${ref}"></div>
+      <div class="form-row"><div class="field"><label for="ref-p">Barómetro de referencia, hPa<span class="req-mark" aria-hidden="true">*</span></label><input id="ref-p" type="number" step="0.01" min="300" max="1100" value="${esc(ref)}" aria-describedby="err-ref-p"></div>
       <div><button class="btn btn-primary" id="cap-p" type="button">Capturar 30 lecturas y calcular offsets</button></div></div>
+      <p class="error-msg" id="err-ref-p" role="alert"></p>
       <p class="note" style="margin-top:12px">Si usas el METAR del aeropuerto de El Alto, ese dato viene como QNH (reducido a nivel del mar). Conviértelo a presión de estación antes de usarlo aquí.</p>
-      <div id="res-p" style="margin-top:12px" class="small ink2">Borrador: offset interno ${fmtSigned(b.pOffInt, 2)} hPa, externo ${fmtSigned(b.pOffExt, 2)} hPa.</div>`;
-    $('#cap-p').onclick = () => { const r2 = listas(); if (!r2) return; const v = +$('#ref-p').value; if (!(v > 300 && v < 1100)) { toast('Escribe la presión de referencia en hPa (entre 300 y 1100).'); return; } b.pOffInt = v - media(r2, 'pIntRaw'); b.pOffExt = v - media(r2, 'pExtRaw'); $('#res-p').innerHTML = `Nuevo borrador: offset interno <b>${fmtSigned(b.pOffInt, 2)} hPa</b>, externo <b>${fmtSigned(b.pOffExt, 2)} hPa</b> (vigente: ${fmtSigned(vig.pOffInt, 2)} y ${fmtSigned(vig.pOffExt, 2)}).`; marcar(0, 'Offsets de barómetros guardados en el borrador'); };
+      <div id="res-p" style="margin-top:12px" class="small ink2" role="status" aria-live="polite">Borrador: offset interno ${fmtSigned(b.pOffInt, 2)} hPa, externo ${fmtSigned(b.pOffExt, 2)} hPa.</div>`;
+    $('#cap-p').onclick = () => {
+      const inp = $('#ref-p'), err = $('#err-ref-p'), v = +inp.value;
+      if (!isFiniteNum(v) || v <= 300 || v >= 1100) {
+        inp.setAttribute('aria-invalid', 'true');
+        err.textContent = 'Escribe la presión de referencia en hPa (entre 300 y 1100).';
+        inp.focus();
+        return;
+      }
+      inp.setAttribute('aria-invalid', 'false'); err.textContent = '';
+      const r2 = listas(30, 'pIntRaw'); if (!r2) return;
+      const mInt = media(r2, 'pIntRaw'), mEx = media(r2, 'pExtRaw');
+      if (!isFiniteNum(mInt) || !isFiniteNum(mEx)) { showAlert('Faltan lecturas válidas de los barómetros BME280.'); return; }
+      b.pOffInt = v - mInt; b.pOffExt = v - mEx;
+      $('#res-p').innerHTML = `Nuevo borrador: offset interno <b>${fmtSigned(b.pOffInt, 2)} hPa</b>, externo <b>${fmtSigned(b.pOffExt, 2)} hPa</b> (vigente: ${fmtSigned(vig.pOffInt, 2)} y ${fmtSigned(vig.pOffExt, 2)}).`;
+      marcar(0, 'Offsets de barómetros guardados en el borrador');
+    };
   }
   if (p === 1) {
     el.innerHTML = `${tit}<p class="ink2">Deja los dos puertos del sensor de ΔP abiertos al mismo aire, sin mangueras. Lo que lea es su cero.</p>
       <dl class="kv" id="vivo-cal" style="margin:14px 0"></dl>
       <button class="btn btn-primary" id="cap-dp" type="button">Fijar cero con las últimas 30 lecturas</button>
       <p class="note" style="margin-top:12px">Además de este cero, conviene volver a poner ΔP en cero al inicio de cada cierre, con la cámara todavía abierta.</p>`;
-    $('#cap-dp').onclick = () => { const r = listas(); if (!r) return; b.dpZero = media(r, 'dpRaw'); marcar(1, `Cero de ΔP: ${fmt(b.dpZero, 2)} Pa`); pintarVivoCal(); };
+    $('#cap-dp').onclick = () => {
+      const r = listas(30, 'dpRaw'); if (!r) return;
+      const z = media(r, 'dpRaw');
+      if (!isFiniteNum(z)) { showAlert('No hay lecturas válidas del sensor ΔP.'); return; }
+      b.dpZero = z; marcar(1, `Cero de ΔP: ${fmt(b.dpZero, 2)} Pa`); pintarVivoCal();
+    };
   }
   if (p === 2) {
     el.innerHTML = `${tit}<p class="ink2">Con la cámara abierta, en aire exterior limpio y lejos de gente y tráfico, el CO₂ debería estar cerca del valor de fondo.</p>
       ${F.camara ? '<p class="note warn" style="margin-top:10px">Hay un cierre en curso. Termínalo antes de calibrar CO₂.</p>' : ''}
       <dl class="kv" id="vivo-cal" style="margin:14px 0"></dl>
-      <div class="form-row"><div class="field"><label for="ref-co2">Referencia, ppm</label><input id="ref-co2" type="number" step="0.1" value="420"></div>
-      <div><button class="btn btn-primary" id="cap-co2" type="button" ${F.camara ? 'disabled' : ''}>Calcular offset de CO₂</button></div></div>`;
-    $('#cap-co2').onclick = () => { const r = listas(); if (!r) return; const sinOff = { ...b, co2Offset: 0 }; b.co2Offset = +$('#ref-co2').value - mean(r.map(x => corregir(x, sinOff).comp).filter(isFinite)); marcar(2, `Offset de CO₂: ${fmtSigned(b.co2Offset, 1)} ppm`); pintarVivoCal(); };
+      <div class="form-row"><div class="field"><label for="ref-co2">Referencia, ppm<span class="req-mark" aria-hidden="true">*</span></label><input id="ref-co2" type="number" step="0.1" min="100" max="5000" value="420" aria-describedby="err-ref-co2"></div>
+      <div><button class="btn btn-primary" id="cap-co2" type="button" ${F.camara ? 'disabled' : ''}>Calcular offset de CO₂</button></div></div>
+      <p class="error-msg" id="err-ref-co2" role="alert"></p>`;
+    $('#cap-co2').onclick = () => {
+      const inp = $('#ref-co2'), err = $('#err-ref-co2'), ref = +inp.value;
+      if (!isFiniteNum(ref) || ref <= 100 || ref >= 5000) {
+        inp.setAttribute('aria-invalid', 'true');
+        err.textContent = 'Escribe una referencia válida de CO₂ (entre 100 y 5000 ppm).';
+        inp.focus();
+        return;
+      }
+      inp.setAttribute('aria-invalid', 'false'); err.textContent = '';
+      const r = listas(30, 'co2Raw'); if (!r) return;
+      const sinOff = { ...b, co2Offset: 0 };
+      const compMean = mean(r.map(x => corregir(x, sinOff).comp));
+      if (!isFiniteNum(compMean)) { showAlert('No se pudo calcular la media compensada (faltan presión o temperatura válidas).'); return; }
+      b.co2Offset = ref - compMean;
+      marcar(2, `Offset de CO₂: ${fmtSigned(b.co2Offset, 1)} ppm`); pintarVivoCal();
+    };
   }
   if (p === 3) {
     const pts = ui.puntosP, fit = pts.length >= 3 ? ajusteN(pts) : { slope: NaN, r2: NaN, intercept: NaN };
+    const nOk = isFiniteNum(fit.slope) && fit.slope > 0 && fit.slope < 5;
     el.innerHTML = `${tit}
       <p class="ink2">Mide aire exterior a distintas presiones (por ejemplo, de Zona Sur a El Alto); el CO₂ real casi no cambia, así que la caída del crudo con la presión revela n. Con n = 1 el sensor se comporta como gas ideal.</p>
-      <div class="form-row" style="margin-top:12px"><div class="field"><label for="lugar">Lugar de la lectura</label><input id="lugar" type="text" placeholder="p. ej. Obrajes"></div><div><button class="btn" id="add-pt" type="button">Agregar lectura actual</button></div></div>
+      <div class="form-row" style="margin-top:12px"><div class="field"><label for="lugar">Lugar de la lectura</label><input id="lugar" type="text" maxlength="80" placeholder="p. ej. Obrajes"></div><div><button class="btn" id="add-pt" type="button">Agregar lectura actual</button></div></div>
       <div class="grid-2" style="margin-top:12px">
-        <div class="chart-box">${pts.length ? '<canvas id="ch-n" aria-label="CO₂ crudo contra presión con ajuste"></canvas>' : '<div class="empty">Sin puntos todavía. En cada lugar, espera 1 minuto con la cámara abierta y agrega la lectura.</div>'}</div>
-        <div class="table-wrap"><table><thead><tr><th>Lugar</th><th class="r">Alt. m</th><th class="r">P hPa</th><th class="r">Crudo ppm</th><th></th></tr></thead><tbody>
-          ${pts.map((q, i) => `<tr><td>${esc(q.nombre)}</td><td class="r">${q.alt != null ? Math.round(q.alt) : '—'}</td><td class="r">${fmt(q.P, 1)}</td><td class="r">${fmt(q.raw, 1)}</td><td><button class="btn btn-sm" data-del="${i}" type="button" aria-label="Quitar ${esc(q.nombre)}" title="Quitar">✕</button></td></tr>`).join('')}
+        <div class="chart-box">${pts.length ? '<canvas id="ch-n" role="img" aria-label="CO₂ crudo contra presión con ajuste"></canvas>' : '<div class="empty">Sin puntos todavía. En cada lugar, espera 1 minuto con la cámara abierta y agrega la lectura.</div>'}</div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Puntos capturados por presión"><table><thead><tr><th scope="col">Lugar</th><th scope="col" class="r">Alt. m</th><th scope="col" class="r">P hPa</th><th scope="col" class="r">Crudo ppm</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead><tbody>
+          ${pts.map((q, i) => `<tr><td>${esc(q.nombre)}</td><td class="r">${isFiniteNum(q.alt) ? Math.round(q.alt) : '—'}</td><td class="r">${fmt(q.P, 1)}</td><td class="r">${fmt(q.raw, 1)}</td><td><button class="btn btn-sm" data-del="${i}" type="button" aria-label="Quitar ${esc(q.nombre)}" title="Quitar">✕</button></td></tr>`).join('')}
         </tbody></table></div>
       </div>
       <div class="actions" style="margin-top:12px">
-        <span class="pill accent">${pts.length >= 3 ? `n = ${fmt(fit.slope, 3)}, R² ${fmt(fit.r2, 4)}, ${pts.length} puntos` : 'Hacen falta al menos 3 puntos'}</span>
-        <button class="btn btn-primary" id="usar-n" type="button" ${pts.length < 3 ? 'disabled' : ''}>Usar n = ${fmt(fit.slope, 3)}</button>
+        <span class="pill accent">${nOk ? `n = ${fmt(fit.slope, 3)}, R² ${fmt(fit.r2, 4)}, ${pts.length} puntos` : 'Hacen falta al menos 3 puntos a presiones distintas'}</span>
+        <button class="btn btn-primary" id="usar-n" type="button" ${nOk ? '' : 'disabled'}>Usar n = ${nOk ? fmt(fit.slope, 3) : '—'}</button>
       </div>
       ${F.modo === 'demo' ? '<p class="note" style="margin-top:12px">Los 6 primeros puntos son de ejemplo, simulados. En la versión real empiezas sin puntos.</p>' : '<p class="note" style="margin-top:12px">Los puntos se guardan en este navegador hasta que publiques.</p>'}`;
-    if (pts.length) {
-      const P = pts.map(q => q.P), pa = Math.min(...P) - 10, pb = Math.max(...P) + 10, Tm = mean(pts.map(q => q.T));
+    if (pts.length && window.Chart) {
+      const P = pts.map(q => q.P).filter(isFiniteNum), pa = Math.min(...P) - 10, pb = Math.max(...P) + 10, Tm = mean(pts.map(q => q.T));
       const ds = [{ label: 'Puntos medidos', data: pts.map(q => ({ x: q.P, y: q.raw })), backgroundColor: tok('--s1'), borderColor: tok('--s1'), pointRadius: 5, pointHoverRadius: 7 }];
-      if (pts.length >= 3) ds.push({ label: `Ajuste, n = ${fmt(fit.slope, 2)}`, type: 'line', data: Array.from({ length: 30 }, (_, i) => { const x = pa + (pb - pa) * i / 29; return { x, y: Math.exp(fit.intercept + fit.slope * Math.log(x / P0)) * T0 / (Tm + 273.15) }; }), borderColor: tok('--ink-2'), borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0 });
-      const ch = grafica($('#ch-n'), { type: 'scatter', data: { datasets: ds }, options: opciones({ xTick: v => fmt(v, 0), xTitle: 'presión, hPa', yTitle: 'CO₂ crudo, ppm', modo: 'nearest' }) });
-      ch.options.interaction = { mode: 'nearest', intersect: true }; ch.options.plugins.tooltip.filter = it => it.datasetIndex === 0;
-      ch.options.plugins.tooltip.callbacks = { label: it => `${pts[it.dataIndex].nombre}: ${fmt(it.parsed.y, 1)} ppm a ${fmt(it.parsed.x, 1)} hPa` }; ch.update('none');
+      if (nOk && isFiniteNum(Tm)) ds.push({ label: `Ajuste, n = ${fmt(fit.slope, 2)}`, type: 'line', data: Array.from({ length: 30 }, (_, i) => { const x = pa + (pb - pa) * i / 29; return { x, y: Math.exp(fit.intercept + fit.slope * Math.log(x / P0)) * T0 / (Tm + 273.15) }; }), borderColor: tok('--ink-2'), borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0 });
+      grafica($('#ch-n'), {
+        type: 'scatter',
+        data: { datasets: ds },
+        options: opciones({ xTick: v => fmt(v, 0), xTitle: 'presión, hPa', yTitle: 'CO₂ crudo, ppm', modo: 'nearest', intersect: true, tipFilter: it => it.datasetIndex === 0, tipCallbacks: { label: it => `${pts[it.dataIndex].nombre}: ${fmt(it.parsed.y, 1)} ppm a ${fmt(it.parsed.x, 1)} hPa` } }),
+      });
     }
-    const repintar = () => { if (F.modo === 'vivo') guardarLocal('flujo-puntos-presion', pts); ui.charts.forEach(c => c.destroy()); ui.charts = []; pintarPaso(); };
-    $$('[data-del]', el).forEach(btn => btn.onclick = () => { pts.splice(+btn.dataset.del, 1); repintar(); });
-    $('#add-pt').onclick = () => { const r = listas(20); if (!r) return; const nombre = $('#lugar').value.trim() || `Lectura ${hhmm(r[r.length - 1].ms)}`; pts.push({ nombre, alt: media(r, 'alt'), P: media(r, 'pIntRaw') + b.pOffInt, T: media(r, 'tc'), raw: media(r, 'co2Raw') }); repintar(); };
-    $('#usar-n').onclick = () => { b.n = fit.slope; marcar(3, `n = ${fmt(b.n, 3)} guardado en el borrador`); };
+    const repintar = (focusId) => { if (F.modo === 'vivo') guardarLocal('flujo-puntos-presion', pts); ui.charts.forEach(c => c.destroy()); ui.charts = []; pintarPaso(); if (focusId) $(focusId)?.focus(); };
+    $$('[data-del]', el).forEach(btn => btn.onclick = () => { pts.splice(+btn.dataset.del, 1); repintar('#add-pt'); });
+    $('#add-pt').onclick = () => {
+      const r = listas(20, 'co2Raw'); if (!r) return;
+      const pInt = media(r, 'pIntRaw'), tc = media(r, 'tc'), raw = media(r, 'co2Raw');
+      if (!isFiniteNum(pInt) || !isFiniteNum(tc) || !isFiniteNum(raw)) { showAlert('Faltan lecturas válidas de presión, temperatura o CO₂.'); return; }
+      const nombre = $('#lugar').value.trim() || `Lectura ${hhmm(r[r.length - 1].ms)}`;
+      pts.push({ nombre, alt: media(r, 'alt'), P: pInt + b.pOffInt, T: tc, raw });
+      repintar('#add-pt');
+    };
+    $('#usar-n').onclick = () => { if (!nOk) return; b.n = fit.slope; marcar(3, `n = ${fmt(b.n, 3)} guardado en el borrador`); };
   }
   if (p === 4) {
     const k = b.camara;
     el.innerHTML = `${tit}<p class="ink2">Mide la cámara real después de imprimirla o cortarla. El volumen efectivo descuenta lo que el collar entra en el suelo.</p>
       <div class="form-row" style="margin-top:12px">
-        <div class="field"><label for="g-d">Diámetro interno, cm</label><input id="g-d" type="number" step="0.1" value="${k.diam}"></div>
-        <div class="field"><label for="g-h">Alto total cámara + collar, cm</label><input id="g-h" type="number" step="0.1" value="${k.alto}"></div>
-        <div class="field"><label for="g-i">Inserción del collar, cm</label><input id="g-i" type="number" step="0.1" value="${k.insercion}"></div>
-      </div><dl class="kv" id="geo" style="margin-top:14px"></dl>`;
-    const upd = () => {
-      k.diam = +$('#g-d').value || k.diam; k.alto = +$('#g-h').value || k.alto; k.insercion = +$('#g-i').value || 0;
-      const g = geometria(k), r = F.buffer.slice(-10), P = r.length ? (media(r, 'pIntRaw') + b.pOffInt) * 100 : 64000, T = r.length ? media(r, 'tc') + 273.15 : 288;
+        <div class="field"><label for="g-d">Diámetro interno, cm</label><input id="g-d" type="number" step="0.1" min="1" max="200" value="${esc(k.diam)}"></div>
+        <div class="field"><label for="g-h">Alto total cámara + collar, cm</label><input id="g-h" type="number" step="0.1" min="2" max="200" value="${esc(k.alto)}"></div>
+        <div class="field"><label for="g-i">Inserción del collar, cm</label><input id="g-i" type="number" step="0.1" min="0" max="150" value="${esc(k.insercion)}"></div>
+      </div><p class="error-msg" id="err-geo" role="alert"></p><dl class="kv" id="geo" style="margin-top:14px"></dl>`;
+    const upd = (markDone = false) => {
+      const d = +$('#g-d').value, h = +$('#g-h').value, ins = +$('#g-i').value;
+      const err = $('#err-geo');
+      if (!isFiniteNum(d) || d <= 0 || d > 200 || !isFiniteNum(h) || h <= 0 || h > 200 || !isFiniteNum(ins) || ins < 0 || ins >= h) {
+        err.textContent = 'Dimensiones inválidas: el diámetro y alto deben ser positivos y la inserción menor que el alto total.';
+        return;
+      }
+      err.textContent = '';
+      k.diam = d; k.alto = h; k.insercion = ins;
+      const g = geometria(k), r = F.buffer.slice(-10), mP = media(r, 'pIntRaw'), mT = media(r, 'tc');
+      const P = isFiniteNum(mP) ? (mP + b.pOffInt) * 100 : 64000, T = isFiniteNum(mT) ? mT + 273.15 : 288;
       const kf = P * g.V / (R * T * g.A);
       $('#geo').innerHTML = `<div><dt>Volumen efectivo</dt><dd>${fmt(g.V * 1000, 3)} <code>L</code></dd></div><div><dt>Área de suelo</dt><dd>${fmt(g.A * 1e4, 1)} <code>cm²</code></dd></div><div><dt>Altura efectiva</dt><dd>${fmt(k.alto - k.insercion, 1)} <code>cm</code></dd></div><div><dt>1 ppm/s equivale a</dt><dd>${fmt(kf, 2)} <code>µmol m⁻² s⁻¹ a la presión de ahora</code></dd></div>`;
-      ui.borrador.hecho[4] = true; pintarPasos();
+      if (markDone) { ui.borrador.hecho[4] = true; pintarPasos(); }
     };
-    $$('#g-d,#g-h,#g-i').forEach(i => i.addEventListener('input', upd)); upd();
+    $$('#g-d,#g-h,#g-i').forEach(i => i.addEventListener('input', () => upd(true)));
+    upd(false);
   }
   if (p === 5) {
-    const filas = [['n', vig.n, b.n, 3, ''], ['CO₂ offset', vig.co2Offset, b.co2Offset, 1, ' ppm'], ['Offset BME interno', vig.pOffInt, b.pOffInt, 2, ' hPa'], ['Offset BME externo', vig.pOffExt, b.pOffExt, 2, ' hPa'], ['Cero de ΔP', vig.dpZero, b.dpZero, 2, ' Pa'], ['Volumen de cámara', geometria(vig.camara).V * 1000, geometria(b.camara).V * 1000, 3, ' L']];
+    const gVig = geometria(vig.camara), gB = geometria(b.camara);
+    const filas = [['n', vig.n, b.n, 3, ''], ['CO₂ offset', vig.co2Offset, b.co2Offset, 1, ' ppm'], ['Offset BME interno', vig.pOffInt, b.pOffInt, 2, ' hPa'], ['Offset BME externo', vig.pOffExt, b.pOffExt, 2, ' hPa'], ['Cero de ΔP', vig.dpZero, b.dpZero, 2, ' Pa'], ['Volumen de cámara', gVig.V * 1000, gB.V * 1000, 3, ' L']];
     el.innerHTML = `${tit}
-      <div class="table-wrap"><table><thead><tr><th>Parámetro</th><th class="r">v${vig.version} vigente</th><th class="r">Borrador</th><th>Cambio</th></tr></thead><tbody>
-        ${filas.map(([n, a, c, d, u]) => `<tr><td>${n}</td><td class="r">${fmt(a, d)}${u}</td><td class="r"><b>${fmt(c, d)}${u}</b></td><td>${Math.abs(a - c) > Math.pow(10, -d) ? '<span class="pill accent">cambia</span>' : '<span class="muted small">igual</span>'}</td></tr>`).join('')}
+      <div class="table-wrap"><table><thead><tr><th scope="col">Parámetro</th><th scope="col" class="r">v${esc(vig.version)} vigente</th><th scope="col" class="r">Borrador</th><th scope="col">Cambio</th></tr></thead><tbody>
+        ${filas.map(([n, a, c, d, u]) => `<tr><td>${n}</td><td class="r">${fmt(a, d)}${u}</td><td class="r"><b>${fmt(c, d)}${u}</b></td><td>${isFiniteNum(a) && isFiniteNum(c) && Math.abs(a - c) > Math.pow(10, -d) ? '<span class="pill accent">cambia</span>' : '<span class="muted small">igual</span>'}</td></tr>`).join('')}
       </tbody></table></div>
-      <div class="field" style="margin-top:12px"><label for="nota">Nota de la versión</label><textarea id="nota" rows="2">${Object.keys(b.hecho).length ? 'Pasos: ' + Object.keys(b.hecho).map(i => PASOS[i]).join('; ') + '.' : ''}</textarea></div>
+      <div class="field" style="margin-top:12px"><label for="nota">Nota de la versión</label><textarea id="nota" rows="2" maxlength="500">${Object.keys(b.hecho).length ? 'Pasos: ' + Object.keys(b.hecho).map(i => PASOS[i]).join('; ') + '.' : ''}</textarea></div>
       <div class="actions" style="margin-top:12px"><button class="btn btn-primary" id="publicar" type="button">Publicar nueva versión</button><button class="btn" id="descartar" type="button">Descartar borrador</button></div>
       <p class="small muted" style="margin-top:10px">Al publicar, la web calcula con ella las lecturas nuevas y el nodo la recibe en su próxima consulta. Los cierres viejos se pueden recalcular desde su detalle.</p>`;
     $('#publicar').onclick = async () => {
+      if (![b.n, b.co2Offset, b.pOffInt, b.pOffExt, b.dpZero].every(isFiniteNum) || !isFiniteNum(geometria(b.camara).V) || b.n <= 0) {
+        showAlert('El borrador contiene valores inválidos o incompletos. Revisa los pasos anteriores.');
+        return;
+      }
       const btn = $('#publicar'); btn.disabled = true;
       try {
         const nueva = await F.publicarCalibracion({ nota: $('#nota').value.trim() || 'Sin nota', n: b.n, co2Offset: b.co2Offset, pOffInt: b.pOffInt, pOffExt: b.pOffExt, dpZero: b.dpZero, camara: { ...b.camara } });
         ui.borrador = null; ui.calPaso = 0; if (F.modo === 'vivo') { ui.puntosP = null; guardarLocal('flujo-puntos-presion', []); }
-        toast(`Versión v${nueva.version} publicada`); irA('calibracion', true);
+        toast(`Versión v${nueva.version} publicada`); irA('calibracion', true, true);
       } catch (e) { falla(e); btn.disabled = false; }
     };
-    $('#descartar').onclick = () => { ui.borrador = null; ui.calPaso = 0; toast('Borrador descartado'); irA('calibracion', true); };
+    $('#descartar').onclick = () => { ui.borrador = null; ui.calPaso = 0; toast('Borrador descartado'); irA('calibracion', true, true); };
   }
   pintarVivoCal();
 }
 
 /* =====================================================================
-   14. VISTA: DISPOSITIVO (solo calibrador)
+   13. VISTA: DISPOSITIVO (solo calibrador)
    ===================================================================== */
-function vistaDispositivo(main) {
+function vistaDispositivo(host) {
   const demo = F.modo === 'demo';
-  main.innerHTML = `
+  host.innerHTML = `
   <div class="view">
     <div class="view-head"><div><h1>Dispositivo</h1><p>Estado del nodo de campo y de cada sensor según su última lectura.</p></div></div>
     <div class="grid-2">
@@ -1519,13 +1929,13 @@ function vistaDispositivo(main) {
           ${segVel()}
         </div></section>` : `<section class="panel"><div class="panel-head"><h2>Conexión con la nube</h2></div><dl class="kv" id="nube"></dl></section>`}
     </div>
-    <section class="panel"><div class="panel-head"><h2>Sensores</h2><p>Bus y dirección según el diagrama de conexiones</p></div>
-      <div class="table-wrap"><table><thead><tr><th>Sensor</th><th>Mide</th><th>Bus</th><th class="r">Última lectura</th><th>Estado</th></tr></thead><tbody id="sens"></tbody></table></div>
+    <section class="panel"><div class="panel-head"><h2 id="sens-h">Sensores</h2><p>Bus y dirección según el diagrama de conexiones</p></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sens-h"><table aria-labelledby="sens-h"><thead><tr><th scope="col">Sensor</th><th scope="col">Mide</th><th scope="col">Bus</th><th scope="col" class="r">Última lectura</th><th scope="col">Estado</th></tr></thead><tbody id="sens"></tbody></table></div>
     </section>
   </div>`;
   if (demo) {
     $('#sw-off').onchange = e => { const antes = F.pendientes; F.online = !e.target.checked; toast(F.online ? `Señal recuperada: ${antes} filas sincronizadas desde la SD` : 'Señal perdida: el nodo guarda en la SD'); renderTopbar(); pintarDisp(); };
-    engancharVel(main);
+    engancharVel(host);
   }
   pintarDisp();
   ui.limpiar = F.on(() => pintarDisp());
@@ -1540,22 +1950,21 @@ function pintarDisp() {
     <div><dt>Conexión</dt><dd>${esc(F.conexion().texto)}</dd></div>
     ${F.modo === 'demo' ? `<div><dt>Filas pendientes en la SD</dt><dd>${F.pendientes}</dd></div>` : ''}
     <div><dt>Batería 2S</dt><dd>${fmt(v, 2)} V <code>${fmt(pct, 0)} %</code></dd></div>
-    <div><dt>GPS</dt><dd>${r.gps_fix ? `Fix, ${r.sats ?? '—'} satélites` : 'Sin fix'}</dd></div>
-    <div><dt>Posición</dt><dd>${r.lat != null ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : '—'} <code>${r.alt != null ? Math.round(r.alt) + ' m' : ''}</code></dd></div>
-    <div><dt>Hora de la última lectura</dt><dd>${isoUTC(r.ms)}</dd></div>
-    <div><dt>Calibración vigente</dt><dd>v${cal.version}</dd></div>
-    <div><dt>Secuencia</dt><dd>${r.seq}</dd></div>`;
-  const ok = x => x != null && isFinite(x);
+    <div><dt>GPS</dt><dd>${r.gps_fix ? `Fix, ${esc(r.sats ?? '—')} satélites` : 'Sin fix'}</dd></div>
+    <div><dt>Posición</dt><dd>${isFiniteNum(r.lat) && isFiniteNum(r.lon) ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : '—'} <code>${isFiniteNum(r.alt) ? Math.round(r.alt) + ' m' : ''}</code></dd></div>
+    <div><dt>Hora de la última lectura</dt><dd>${isoUTC(r.ms) || '—'}</dd></div>
+    <div><dt>Calibración vigente</dt><dd>v${esc(cal.version)}</dd></div>
+    <div><dt>Secuencia</dt><dd>${esc(r.seq ?? '—')}</dd></div>`;
   const sens = [
-    ['Senseair K30 FR', 'CO₂ crudo', 'UART2', ok(r.co2Raw), `${fmt(r.co2Raw, 1)} ppm`],
-    ['BME280 interno', 'P, T, HR en cámara', 'I²C 0x76', ok(r.pIntRaw), `${fmt(c.Pc, 2)} hPa`],
-    ['BME280 externo', 'P, T, HR ambiente', 'I²C 0x77', ok(r.pExtRaw), `${fmt(c.Pa, 2)} hPa`],
-    ['MPXV7002DP + ADS1115', 'ΔP cámara − ambiente', 'I²C 0x48', ok(r.dpRaw), `${fmtSigned(c.dP, 2)} Pa`],
-    ['DS18B20', 'T suelo', '1-Wire', ok(r.ts), `${fmt(r.ts, 1)} °C`],
-    ['Capacitivo v1.2', 'Humedad de suelo', 'ADC1 GPIO34', ok(r.soilRaw), `${r.soilRaw ?? '—'} cuentas`],
-    ['GPS NEO-6M', 'Posición y hora UTC', 'UART1', !!r.gps_fix, r.sats != null ? `${r.sats} sat.` : '—'],
+    ['Senseair K30 FR', 'CO₂ crudo', 'UART2', isFiniteNum(r.co2Raw), `${fmt(r.co2Raw, 1)} ppm`],
+    ['BME280 interno', 'P, T, HR en cámara', 'I²C 0x76', isFiniteNum(r.pIntRaw), `${fmt(c.Pc, 2)} hPa`],
+    ['BME280 externo', 'P, T, HR ambiente', 'I²C 0x77', isFiniteNum(r.pExtRaw), `${fmt(c.Pa, 2)} hPa`],
+    ['MPXV7002DP + ADS1115', 'ΔP cámara − ambiente', 'I²C 0x48', isFiniteNum(r.dpRaw), `${fmtSigned(c.dP, 2)} Pa`],
+    ['DS18B20', 'T suelo', '1-Wire', isFiniteNum(r.ts), `${fmt(r.ts, 1)} °C`],
+    ['Capacitivo v1.2', 'Humedad de suelo', 'ADC1 GPIO34', isFiniteNum(r.soilRaw), `${esc(r.soilRaw ?? '—')} cuentas`],
+    ['GPS NEO-6M', 'Posición y hora UTC', 'UART1', !!r.gps_fix, r.sats != null ? `${esc(r.sats)} sat.` : '—'],
   ];
-  $('#sens').innerHTML = sens.map(([a, b, cc, bien, val]) => `<tr><td>${a}</td><td>${b}</td><td>${cc}</td><td class="r">${val}</td><td><span class="pill ${bien ? 'good' : 'warn'}"><span class="dot"></span>${bien ? 'Responde' : 'Sin dato'}</span></td></tr>`).join('');
+  $('#sens').innerHTML = sens.map(([a, b, cc, bien, val]) => `<tr><td>${a}</td><td>${b}</td><td>${cc}</td><td class="r">${val}</td><td><span class="pill ${bien ? 'good' : 'warn'}"><span class="dot" aria-hidden="true"></span>${bien ? 'Responde' : 'Sin dato'}</span></td></tr>`).join('');
   pintarNube();
 }
 function pintarNube() {
@@ -1564,25 +1973,12 @@ function pintarNube() {
 }
 
 /* =====================================================================
-   15. VISTA: EXPORTAR
+   14. VISTA: EXPORTAR (preview ligero + búsqueda binaria de cierres)
    ===================================================================== */
-const COLS = ['timestamp_utc', 'device_id', 'closure_id', 'seq', 'lat', 'lon', 'alt_m', 'gps_fix', 'CO2_raw_ppm', 'CO2_comp_ppm', 'P_chamber_hPa', 'P_ambient_hPa', 'deltaP_Pa', 'T_chamber_C', 'RH_chamber_pct', 'T_ambient_C', 'RH_ambient_pct', 'T_soil_C', 'soil_moisture_raw', 'soil_vwc_pct', 'batt_V', 'cal_version', 'flags'];
-const n = (v, d) => (v == null || !isFinite(v)) ? '' : (+v).toFixed(d);
-function cierreDe(ms) { const c = F.cierres.find(c => c.fin && ms >= c.inicio && ms <= c.fin) || (F.camara && ms >= F.camara.inicio ? F.camara : null); return c ? c.id : ''; }
-function csvLecturas(rows, cal, idCierre) {
-  const L = [COLS.join(',')];
-  rows.forEach(r => { const c = corregir(r, cal); L.push([isoUTC(r.ms), r.device_id || CONFIG.DEVICE_ID, idCierre || r.closure_id || cierreDe(r.ms), r.seq, n(r.lat, 6), n(r.lon, 6), n(r.alt, 1), r.gps_fix ?? '', n(r.co2Raw, 1), n(c.comp, 1), n(c.Pc, 2), n(c.Pa, 2), n(c.dP, 2), n(r.tc, 2), n(r.rhc, 1), n(r.ta, 2), n(r.rha, 1), n(r.ts, 2), r.soilRaw ?? '', n(r.vwc, 1), n(r.batt, 2), cal.version, r.flags || ''].join(',')); });
-  return L.join('\n');
-}
-function csvCierres(lista) {
-  const L = ['closure_id,device_id,site_id,site_name,t_start_utc,duration_s,lat,lon,chamber_volume_L,chamber_area_m2,P_mean_hPa,T_mean_C,slope_ppm_s,r2,n_points,flux_umol_m2_s,flux_uncomp_umol_m2_s,dP_min_Pa,dP_max_Pa,T_soil_C,soil_vwc_pct,cal_version,qc_status'];
-  lista.forEach(c => { const r = c.res || {}; L.push([c.id, CONFIG.DEVICE_ID, c.sitio || '', `"${sitio(c.sitio).nombre}"`, isoUTC(c.inicio), c.dur ?? '', n(c.lat, 6), n(c.lon, 6), n(r.V * 1000, 3), n(r.A, 5), n(r.Pm, 2), n(r.Tm, 2), n(r.slope, 5), n(r.r2, 4), r.n ?? '', n(r.flux, 4), n(r.fluxSin, 4), n(r.dpMin, 2), n(r.dpMax, 2), n(c.ts, 2), n(c.vwc, 1), c.cal ?? '', c.qc].join(',')); });
-  return L.join('\n');
-}
-function vistaExportar(main) {
+function vistaExportar(host) {
   const demo = F.modo === 'demo';
   const sel = ui.cierreSel && F.cierres.find(c => c.id === ui.cierreSel);
-  main.innerHTML = `
+  host.innerHTML = `
   <div class="view">
     <div class="view-head"><div><h1>Exportar</h1><p>CSV con el mismo formato que escribe el nodo, con el CO₂ compensado según la calibración vigente${demo ? '. En el modo demostración se copia en lugar de descargarse' : ''}.</p></div></div>
     <section class="panel">
@@ -1594,60 +1990,131 @@ function vistaExportar(main) {
         </div>
         ${demo ? '' : `<label class="field" style="grid-auto-flow:column;align-items:center;gap:8px" id="rango-wrap"><span class="small ink2">Rango</span><select class="inline" id="ex-rango">${[[600, 'Últimos 10 min'], [3600, 'Última hora'], [86400, 'Últimas 24 h'], [604800, 'Últimos 7 días']].map(([v, l]) => `<option value="${v}" ${ui.expoRango === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`}
         <span style="flex:1"></span>
-        <span class="small muted" id="ex-n"></span>
+        <span class="small muted" id="ex-n" aria-live="polite"></span>
         <button class="btn" id="copiar" type="button">Copiar CSV</button>
         ${demo ? '' : '<button class="btn btn-primary" id="descargar" type="button">Descargar CSV</button>'}
       </div>
       <textarea class="csv" id="csv" readonly aria-label="Vista previa del CSV" style="margin-top:12px"></textarea>
     </section>
   </div>`;
-  let ultimo = '';
-  const generar = async () => {
-    if (ui.expo === 'cierres') return csvCierres([...F.cierres].sort((a, b) => a.inicio - b.inicio));
-    if (ui.expo === 'muestras' && sel) return csvLecturas(await F.cargarMuestras(sel), F.cals.find(c => c.version === sel.cal) || calVigente(), sel.id);
+  const csvOpts = () => ({
+    deviceId: CONFIG.DEVICE_ID,
+    intervals: buildClosureIntervals(F.cierres, F.camara),
+    sitioNombre: id => sitio(id).nombre,
+  });
+  let cachedFull = null;
+  const generar = async (previewOnly = false) => {
+    const opts = csvOpts();
+    if (ui.expo === 'cierres') return csvCierres([...F.cierres].sort((a, b) => (a.inicio || 0) - (b.inicio || 0)), opts);
+    if (ui.expo === 'muestras' && sel) return csvLecturas(await F.cargarMuestras(sel), F.cals.find(c => c.version === sel.cal) || calVigente(), sel.id, opts);
     const hasta = F.ahora(), desde = demo ? hasta - 600e3 : hasta - ui.expoRango * 1000;
-    return csvLecturas(await F.lecturas(desde, hasta), calVigente());
+    const rows = previewOnly && F.modo === 'vivo'
+      ? await F.lecturas(desde, hasta, 60000, 40)
+      : await F.lecturas(desde, hasta);
+    return csvLecturas(rows, calVigente(), '', opts);
+  };
+  const setBusy = busy => {
+    const cp = $('#copiar'), dl = $('#descargar');
+    if (cp) cp.disabled = busy;
+    if (dl) dl.disabled = busy;
   };
   const pintar = async () => {
-    $('#csv').value = 'Preparando…';
-    try { ultimo = await generar(); } catch (e) { falla(e); ultimo = ''; }
-    const lineas = ultimo.split('\n');
+    const req = ++ui.expReq;
+    cachedFull = null;
+    const ta = $('#csv'), cnt = $('#ex-n');
+    if (!ta || !cnt) return;
+    ta.value = 'Preparando vista previa…';
+    setBusy(true);
+    let preview = '';
+    try { preview = await generar(true); } catch (e) { falla(e); preview = ''; }
+    if (req !== ui.expReq || !$('#csv')) return;
+    if (ui.expo !== 'lecturas' || F.modo === 'demo') cachedFull = preview;
+    const lineas = preview.split('\n');
     $('#csv').value = lineas.slice(0, 40).join('\n') + (lineas.length > 40 ? `\n… ${lineas.length - 40} filas más` : '');
-    $('#ex-n').textContent = `${Math.max(0, lineas.length - 1)} filas`;
+    $('#ex-n').textContent = (ui.expo === 'lecturas' && F.modo === 'vivo' && lineas.length > 40)
+      ? 'Vista previa (40 filas)'
+      : `${Math.max(0, lineas.length - 1)} filas`;
+    setBusy(false);
+  };
+  const getFull = async () => {
+    if (cachedFull != null) return cachedFull;
+    setBusy(true);
+    try { cachedFull = await generar(false); return cachedFull; }
+    finally { setBusy(false); }
   };
   pintar();
-  $$('[data-ex]', main).forEach(b => b.onclick = () => { ui.expo = b.dataset.ex; $$('[data-ex]', main).forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); });
+  $$('[data-ex]', host).forEach(b => b.onclick = () => { ui.expo = b.dataset.ex; $$('[data-ex]', host).forEach(x => x.setAttribute('aria-pressed', x === b)); pintar(); });
   const rs = $('#ex-rango'); if (rs) rs.onchange = e => { ui.expoRango = +e.target.value; pintar(); };
-  $('#copiar').onclick = async () => { try { await navigator.clipboard.writeText(ultimo); toast(`CSV copiado: ${ultimo.split('\n').length - 1} filas`); } catch (e) { const ta = $('#csv'); ta.value = ultimo; ta.focus(); ta.select(); toast('No se pudo copiar automáticamente. El CSV completo quedó seleccionado: usa Ctrl+C.'); } };
+  $('#copiar').onclick = async () => {
+    try {
+      const full = await getFull();
+      await navigator.clipboard.writeText(full);
+      toast(`CSV copiado: ${Math.max(0, full.split('\n').length - 1)} filas`);
+    } catch (e) {
+      const ta = $('#csv');
+      if (ta) { ta.focus(); ta.select(); }
+      toast('No se pudo copiar automáticamente. Usa Ctrl+C.');
+    }
+  };
   const dl = $('#descargar');
-  if (dl) dl.onclick = () => { const blob = new Blob([ultimo], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `flujo-co2_${ui.expo}_${isoUTC(F.ahora()).slice(0, 16).replace(/[:T]/g, '-')}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  if (dl) dl.onclick = async () => {
+    try {
+      const full = await getFull();
+      const blob = new Blob([full], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `flujo-co2_${ui.expo}_${isoUTC(F.ahora()).slice(0, 16).replace(/[:T]/g, '-')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } catch (e) { falla(e); }
+  };
 }
 
 const VISTA_FN = { 'en-vivo': vistaEnVivo, 'cierres': vistaCierres, 'mapa': vistaMapa, 'historicos': vistaHistoricos, 'calibracion': vistaCalibracion, 'dispositivo': vistaDispositivo, 'exportar': vistaExportar };
 
 /* =====================================================================
-   16. ARRANQUE
+   15. ARRANQUE Y CICLO DE VIDA
    ===================================================================== */
-/** El cierre termina solo al cumplir su duración, medida con la hora de las lecturas del nodo.
- *  Si el nodo deja de enviar, se cierra igual un minuto después de la hora prevista. */
 function revisarAutoFin() {
   const k = F.camara;
   if (!k || ui.rol !== 'calibrador' || ui.ocupado) return;
   const tUlt = k.muestras.length ? k.muestras[k.muestras.length - 1].t : 0;
   const vencido = tUlt >= k.durObj || (F.modo === 'vivo' && (Date.now() - k.inicio) / 1000 >= k.durObj + 60);
-  if (vencido) terminarCierre(true);
+  if (vencido) terminarCierre(true, true);
 }
+let globalHooked = false, liveTimer = 0;
 function enganchesGlobales() {
   F.on(() => { revisarAutoFin(); renderTopbar(); });
-  if (F.modo === 'vivo') setInterval(() => { revisarAutoFin(); renderTopbar(); }, 5000);
-  const retema = () => { if (ui.rol && $('#main')) irA(ui.vista, true); else if (!ui.rol) renderLogin(); };
-  new MutationObserver(retema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = 0; }
+  if (F.modo === 'vivo') liveTimer = setInterval(() => { if (!document.hidden) { revisarAutoFin(); renderTopbar(); } }, 5000);
+  if (globalHooked) return;
+  globalHooked = true;
+  const retema = () => {
+    refreshTheme();
+    applyTheme(themePref, false);
+    refreshChartsTheme();
+  };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retema);
+  window.addEventListener('message', ev => {
+    if (window.parent && ev.source !== window.parent) return;
+    if (ev.data && ev.data.type === 'zykon-theme' && (ev.data.theme === 'light' || ev.data.theme === 'dark')) {
+      applyTheme(ev.data.theme, false);
+      refreshChartsTheme();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (F && F.modo === 'demo') {
+      if (document.hidden) F.stopTimer();
+      else F.startTimer();
+    }
+  });
+  window.addEventListener('pagehide', () => { if (F && F.desuscribir) F.desuscribir(); });
+  window.addEventListener('pageshow', ev => { if (ev.persisted && F && F.suscribir && ui.rol) F.suscribir(); });
 }
 
 async function arrancar() {
-  if (!window.Chart) { $('#app').innerHTML = '<div class="empty" style="padding:80px">No se pudo cargar la librería de gráficas. Revisa la conexión y recarga la página.</div>'; return; }
-  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  applyTheme(themePref, false);
   if (!DEMO_FORZADO && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY) {
     try { if (!window.supabase) await cargarScript(SUPABASE_JS); F = new FuenteSupabase(CONFIG); }
     catch (e) { $('#app').innerHTML = `<div class="empty" style="padding:80px">${esc(errorAmigable(e))}</div>`; return; }
