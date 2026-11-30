@@ -253,13 +253,26 @@ table.phy td.r,table.phy th.r{text-align:right;padding-right:0}
 .e-piloto{color:var(--live)}
 .e-investigacion{color:var(--ink2)}
 .e-terminado{color:var(--ok)}
-#pj-f{margin-top:-8px}
-.pjidx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
-.pjc{display:grid;gap:10px;align-content:start;grid-template-rows:auto auto 1fr auto;text-decoration:none;color:var(--ink)}
+.tipo-badge{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;background:var(--co);color:var(--on-co);white-space:nowrap}
+.tipo-badge.t-trabajo{background:var(--ink);color:var(--bg)}
+.esp-badge{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;border:1.5px solid var(--ctl-line);background:var(--panel);color:var(--ink2);white-space:nowrap}
+.pj-filters{display:grid;gap:10px;margin-top:-4px}
+.pj-f-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pj-f-lbl{font-size:13.5px;font-weight:600;color:var(--mut);min-width:8.5em}
+.pjidx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.pjc{display:grid;gap:10px;align-content:start;grid-template-rows:auto auto auto 1fr auto auto;text-decoration:none;color:var(--ink)}
 .pjc:hover{border-color:var(--co)}
+.pjc-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pjc h3{font-size:20px}
+.pj-ctx{font-size:13.5px;font-weight:500;color:var(--co)}
 .pjc p{color:var(--ink2);font-size:15px}
 .pjc .ver{color:var(--co);font-weight:600;font-size:15px}
+.skills-block{margin:18px 0 6px;display:grid;gap:8px}
+.skills-lbl{font-size:13.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.skills-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.skill-chip{font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--zone);border:1px solid var(--line);color:var(--ink)}
+.pjx.alt .skill-chip{background:var(--panel)}
+.pj-empty{margin-top:18px;padding:20px;border:1.5px dashed var(--ctl-line);border-radius:10px;color:var(--ink2)}
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin:24px 0}
 .panel>.cifras{margin:0}
 .cifra{border-top:3px solid var(--co);padding-top:10px}
@@ -355,12 +368,14 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 <section class="band first" id="top">
   <div class="wrap fgrid">
     <div class="htext">
-      <h1 data-i="h1">Del sensor a la pantalla: robótica y sistemas embebidos hechos en La Paz.</h1>
-      <p class="lead" data-i="lede">Diseñamos el sistema completo: la electrónica y el firmware que miden o mueven, la nube que guarda cada dato y la web donde tu equipo lo usa. Abajo corre uno de nuestros nodos de campo.</p>
-      <div class="ctas"><a class="btn pri" href="#proyectos" data-i="cta1">Ver proyectos</a><a class="btn" href="#contacto" data-i="cta2">Escríbenos</a></div>
+      <p class="tag" data-i="eyebrow">Ingeniería Mecatrónica · La Paz, Bolivia</p>
+      <h1 data-i="h1">Del sensor a la pantalla: ingeniería mecatrónica, robótica y sistemas embebidos.</h1>
+      <p class="lead" data-i="lede">Como ingenieros mecatrónicos diseñamos el sistema completo: mecánica, electrónica, control y firmware que miden o mueven, la nube que guarda cada dato y la web donde tu equipo lo opera. Abajo corre uno de nuestros nodos de campo.</p>
+      <div class="ctas"><a class="btn pri" href="#proyectos" data-i="cta1">Ver proyectos y trabajos</a><a class="btn" href="#contacto" data-i="cta2">Escríbenos</a></div>
     </div>
     <table class="spec">
       <caption data-i="spc">Ficha</caption>
+      <tr><th scope="row" data-i="sp0">Especialidad</th><td data-i="sp0v">Ingeniería Mecatrónica: mecánica, electrónica, control, firmware e IA</td></tr>
       <tr><th scope="row" data-i="sp1">Empresa</th><td data-i="sp1v">Zykon LLC, registrada en EE. UU.</td></tr>
       <tr><th scope="row" data-i="sp2">Ingeniería</th><td data-i="sp2v">La Paz, Bolivia, a 3640 m</td></tr>
       <tr><th scope="row" data-i="sp3">Desde</th><td>2025</td></tr>
@@ -444,12 +459,17 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 <section class="band" id="proyectos">
   <div class="wrap">
     <div class="shead">
-      <h2 data-i="pj">Proyectos</h2>
-      <p class="lead" data-i="pjp">Lo que estamos construyendo. Cada proyecto avanza por fases, del banco de pruebas al campo, y guarda sus datos crudos.</p>
+      <h2 data-i="pj">Proyectos propios y trabajos</h2>
+      <p class="lead" data-i="pjp">Proyectos de I+D propios y trabajos de ingeniería mecatrónica. En cada tarjeta se muestran la especialidad y las habilidades técnicas aplicadas.</p>
     </div>
-    <div class="chips" id="pj-f" role="group" aria-label="Filtrar proyectos por estado"></div>
+    <div class="pj-filters">
+      <div class="pj-f-row"><span class="pj-f-lbl" id="lbl-f-tipo" data-i="flTipo">Tipo</span><div class="chips" id="pj-f-tipo" role="group" aria-labelledby="lbl-f-tipo"></div></div>
+      <div class="pj-f-row"><span class="pj-f-lbl" id="lbl-f-esp" data-i="flEsp">Especialidad</span><div class="chips" id="pj-f-esp" role="group" aria-labelledby="lbl-f-esp"></div></div>
+      <div class="pj-f-row" id="pj-f-est-row"><span class="pj-f-lbl" id="lbl-f-est" data-i="flEst">Estado</span><div class="chips" id="pj-f" role="group" aria-labelledby="lbl-f-est"></div></div>
+    </div>
     <p class="sr-only" id="pj-status" aria-live="polite"></p>
     <div class="pjidx" id="pj-idx"></div>
+    <p class="pj-empty" id="pj-empty" hidden data-i="pjNoMatch">No hay proyectos que coincidan con esa combinación de filtros.</p>
   </div>
 </section>
 <div id="pj-lista"></div>
@@ -598,10 +618,11 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 <script src="./lib/physics.js"></script>
 <script src="./lib/core.js"></script>
 <script src="./lib/arm.js"></script>
+<script src="./data/proyectos.js"></script>
 <script>
 {
 const { P0, altitudeModel, solarModel, dailySolarGain } = globalThis.ZykonPhysics;
-const { esc, safeUrl, corto, normalizarProyecto } = globalThis.ZykonCore;
+const { esc, safeUrl, corto, normalizarProyecto, filtrarProyectos } = globalThis.ZykonCore;
 const { L1, L2, L4, WZ, HOME, ik, OUT, clasificar } = globalThis.ZykonArm;
 
 /* ===== Configuración: correo que recibe los mensajes del formulario y ruta de la plataforma ===== */
@@ -661,12 +682,16 @@ const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v)
 /* ===== Textos ===== */
 const EN = {
   skip: 'Skip to content', n1: 'Services', n2: 'Projects', n3: 'Demo', n4: 'Process', n5: 'Contact',
-  h1: 'From sensor to screen: robotics and embedded systems, built in La Paz.',
-  lede: 'We design the whole system: the electronics and firmware that sense or move, the cloud that keeps every reading and the web app your team works in. One of our field nodes is running below.',
-  cta1: 'See projects', cta2: 'Contact us', spc: 'Fact sheet', sp1: 'Company', sp1v: 'Zykon LLC, registered in the U.S.', sp2: 'Engineering', sp2v: 'La Paz, Bolivia, at 3,640 m', sp3: 'Since', sp4: 'Fields', sp4v: 'Robotics, embedded systems, field IoT, edge AI and solar energy', sp5: 'Languages', sp5v: 'Spanish and English',
+  eyebrow: 'Mechatronics Engineering · La Paz, Bolivia',
+  h1: 'From sensor to screen: mechatronics engineering, robotics and embedded systems.',
+  lede: 'As mechatronics engineers we design the whole system: mechanics, electronics, control and firmware that sense or move, the cloud that keeps every reading and the web app your team operates. One of our field nodes is running below.',
+  cta1: 'See projects & work', cta2: 'Contact us', spc: 'Fact sheet',
+  sp0: 'Specialty', sp0v: 'Mechatronics Engineering: mechanics, electronics, control, firmware & AI',
+  sp1: 'Company', sp1v: 'Zykon LLC, registered in the U.S.', sp2: 'Engineering', sp2v: 'La Paz, Bolivia, at 3,640 m', sp3: 'Since', sp4: 'Fields', sp4v: 'Robotics, embedded systems, field IoT, edge AI and solar energy', sp5: 'Languages', sp5v: 'Spanish and English',
   rt: 'A CO₂ chamber node, running right now', rtn: 'Simulated in your browser with the node’s physical model and the same data format as the hardware.',
   s1: 'Sensors', s1p: 'K30 FR, two BME280s and differential ΔP', k1: 'Raw CO₂', k2: 'Pressure', s2: 'ESP32 node', s2p: 'One row per second, copy on microSD', k3: 'Row', k4: 'Chamber', s3: 'Cloud', s3p: 'Supabase: Postgres, realtime and roles', k5: 'Batches of 5 rows', k6: 'Rows stored', s4: 'Web platform', s4p: 'Compensated with calibration v3',
-  pj: 'Projects', pjp: 'What we are building. Each project moves in phases, from the bench to the field, and keeps its raw data.',
+  pj: 'In-house projects & client work', pjp: 'In-house R&D and mechatronics engineering engagements. Each card highlights the specialty and technical skills applied.',
+  flTipo: 'Type', flEsp: 'Specialty', flEst: 'Status', pjNoMatch: 'No projects match that filter combination.',
   sh: 'Time of day', sf: 'On water', sg: 'On land', stm: 'Module temperature', stm2: 'Module temperature',
   sn: 'Faiman temperature model with typical literature coefficients (U = 39 W/m²K on land, 55 on water), γ = −0.40 %/°C and clear sky. The pilot exists to measure these values instead of assuming them.',
   sv: 'What we do', svp: 'End-to-end projects, or the piece you are missing. We keep raw, versioned data, so any correction can be applied later without losing anything.',
@@ -702,7 +727,10 @@ const L = {
     altT: (h, g) => h === 0 ? 'ppm leídos donde hay 420: sin error a nivel del mar.' : `ppm leídos donde hay 420: un ${fmt(g, 0)} % menos.`,
     errN: 'Escribe tu nombre.', errE: 'Escribe un correo electrónico válido.', errM: 'Escribe tu mensaje.',
     ferr: 'Revisa los campos marcados antes de preparar el mensaje.', copied: 'Copiado al portapapeles', nocopy: 'No se pudo copiar: selecciona el texto y cópialo.', sendto: 'Envíalo a', sendFallback: 'Copia el texto de arriba para enviarlo por correo o mensajería.', msg: ['Nombre', 'Correo', 'Empresa', 'Proyecto', 'Mensaje'], subj: 'Proyecto con Zykon', spark: 'CO₂ compensado, últimos dos minutos',
-    todos: 'Todos', ver: 'Ver proyecto', vacio: 'Todavía no hay proyectos publicados.', kwp: v => `${v} kW por kWp instalado`,
+    todos: 'Todos', todas: 'Todas', ver: 'Ver ficha técnica', vacio: 'Todavía no hay proyectos publicados.', kwp: v => `${v} kW por kWp instalado`,
+    skillsLbl: 'Habilidades mecatrónicas aplicadas',
+    tipos: { propio: 'Proyecto propio', trabajo: 'Trabajo' },
+    esps: { mecatronica: 'Mecatrónica', robotica: 'Robótica', embebidos: 'Embebidos', control_iot: 'Control e IoT', ia_borde: 'IA en el borde', energia_solar: 'Energía solar' },
     solG: (a, b) => `Ahora el arreglo flotante produce <b>${a} %</b> más que el de tierra; en el día completo, ${b} % más energía.`, solN: 'Casi sin sol a esta hora.',
     pause: 'Pausar', resume: 'Reanudar', pauseAria: 'Pausar simulación en vivo', resumeAria: 'Reanudar simulación en vivo',
     pjStatus: n => `${n} proyecto${n === 1 ? '' : 's'} mostrado${n === 1 ? '' : 's'}`,
@@ -722,7 +750,10 @@ const L = {
     altT: (h, g) => h === 0 ? 'ppm read where there are 420: no error at sea level.' : `ppm read where there are 420: ${fmt(g, 0)}% too low.`,
     errN: 'Enter your name.', errE: 'Enter a valid email address.', errM: 'Enter your message.',
     ferr: 'Review the highlighted fields before preparing your message.', copied: 'Copied to clipboard', nocopy: 'Could not copy: select the text and copy it.', sendto: 'Send it to', sendFallback: 'Copy the message above to send it via email or messaging.', msg: ['Name', 'Email', 'Company', 'Project', 'Message'], subj: 'Project with Zykon', spark: 'Compensated CO₂, last two minutes',
-    todos: 'All', ver: 'View project', vacio: 'No published projects yet.', kwp: v => `${v} kW per installed kWp`,
+    todos: 'All', todas: 'All', ver: 'View datasheet', vacio: 'No published projects yet.', kwp: v => `${v} kW per installed kWp`,
+    skillsLbl: 'Mechatronics skills applied',
+    tipos: { propio: 'In-house project', trabajo: 'Client / joint work' },
+    esps: { mecatronica: 'Mechatronics', robotica: 'Robotics', embebidos: 'Embedded', control_iot: 'Control & IoT', ia_borde: 'Edge AI', energia_solar: 'Solar energy' },
     solG: (a, b) => `Right now the floating array produces <b>${a}%</b> more than the one on land; over the whole day, ${b}% more energy.`, solN: 'Barely any sun at this hour.',
     pause: 'Pause', resume: 'Resume', pauseAria: 'Pause live simulation', resumeAria: 'Resume live simulation',
     pjStatus: n => `${n} project${n === 1 ? '' : 's'} shown`,
@@ -1181,23 +1212,37 @@ function pintarSolar() {
 }
 $('#hora').addEventListener('input', pintarSolar);
 
-/* ===== 7. Proyectos: se leen de Supabase (tabla web_proyectos) y, si no hay conexión, de esta copia ===== */
-const BASE = [{"slug": "flujo-co2", "orden": 10, "publicado": true, "estado": "en_desarrollo", "widget": "altitud", "etiqueta_es": "Probado con un simulador del hardware", "etiqueta_en": "Tested with a hardware simulator", "titulo_es": "Flujo CO₂ Altiplano: medir el suelo donde la presión es 37 % menor", "titulo_en": "Flujo CO₂ Altiplano: measuring soil where air pressure is 37% lower", "resumen_es": "Una cámara cerrada mide cuánto CO₂ respira el suelo. En el Altiplano, un sensor NDIR calibrado a nivel del mar lee muy por debajo de lo real y ese error pasa directo al flujo. Hicimos el nodo, la nube y la plataforma que corrige cada lectura con una calibración versionada.", "resumen_en": "A closed chamber measures how much CO₂ the soil breathes out. On the Altiplano, an NDIR sensor calibrated at sea level reads far below the true value, and that error goes straight into the flux. We built the node, the cloud and the platform that corrects every reading with a versioned calibration.", "puntos_es": ["Nodo ESP32 con Senseair K30 FR, dos BME280, ΔP, GPS y sensores de suelo.", "Una fila por segundo; sin señal guarda en la SD y la sube sola al volver.", "Flujo por regresión lineal, con R² y control de calidad automático.", "Roles de calibrador y visualizador que protege la base de datos, no solo la página."], "puntos_en": ["ESP32 node with a Senseair K30 FR, two BME280s, ΔP, GPS and soil sensors.", "One row per second; without signal it saves to SD and uploads on its own when back online.", "Flux by linear regression, with R² and automatic quality control.", "Calibrator and viewer roles enforced by the database, not just the page."], "cifras": [], "enlaces": [{"es": "Probar la plataforma", "en": "Try the platform", "url": "#demo"}], "imagen_url": null}, {"slug": "solar-flow", "orden": 20, "publicado": true, "estado": "en_desarrollo", "widget": "solar", "etiqueta_es": "Piloto en diseño", "etiqueta_en": "Pilot in design", "titulo_es": "Solar Flow: paneles solares flotantes para el altiplano", "titulo_en": "Solar Flow: floating solar panels for the Altiplano", "resumen_es": "Una plataforma de validación doble: un arreglo fotovoltaico flotante sobre un embalse y otro igual en tierra firme, lado a lado, para medir con datos propios cuánto rinde la energía solar flotante a gran altitud en Bolivia.", "resumen_en": "A twin validation platform: a floating photovoltaic array on a reservoir and an identical one on land, side by side, to measure with our own data how floating solar performs at high altitude in Bolivia.", "puntos_es": ["Dos arreglos gemelos, flotante y terrestre, con la misma instrumentación para compararlos en idénticas condiciones.", "Telemetría de generación, irradiancia y temperatura de módulos en ambos arreglos.", "Sobre el agua los módulos trabajan más fríos, y su sombra reduce la evaporación y el crecimiento de algas.", "Planteado por fases: piloto, escalamiento y réplica en otros embalses de la región."], "puntos_en": ["Twin arrays, floating and on land, with the same instrumentation so they are compared under identical conditions.", "Telemetry of generation, irradiance and module temperature on both arrays.", "On water the modules run cooler, and their shade cuts evaporation and algae growth.", "Planned in phases: pilot, scale-up and replication on other reservoirs in the region."], "cifras": [], "enlaces": [], "imagen_url": null}, {"slug": "brazo-llm", "orden": 30, "publicado": true, "estado": "investigacion", "widget": "brazo", "etiqueta_es": "Paper para IEEE HRFEST 2026, con la Universidad Católica Boliviana", "etiqueta_en": "Paper for IEEE HRFEST 2026, with Universidad Católica Boliviana", "titulo_es": "Un brazo que entiende español: el modelo propone, la validación decide", "titulo_en": "An arm that understands Spanish: the model proposes, validation decides", "resumen_es": "Probamos LLM locales como planificadores de un brazo de 4 GDL con Kinect. El modelo solo devuelve un plan en JSON; percepción, alcance, cinemática inversa y autorización de motores son deterministas, así que nunca mueve una articulación por su cuenta.", "resumen_en": "We tested local LLMs as planners for a 4-DOF arm with a Kinect. The model only returns a JSON plan; perception, reachability, inverse kinematics and motor authorization are deterministic, so it never moves a joint on its own.", "puntos_es": [], "puntos_en": [], "cifras": [{"valor": "10", "es": "LLM locales en una Jetson Orin Nano", "en": "local LLMs on a Jetson Orin Nano"}, {"valor": "3B–14B", "es": "parámetros, cuantizados a 4 bits", "en": "parameters, 4-bit quantized"}, {"valor": "120", "es": "instrucciones en español, 3 corridas cada una", "en": "Spanish instructions, 3 runs each"}], "enlaces": [], "imagen_url": null}];
+/* ===== 7. Proyectos propios y trabajos (data/proyectos.js + sincronización opcional con Supabase) ===== */
+const LOCAL_BASE = Array.isArray(globalThis.ZYKON_PROYECTOS) ? globalThis.ZYKON_PROYECTOS.map(normalizarProyecto) : [];
+const LOCAL_BY_SLUG = new Map(LOCAL_BASE.map(p => [p.slug, p]));
 const ESTADOS = {
   es: { idea: 'Idea', en_desarrollo: 'En desarrollo', piloto: 'Piloto', investigacion: 'Investigación', terminado: 'Terminado' },
   en: { idea: 'Concept', en_desarrollo: 'In development', piloto: 'Pilot', investigacion: 'Research', terminado: 'Completed' }
 };
-let PROY = BASE.map(normalizarProyecto), filtro = 'todos';
+let PROY = [...LOCAL_BASE];
+const filtros = { tipo: 'todos', especialidad: 'todas', estado: 'todos' };
 const tx = (p, c) => (lang === 'en' && p[c + '_en']) || p[c + '_es'] || '';
 const lst = (p, c) => lang === 'en' && p[c + '_en'].length ? p[c + '_en'] : p[c + '_es'];
 const pill = p => `<span class="estado e-${p.estado}">${ESTADOS[lang][p.estado]}</span>`;
-const oculto = p => filtro !== 'todos' && p.estado !== filtro ? 'hidden' : '';
+const tipoPill = p => `<span class="tipo-badge t-${p.tipo}">${esc(t('tipos')[p.tipo] || p.tipo)}</span>`;
+const espPill = p => `<span class="esp-badge">${esc(t('esps')[p.especialidad] || p.especialidad)}</span>`;
+const skillChips = (skills, max = 0) => {
+  if (!skills || !skills.length) return '';
+  const shown = max > 0 ? skills.slice(0, max) : skills;
+  const extra = max > 0 && skills.length > max ? `<li class="skill-chip">+${skills.length - max}</li>` : '';
+  return `<ul class="skills-list">${shown.map(s => `<li class="skill-chip">${esc(s)}</li>`).join('')}${extra}</ul>`;
+};
+const coincide = p => filtrarProyectos([p], filtros).length === 1;
+const oculto = p => coincide(p) ? '' : 'hidden';
+
 function articulo(p, i, usados) {
   const w = p.widget && !usados.has(p.widget) ? (usados.add(p.widget), p.widget) : null;
-  const tit = esc(tx(p, 'titulo')), res = esc(tx(p, 'resumen')), etq = tx(p, 'etiqueta'), puntos = lst(p, 'puntos');
+  const tit = esc(tx(p, 'titulo')), res = esc(tx(p, 'resumen')), etq = tx(p, 'etiqueta'), ctx = tx(p, 'contexto'), puntos = lst(p, 'puntos');
   const imgUrl = safeUrl(p.imagen_url, { allowRelative: false });
   const img = imgUrl ? `<figure class="pimg"><img src="${esc(imgUrl)}" alt="${tit}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>` : '';
-  const meta = `<div class="pjm">${pill(p)}${etq ? `<span class="tag">${esc(etq)}</span>` : ''}</div>`;
+  const meta = `<div class="pjm">${tipoPill(p)}${espPill(p)}${pill(p)}${etq ? `<span class="tag">${esc(etq)}</span>` : ''}</div>`;
+  const ctxH = ctx ? `<p class="pj-ctx" style="margin-bottom:10px">${esc(ctx)}</p>` : '';
+  const skillsH = p.habilidades.length ? `<div class="skills-block"><span class="skills-lbl">${esc(t('skillsLbl'))}</span>${skillChips(p.habilidades)}</div>` : '';
   const feat = puntos.length ? `<ul class="feat${w === 'brazo' ? ' feat2' : ''}">${puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const cif = p.cifras.length ? `<div class="cifras">${p.cifras.map(c => `<div class="cifra"><b>${esc(c.valor)}</b><span>${esc(lang === 'en' && c.en ? c.en : c.es)}</span></div>`).join('')}</div>` : '';
   const enl = p.enlaces
@@ -1208,19 +1253,24 @@ function articulo(p, i, usados) {
       return `<a class="btn${j ? '' : ' pri'}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc((lang === 'en' && e.en) || e.es || href)}${ext ? `<span class="sr-only">${t('newTabSr')}</span>` : ''}</a>`;
     }).join('');
   const enlH = enl ? `<div class="enl">${enl}</div>` : '';
-  const abre = `<section class="band pjx${i % 2 === 0 ? ' alt' : ''}" id="p-${esc(p.slug)}" data-estado="${esc(p.estado)}" ${oculto(p)}>`;
-  if (w === 'brazo') return `${abre}<div class="wrap"><div class="shead"><div>${meta}<h2>${tit}</h2></div><div><p class="lead">${res}</p>${enlH}</div></div>${img}${feat}${cif}<div class="slot" data-w="brazo"></div></div></section>`;
+  const abre = `<section class="band pjx${i % 2 === 0 ? ' alt' : ''}" id="p-${esc(p.slug)}" data-tipo="${esc(p.tipo)}" data-esp="${esc(p.especialidad)}" data-estado="${esc(p.estado)}" ${oculto(p)}>`;
+  if (w === 'brazo') return `${abre}<div class="wrap"><div class="shead"><div>${meta}${ctxH}<h2>${tit}</h2></div><div><p class="lead">${res}</p>${skillsH}${enlH}</div></div>${img}${feat}${cif}<div class="slot" data-w="brazo"></div></div></section>`;
   let der = '', izqCif = cif, izqImg = '';
   if (w) { der = `<div class="slot" data-w="${w}"></div>`; izqImg = img; }
   else if (img) der = img;
   else if (cif) { der = `<div class="panel">${cif}</div>`; izqCif = ''; }
-  return `${abre}<div class="wrap ${der ? 'pgrid' : 'solo'}"><div>${meta}<h2>${tit}</h2><p class="lead">${res}</p>${izqImg}${feat}${izqCif}${enlH}</div>${der}</div></section>`;
+  return `${abre}<div class="wrap ${der ? 'pgrid' : 'solo'}"><div>${meta}${ctxH}<h2>${tit}</h2><p class="lead">${res}</p>${skillsH}${izqImg}${feat}${izqCif}${enlH}</div>${der}</div></section>`;
 }
+
 function aplicarFiltroEnSitio() {
-  $$('#pj-f .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === filtro ? 'true' : 'false'));
+  $$('#pj-f-tipo .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === filtros.tipo ? 'true' : 'false'));
+  $$('#pj-f-esp .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === filtros.especialidad ? 'true' : 'false'));
+  $$('#pj-f .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === filtros.estado ? 'true' : 'false'));
   let vis = 0;
   $$('#pj-lista > .pjx').forEach(sec => {
-    const show = filtro === 'todos' || sec.dataset.estado === filtro;
+    const show = (filtros.tipo === 'todos' || sec.dataset.tipo === filtros.tipo)
+      && (filtros.especialidad === 'todas' || sec.dataset.esp === filtros.especialidad)
+      && (filtros.estado === 'todos' || sec.dataset.estado === filtros.estado);
     sec.hidden = !show;
     if (show) {
       sec.classList.toggle('alt', vis % 2 === 0);
@@ -1228,25 +1278,53 @@ function aplicarFiltroEnSitio() {
     }
   });
   $$('#pj-idx > .pjc').forEach(card => {
-    card.hidden = !(filtro === 'todos' || card.dataset.estado === filtro);
+    card.hidden = !((filtros.tipo === 'todos' || card.dataset.tipo === filtros.tipo)
+      && (filtros.especialidad === 'todas' || card.dataset.esp === filtros.especialidad)
+      && (filtros.estado === 'todos' || card.dataset.estado === filtros.estado));
   });
+  $('#pj-empty').hidden = vis > 0 || PROY.length === 0;
   $('#pj-status').textContent = t('pjStatus')(vis);
 }
+
 function renderProyectos() {
-  const activeEl = document.activeElement;
-  const activeKey = activeEl && activeEl.closest && activeEl.closest('#pj-f') ? activeEl.dataset.e : null;
   const cont = $('#pj-lista'), almacen = $('#widgets'), usados = new Set();
   $$('[data-wn]', cont).forEach(nodo => almacen.appendChild(nodo));
-  const est = [...new Set(PROY.map(p => p.estado))];
-  if (filtro !== 'todos' && !est.includes(filtro)) filtro = 'todos';
+  const tiposDisp = ['propio', 'trabajo'].filter(k => PROY.some(p => p.tipo === k));
+  const espsDisp = [...new Set(PROY.map(p => p.especialidad))];
+  const estDisp = [...new Set(PROY.map(p => p.estado))];
+  if (filtros.tipo !== 'todos' && !tiposDisp.includes(filtros.tipo)) filtros.tipo = 'todos';
+  if (filtros.especialidad !== 'todas' && !espsDisp.includes(filtros.especialidad)) filtros.especialidad = 'todas';
+  if (filtros.estado !== 'todos' && !estDisp.includes(filtros.estado)) filtros.estado = 'todos';
+
   cont.innerHTML = PROY.map((p, i) => articulo(p, i, usados)).join('');
   $$('.slot[data-w]', cont).forEach(s => { const nodo = $('#w-' + s.dataset.w); if (nodo) s.appendChild(nodo); });
-  $('#pj-f').innerHTML = (est.length > 1 ? ['todos', ...est] : []).map(e => `<button class="chip" type="button" data-e="${e}" aria-pressed="${e === filtro}">${e === 'todos' ? t('todos') : ESTADOS[lang][e]} <span class="num">${e === 'todos' ? PROY.length : PROY.filter(p => p.estado === e).length}</span></button>`).join('');
-  $$('#pj-f .chip').forEach(b => b.onclick = () => { filtro = b.dataset.e; aplicarFiltroEnSitio(); });
-  $('#pj-idx').innerHTML = PROY.length ? PROY.map(p => `<a class="pjc panel" href="#p-${esc(p.slug)}" data-estado="${esc(p.estado)}" ${oculto(p)}>${pill(p)}<h3>${esc(tx(p, 'titulo'))}</h3><p>${esc(corto(tx(p, 'resumen')))}</p><span class="ver">${t('ver')}</span></a>`).join('') : `<p class="small">${t('vacio')}</p>`;
+
+  const mkChips = (elId, items, activeVal, labelFn, countFn, onPick) => {
+    const el = $(elId);
+    el.innerHTML = items.map(v => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v === activeVal}">${esc(labelFn(v))} <span class="num">${countFn(v)}</span></button>`).join('');
+    $$('.chip', el).forEach(b => b.onclick = () => { onPick(b.dataset.v); aplicarFiltroEnSitio(); });
+  };
+  mkChips('#pj-f-tipo', ['todos', ...tiposDisp], filtros.tipo, v => v === 'todos' ? t('todos') : t('tipos')[v], v => v === 'todos' ? PROY.length : PROY.filter(p => p.tipo === v).length, v => { filtros.tipo = v; });
+  mkChips('#pj-f-esp', ['todas', ...espsDisp], filtros.especialidad, v => v === 'todas' ? t('todas') : t('esps')[v], v => v === 'todas' ? PROY.length : PROY.filter(p => p.especialidad === v).length, v => { filtros.especialidad = v; });
+  $('#pj-f-est-row').hidden = estDisp.length <= 1;
+  if (estDisp.length > 1) {
+    mkChips('#pj-f', ['todos', ...estDisp], filtros.estado, v => v === 'todos' ? t('todos') : ESTADOS[lang][v], v => v === 'todos' ? PROY.length : PROY.filter(p => p.estado === v).length, v => { filtros.estado = v; });
+  }
+
+  $('#pj-idx').innerHTML = PROY.length ? PROY.map(p => {
+    const ctx = tx(p, 'contexto');
+    return `<a class="pjc panel" href="#p-${esc(p.slug)}" data-tipo="${esc(p.tipo)}" data-esp="${esc(p.especialidad)}" data-estado="${esc(p.estado)}" ${oculto(p)}>
+      <div class="pjc-meta">${tipoPill(p)}${espPill(p)}${pill(p)}</div>
+      <h3>${esc(tx(p, 'titulo'))}</h3>
+      ${ctx ? `<span class="pj-ctx">${esc(ctx)}</span>` : '<span></span>'}
+      <p>${esc(corto(tx(p, 'resumen')))}</p>
+      ${skillChips(p.habilidades, 4)}
+      <span class="ver">${t('ver')}</span>
+    </a>`;
+  }).join('') : `<p class="small">${t('vacio')}</p>`;
   aplicarFiltroEnSitio();
-  if (activeKey) { const restore = $(`#pj-f .chip[data-e="${activeKey}"]`); if (restore) restore.focus(); }
 }
+
 async function cargarRemoto() {
   if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY) return;
   try {
@@ -1255,13 +1333,25 @@ async function cargarRemoto() {
     if (!r.ok) return;
     const d = await r.json();
     if (Array.isArray(d) && d.length) {
-      const next = d.map(normalizarProyecto);
+      const next = d.map(row => {
+        const norm = normalizarProyecto(row);
+        const local = LOCAL_BY_SLUG.get(norm.slug);
+        if (!local) return norm;
+        return {
+          ...norm,
+          tipo: row.tipo ? norm.tipo : local.tipo,
+          especialidad: row.especialidad ? norm.especialidad : local.especialidad,
+          contexto_es: norm.contexto_es || local.contexto_es,
+          contexto_en: norm.contexto_en || local.contexto_en,
+          habilidades: norm.habilidades.length ? norm.habilidades : local.habilidades,
+        };
+      });
       if (JSON.stringify(next) !== JSON.stringify(PROY)) {
         PROY = next;
         renderProyectos();
       }
     }
-  } catch (e) { /* sin conexión o tabla aún sin crear: queda la copia embebida */ }
+  } catch (e) { /* sin conexión o tabla aún sin crear: queda data/proyectos.js */ }
 }
 
 /* ===== Idioma y controles ===== */
@@ -1298,7 +1388,6 @@ function aplicarIdioma(initial = false) {
   const b = $('#lang'); b.textContent = lang === 'en' ? 'ES' : 'EN'; b.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
   const ar = t('aria');
   $('#main-nav').setAttribute('aria-label', ar.nav);
-  $('#pj-f').setAttribute('aria-label', ar.pjf);
   $('#sol-svg').setAttribute('aria-label', ar.sol);
   $('#gates').setAttribute('aria-label', ar.gates);
   $('#json').setAttribute('aria-label', ar.json);
