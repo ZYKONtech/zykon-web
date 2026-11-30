@@ -42,3 +42,12 @@ test('accessibility invariants: skip links, main landmark on login, reduced-moti
   assert.equal(/<th>\s*<\/th>/.test(platHtml), false, 'plataforma.html must not have empty <th>');
   assert.equal(/aria-selected=/.test(platHtml), false, 'plataforma.html should not use aria-selected on table rows');
 });
+
+test('2-level portal and mechatronics focus architecture are wired in index.html', () => {
+  assert.ok(indexHtml.includes('./lib/portal.js'), 'index.html should load lib/portal.js');
+  assert.ok(indexHtml.includes('id="auth-dialog"'), 'index.html should include auth dialog');
+  assert.ok(indexHtml.includes('id="admin-dialog"'), 'index.html should include admin dialog');
+  assert.ok(indexHtml.includes('id="cf-gate"'), 'index.html should gate contact form behind optional client login');
+  assert.ok(indexHtml.includes('class="focus-strip"'), 'index.html should render 4-layer mechatronics focus strip');
+  assert.ok(indexHtml.includes('class="stack-groups"'), 'index.html should group mechatronics engineering stack by domain');
+});

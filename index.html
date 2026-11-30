@@ -59,15 +59,22 @@
 --legs:#6b6250;
 --pv:#14286b;
 --pvl:#8fa6e8;
+--strip:#0c1c4d;
+--grid-c:rgba(18,64,224,.06);
+--sh:0 1px 2px rgba(11,16,32,.05),0 8px 24px rgba(11,16,32,.05);
+--sh-h:0 4px 12px rgba(18,64,224,.08),0 14px 32px rgba(11,16,32,.08);
 --fd:"Space Grotesk",system-ui,sans-serif;
---fb:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+--fb:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+--fm:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
---bg:#0a0d18;--ink:#e9edff;--ink2:#b6bedb;--mut:#8f99ba;--co:#6688ff;--on-co:#08112e;
+--bg:#0a0d18;--ink:#e9edff;--ink2:#b6bedb;--mut:#8f99ba;--co:#6688ff;--on-co:#08112e;--strip:#0b132b;
+--grid-c:rgba(102,136,255,.07);--sh:0 2px 10px rgba(0,0,0,.28);--sh-h:0 10px 28px rgba(0,0,0,.42);
 --zone:#111a36;--panel:#0e1530;--line:#28335e;--ctl-line:#6d7db3;--live:#ff7d55;--ok:#4cd69d;--bad:#ff737c;
 --sky1:#0d1838;--sky2:#26346a;--mount:#1b2655;--water:#1a3f99;--water2:#4a6fd1;
 --ground:#4a4130;--pont:#cfd6ec;--legs:#a89f8a;--pv:#0b1740;--pvl:#6f86c9}}
 :root[data-theme=dark]{color-scheme:dark;
---bg:#0a0d18;--ink:#e9edff;--ink2:#b6bedb;--mut:#8f99ba;--co:#6688ff;--on-co:#08112e;
+--bg:#0a0d18;--ink:#e9edff;--ink2:#b6bedb;--mut:#8f99ba;--co:#6688ff;--on-co:#08112e;--strip:#0b132b;
+--grid-c:rgba(102,136,255,.07);--sh:0 2px 10px rgba(0,0,0,.28);--sh-h:0 10px 28px rgba(0,0,0,.42);
 --zone:#111a36;--panel:#0e1530;--line:#28335e;--ctl-line:#6d7db3;--live:#ff7d55;--ok:#4cd69d;--bad:#ff737c;
 --sky1:#0d1838;--sky2:#26346a;--mount:#1b2655;--water:#1a3f99;--water2:#4a6fd1;
 --ground:#4a4130;--pont:#cfd6ec;--legs:#a89f8a;--pv:#0b1740;--pvl:#6f86c9}
@@ -100,9 +107,9 @@ img{max-width:100%}
 .btn.sm{min-height:44px;padding:0 14px;font-size:14px;border-color:var(--ctl-line);color:var(--ink)}
 .btn.sm[aria-pressed=true]{border-color:var(--co);background:var(--panel);color:var(--co)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,24px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,24px);box-shadow:var(--sh);transition:border-color .18s,box-shadow .18s}
 /* strip */
-.strip{position:sticky;top:0;z-index:30;background:var(--strip);color:#fff;padding-inline:max(5vw,16px)}
+.strip{position:sticky;top:0;z-index:30;background:var(--strip);color:#fff;padding-inline:max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 4px 20px rgba(8,14,34,.18)}
 .nav{display:flex;align-items:center;gap:12px;min-height:62px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 23px/1 var(--fd);letter-spacing:-.01em;min-height:44px}
 .logo small{font:500 13px var(--fb);opacity:.88;align-self:flex-end;padding-bottom:2px}
@@ -114,16 +121,37 @@ img{max-width:100%}
 .lang:hover,.theme-btn:hover{background:rgba(255,255,255,.15)}
 .strip :focus-visible{outline-color:#fff}
 /* first screen */
-.first{padding-top:clamp(36px,5vw,64px);padding-bottom:0}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"t s" "r r";column-gap:clamp(24px,5vw,72px);align-items:end}
+.first{padding-top:clamp(36px,5vw,64px);padding-bottom:0;background-image:linear-gradient(var(--grid-c) 1px,transparent 1px),linear-gradient(90deg,var(--grid-c) 1px,transparent 1px);background-size:36px 36px;background-position:center top}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"t s" "f f" "r r";column-gap:clamp(24px,5vw,72px);align-items:end}
 .htext{grid-area:t}
+.htext .tag{font-family:var(--fm);font-size:13px;letter-spacing:.03em;border:1px solid var(--line)}
 .htext .lead{margin-top:18px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.spec{grid-area:s;width:100%;border-collapse:collapse;font-size:15px}
-.spec caption{text-align:left;font:600 16px var(--fd);padding-bottom:8px;color:var(--co)}
-.spec th,.spec td{padding:9px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.spec{grid-area:s;width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);display:block;padding:16px 20px}
+.spec caption{display:block;text-align:left;font:600 13px var(--fm);text-transform:uppercase;letter-spacing:.08em;padding-bottom:10px;color:var(--co)}
+.spec tbody{display:table;width:100%}
+.spec th,.spec td{padding:8px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 .spec th{font-weight:500;color:var(--mut);padding-right:18px;white-space:nowrap;width:1%}
-.spec tr:last-child>*{border-bottom:1px solid var(--line)}
+.spec tr:last-child>*{border-bottom:0}
+/* focus pillars */
+.focus-strip{grid-area:f;margin-top:clamp(28px,3.5vw,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--co);border-radius:10px;padding:16px 18px;box-shadow:var(--sh);display:grid;gap:6px;align-content:start}
+.fcard .fcode{font:600 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--co)}
+.fcard h2{font-size:17px;line-height:1.2}
+.fcard p{font-size:14px;color:var(--ink2);line-height:1.45}
+/* services & stack */
+.svc{border-top:3px solid var(--co)}
+.svc:hover,.pjc:hover{border-color:var(--co);box-shadow:var(--sh-h)}
+.svc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.svc-code{font:600 12px var(--fm);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.svc-for{font-size:13.5px;color:var(--co);font-weight:500;padding:8px 10px;border-radius:8px;background:var(--zone);line-height:1.4}
+.stack-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.sg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.sg h3{font:600 13px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--co)}
+.sg .stack{margin-top:0}
+@media(max-width:980px){.focus-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.focus-strip,.stack-groups{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.panel,.svc,.pjc{transition:none}}
 .rband{grid-area:r;margin-top:clamp(32px,4vw,52px);padding-block:clamp(24px,3vw,36px);background:var(--zone);box-shadow:0 0 0 100vmax var(--zone);clip-path:inset(0 -100vmax)}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-bottom:18px}
 .rhead h2{font-size:clamp(22px,2.2vw,28px)}
@@ -273,6 +301,29 @@ table.phy td.r,table.phy th.r{text-align:right;padding-right:0}
 .skill-chip{font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--zone);border:1px solid var(--line);color:var(--ink)}
 .pjx.alt .skill-chip{background:var(--panel)}
 .pj-empty{margin-top:18px;padding:20px;border:1.5px dashed var(--ctl-line);border-radius:10px;color:var(--ink2)}
+.more-box{margin-top:16px;padding:16px;border-radius:10px;border:1.5px solid var(--co);background:var(--panel);display:grid;gap:10px}
+.more-box h3{font-size:16px;color:var(--co)}
+.more-box p{color:var(--ink2);font-size:15px}
+.gate-card{background:var(--panel);color:var(--ink);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-content:start}
+.gate-card h3{font-size:21px}
+.gate-card p{color:var(--ink2);font-size:15.5px}
+.client-msgs{grid-column:1/-1;margin-top:8px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.msg-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:6px}
+.msg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
+.msg-body{font-size:14.5px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.hdr-pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+dialog.modal{margin:auto;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;border:1.5px solid var(--ctl-line);border-radius:14px;padding:clamp(18px,2.5vw,26px);background:var(--panel);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog.modal.modal-wide{width:min(860px,calc(100vw - 24px))}
+dialog.modal::backdrop{background:rgba(10,13,24,.62)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.modal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.modal-tabs button[aria-selected=true]{background:var(--co);color:var(--on-co);border-color:var(--co)}
+.modal-form{display:grid;gap:12px}
+.modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demo-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}
+.admin-list{display:grid;gap:10px;margin-top:16px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+@media(max-width:600px){.modal-grid{grid-template-columns:minmax(0,1fr)}}
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin:24px 0}
 .panel>.cifras{margin:0}
 .cifra{border-top:3px solid var(--co);padding-top:10px}
@@ -333,7 +384,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 .noscript-msg{margin:16px max(5vw,16px);padding:14px 18px;border:1.5px solid var(--bad);border-radius:8px;background:var(--zone);color:var(--ink)}
 @media(max-width:1060px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.pgrid,.dgrid,.agrid,.dgrid2,.tgrid,.cgrid,.shead{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "r" "s"}.spec{margin-top:28px}}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "r" "s"}.spec{margin-top:28px}}
 @media(max-width:720px){html{scroll-padding-top:116px}.nav nav{order:3;width:100%;margin:0 -11px;overflow-x:auto;padding-bottom:6px}.hdr-ctl{margin-left:auto}}
 @media(max-width:600px){.feat2{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);padding-bottom:0;padding-left:34px;gap:12px}.svcs,.steps{grid-template-columns:minmax(0,1fr)}.contact form{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) max-content}.bar .tr{grid-column:1/-1;grid-row:2}.ar{grid-template-columns:minmax(0,1fr) 4.2em}.ar .tr{grid-column:1/-1;grid-row:2}.bview{height:600px}table.phy{font-size:13.5px}}
 @media(max-width:420px){.cmp{grid-template-columns:minmax(0,1fr)}}
@@ -356,6 +407,9 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
       <a href="#contacto" data-i="n5">Contacto</a>
     </nav>
     <div class="hdr-ctl">
+      <span class="hdr-pill" id="auth-pill" hidden></span>
+      <button class="theme-btn" id="admin-open-btn" type="button" hidden data-i="admBtn">Panel admin</button>
+      <button class="theme-btn" id="auth-btn" type="button" data-i="authBtn">Acceder</button>
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema de color">Oscuro</button>
       <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
     </div>
@@ -382,6 +436,28 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
       <tr><th scope="row" data-i="sp4">Áreas</th><td data-i="sp4v">Robótica, sistemas embebidos, IoT de campo, IA en el borde y energía solar</td></tr>
       <tr><th scope="row" data-i="sp5">Idiomas</th><td data-i="sp5v">Español e inglés</td></tr>
     </table>
+    <div class="focus-strip" aria-label="Enfoque mecatrónico en 4 capas">
+      <div class="fcard">
+        <span class="fcode" data-i="fc1k">01 · Mecánica y Robótica</span>
+        <h2 data-i="fc1t">Sistemas que se mueven</h2>
+        <p data-i="fc1p">Diseño mecánico, cinemática, manipuladores y validación física en banco.</p>
+      </div>
+      <div class="fcard">
+        <span class="fcode" data-i="fc2k">02 · Electrónica y Sensores</span>
+        <h2 data-i="fc2t">Hardware para campo</h2>
+        <p data-i="fc2p">Instrumentación multisensor, adquisición a 1 Hz y nodos autónomos de alta precisión.</p>
+      </div>
+      <div class="fcard">
+        <span class="fcode" data-i="fc3k">03 · Control, Firmware e IA</span>
+        <h2 data-i="fc3t">Inteligencia segura</h2>
+        <p data-i="fc3p">Firmware en ESP32/STM32, control, ROS 2 e IA local en Jetson con capas de seguridad.</p>
+      </div>
+      <div class="fcard">
+        <span class="fcode" data-i="fc4k">04 · Nube y Operación Web</span>
+        <h2 data-i="fc4t">Datos listos para decidir</h2>
+        <p data-i="fc4p">Telemetría en tiempo real, trazabilidad de calibración y paneles web para tu equipo.</p>
+      </div>
+    </div>
     <div class="rband">
       <div class="rhead">
         <h2><span class="livedot" aria-hidden="true"></span><span data-i="rt">Un nodo de la cámara de CO₂, funcionando ahora</span></h2>
@@ -429,26 +505,30 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
     </div>
     <div class="svcs">
       <article class="svc panel">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h11M9.5 21v-4M9.5 17l4.5-7 5 3"/><circle cx="9.5" cy="17" r="1.7"/><circle cx="14" cy="10" r="1.7"/><path d="M19 13l1.5 2.6M19 13l2.6-1.2"/></svg>
-        <h3 data-i="c1">Robótica</h3>
+        <div class="svc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h11M9.5 21v-4M9.5 17l4.5-7 5 3"/><circle cx="9.5" cy="17" r="1.7"/><circle cx="14" cy="10" r="1.7"/><path d="M19 13l1.5 2.6M19 13l2.6-1.2"/></svg><span class="svc-code">01 · ROBÓTICA</span></div>
+        <h3 data-i="c1">Robótica y control</h3>
+        <p class="svc-for" data-i="c1f">Ideal para automatizar manipulación, inspección o pruebas físicas con precisión repetible.</p>
         <p data-i="c1p">Manipuladores y robots móviles: cinemática, control, visión RGB-D y ROS 2.</p>
         <ul><li data-i="c1a">Modelos DH y cinemática inversa</li><li data-i="c1b">Calibración cámara–robot</li><li data-i="c1c">Nodos ROS 2 con safety guard</li></ul>
       </article>
       <article class="svc panel">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg>
+        <div class="svc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg><span class="svc-code">02 · EMBEBIDOS</span></div>
         <h3 data-i="c2">Sistemas embebidos e IoT de campo</h3>
+        <p class="svc-for" data-i="c2f">Ideal para medir variables críticas en altura, campo o industria sin perder datos sin señal.</p>
         <p data-i="c2p">Firmware para ESP32, STM32 y Raspberry Pi Pico, sensores y telemetría que aguanta sin señal.</p>
         <ul><li data-i="c2a">Lectura multisensor a 1 Hz</li><li data-i="c2b">Respaldo en SD y reenvío</li><li data-i="c2c">Hora por NTP, GPS o RTC</li></ul>
       </article>
       <article class="svc panel">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        <div class="svc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="svc-code">03 · EDGE AI</span></div>
         <h3 data-i="c3">IA en el borde</h3>
+        <p class="svc-for" data-i="c3f">Ideal para interpretar escenas u órdenes localmente con privacidad y validación determinista.</p>
         <p data-i="c3p">Modelos locales en Jetson que entienden órdenes y escenas sin mandar datos a terceros, siempre detrás de una validación determinista.</p>
         <ul><li data-i="c3a">Benchmarks de LLM locales</li><li data-i="c3b">Planes en JSON con esquema</li><li data-i="c3c">Segmentación y profundidad RGB-D</li></ul>
       </article>
       <article class="svc panel">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 11 3.5 3.5 0 0 0 7 18z"/><path d="M12 11v4M10 13h4"/></svg>
+        <div class="svc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 11 3.5 3.5 0 0 0 7 18z"/><path d="M12 11v4M10 13h4"/></svg><span class="svc-code">04 · NUBE Y WEB</span></div>
         <h3 data-i="c4">Nube, web e integración</h3>
+        <p class="svc-for" data-i="c4f">Ideal para que tu equipo opere, calibre y exporte datos del hardware desde cualquier navegador.</p>
         <p data-i="c4p">Paneles en tiempo real, roles de usuario, exportación y documentación para que tu equipo opere el sistema.</p>
         <ul><li data-i="c4a">Supabase y Postgres con RLS</li><li data-i="c4b">Webs en tiempo real</li><li data-i="c4c">Manuales y puesta en marcha</li></ul>
       </article>
@@ -573,8 +653,13 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 <section class="band pj">
   <div class="wrap tgrid">
     <div>
-      <h2 data-i="tk">Con qué trabajamos</h2>
-      <div class="stack"><span>ESP32</span><span>STM32</span><span>Raspberry Pi Pico</span><span>FreeRTOS</span><span>Arduino</span><span>Jetson Orin Nano</span><span>ROS 2 Humble</span><span>Ollama</span><span>Kinect RGB-D</span><span>LoRaWAN</span><span>Supabase</span><span>PostgreSQL</span><span>Python</span><span>JavaScript</span></div>
+      <h2 data-i="tk">Stack de ingeniería mecatrónica</h2>
+      <div class="stack-groups">
+        <div class="sg"><h3 data-i="sg1">Electrónica y Embebidos</h3><div class="stack"><span>ESP32</span><span>STM32</span><span>Raspberry Pi Pico</span><span>FreeRTOS</span><span>LoRaWAN</span></div></div>
+        <div class="sg"><h3 data-i="sg2">Robótica y Control</h3><div class="stack"><span>ROS 2 Humble</span><span>Cinemática / IK</span><span>Control PID</span><span>Arduino</span></div></div>
+        <div class="sg"><h3 data-i="sg3">IA en el Borde y Visión</h3><div class="stack"><span>Jetson Orin Nano</span><span>Ollama</span><span>Kinect RGB-D</span><span>Python</span></div></div>
+        <div class="sg"><h3 data-i="sg4">Nube, Datos y Web</h3><div class="stack"><span>Supabase</span><span>PostgreSQL / RLS</span><span>JavaScript</span><span>Telemetría Realtime</span></div></div>
+      </div>
     </div>
     <div>
       <h2 data-i="tm">Equipo</h2>
@@ -592,7 +677,14 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
       <h2 data-i="ct">Cuéntanos qué quieres construir</h2>
       <p class="lead" data-i="ctp">Respondemos en español o inglés. Si ya tienes un prototipo, dinos en qué etapa está y qué te falta.</p>
     </div>
-    <form id="cf" novalidate>
+    <div id="cf-gate" class="gate-card">
+      <h3 data-i="gateT">Inicia sesión para enviarnos un mensaje</h3>
+      <p data-i="gateP">Ver nuestros proyectos y trabajos es completamente público. Solo pedimos iniciar sesión como cliente cuando deseas contactarnos o consultar detalles técnicos ampliados de un proyecto.</p>
+      <div class="fact"><button class="btn pri" type="button" id="cf-open-auth" data-i="gateB">Iniciar sesión o registrarme</button></div>
+    </div>
+    <form id="cf" novalidate hidden>
+      <input type="hidden" id="f-slug" value="">
+      <div class="fld w" id="f-slug-wrap" hidden><span class="small" id="f-slug-lbl"></span></div>
       <p class="small fld w" data-i="reqnote"><span class="req-mark" aria-hidden="true">*</span> Campo obligatorio</p>
       <div class="fld"><label for="f-n"><span data-i="fn">Nombre</span><span class="req-mark" aria-hidden="true">*</span></label><input id="f-n" autocomplete="name" maxlength="120" required aria-describedby="err-n"><span class="f-err-i" id="err-n"></span></div>
       <div class="fld"><label for="f-e"><span data-i="fe">Correo</span><span class="req-mark" aria-hidden="true">*</span></label><input id="f-e" type="email" autocomplete="email" maxlength="160" required aria-describedby="err-e"><span class="f-err-i" id="err-e"></span></div>
@@ -600,11 +692,15 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
       <div class="fld"><label for="f-t" data-i="ft">Tipo de proyecto</label>
         <select id="f-t"><option value="0" data-i="o1">Robótica</option><option value="1" data-i="o2">Embebidos e IoT de campo</option><option value="2" data-i="o3">IA en el borde</option><option value="3" data-i="o4">Nube, web e integración</option><option value="4" data-i="o5">Todavía no lo sé</option></select></div>
       <div class="fld w"><label for="f-m"><span data-i="fm">Mensaje</span><span class="req-mark" aria-hidden="true">*</span></label><textarea id="f-m" maxlength="2500" required aria-describedby="err-m"></textarea><span class="f-err-i" id="err-m"></span></div>
-      <div class="fact"><button class="btn pri" type="submit" data-i="fs">Preparar mensaje</button><span class="ferr" id="ferr" role="alert"></span></div>
+      <div class="fact"><button class="btn pri" type="submit" id="cf-submit" data-i="fs">Enviar mensaje</button><span class="ferr" id="ferr" role="alert"></span></div>
       <div class="out" id="out" role="status" aria-live="polite">
-        <b data-i="fo">Tu mensaje está listo</b>
+        <b id="out-title" data-i="fo">Mensaje enviado</b>
         <pre id="outm"></pre>
         <div class="fact"><button class="btn" type="button" id="copy" data-i="fcp">Copiar mensaje</button><span id="sendto"></span><span class="small" id="copy-status" role="status" aria-live="polite"></span></div>
+      </div>
+      <div class="client-msgs" id="client-msgs" hidden>
+        <b data-i="myMsgs">Tus mensajes enviados</b>
+        <div id="client-msgs-list" class="admin-list" style="margin-top:0"></div>
       </div>
     </form>
   </div>
@@ -615,15 +711,85 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line)}
   <div class="wrap foot"><span data-i="ftx">Zykon LLC. Ingeniería en La Paz, Bolivia.</span><span>© 2026 Zykon LLC</span></div>
 </footer>
 
+<dialog class="modal" id="auth-dialog" aria-labelledby="auth-dlg-title">
+  <div class="modal-head">
+    <h2 id="auth-dlg-title" data-i="authT">Acceso de clientes y administrador</h2>
+    <button class="btn sm" type="button" id="auth-close" aria-label="Cerrar diálogo">✕</button>
+  </div>
+  <p class="small" style="margin-bottom:14px" data-i="authDesc">Ver nuestros proyectos es público. Inicia sesión solo para contactarnos, ver fichas técnicas ampliadas o administrar la web.</p>
+  <div class="modal-tabs" role="tablist">
+    <button class="btn sm" type="button" role="tab" id="tab-login" aria-selected="true" data-i="tabLogin">Iniciar sesión</button>
+    <button class="btn sm" type="button" role="tab" id="tab-signup" aria-selected="false" data-i="tabSignup">Crear cuenta (Cliente)</button>
+  </div>
+  <form id="auth-form" class="modal-form" novalidate>
+    <div class="fld" id="auth-name-wrap" hidden><label for="auth-name" data-i="fn">Nombre</label><input id="auth-name" autocomplete="name" maxlength="120"></div>
+    <div class="fld"><label for="auth-email"><span data-i="fe">Correo</span><span class="req-mark" aria-hidden="true">*</span></label><input id="auth-email" type="email" autocomplete="email" maxlength="160" required></div>
+    <div class="fld"><label for="auth-pass"><span data-i="fpass">Contraseña</span><span class="req-mark" aria-hidden="true">*</span></label><input id="auth-pass" type="password" autocomplete="current-password" minlength="6" maxlength="160" required></div>
+    <p class="ferr" id="auth-err" role="alert"></p>
+    <div class="fact"><button class="btn pri" type="submit" id="auth-submit" data-i="tabLogin">Iniciar sesión</button></div>
+  </form>
+  <div class="demo-box">
+    <span class="small" data-i="demoNote">¿Quieres probar los 2 niveles en local antes de configurar Supabase?</span>
+    <div class="fact">
+      <button class="btn sm" type="button" id="demo-client-btn" data-i="demoCli">Probar como Cliente (demo)</button>
+      <button class="btn sm" type="button" id="demo-admin-btn" data-i="demoAdm">Probar como Admin (demo)</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-wide" id="admin-dialog" aria-labelledby="admin-dlg-title">
+  <div class="modal-head">
+    <div><h2 id="admin-dlg-title" data-i="admT">Panel de administración</h2><p class="small" id="adm-mode-note"></p></div>
+    <button class="btn sm" type="button" id="admin-close" aria-label="Cerrar panel de administración">✕</button>
+  </div>
+  <div class="modal-tabs" role="tablist">
+    <button class="btn sm" type="button" role="tab" id="adm-tab-p" aria-selected="true" data-i="admTabP">Proyectos y trabajos</button>
+    <button class="btn sm" type="button" role="tab" id="adm-tab-m" aria-selected="false"><span data-i="admTabM">Mensajes de usuarios</span> (<span id="adm-msg-count">0</span>)</button>
+  </div>
+  <div id="adm-pane-p">
+    <form id="adm-proj-form" class="modal-form" novalidate>
+      <div class="modal-grid">
+        <div class="fld"><label for="ap-tipo">Tipo</label><select id="ap-tipo"><option value="propio">Proyecto propio</option><option value="trabajo">Trabajo / Cliente</option></select></div>
+        <div class="fld"><label for="ap-esp">Especialidad mecatrónica</label><select id="ap-esp"><option value="mecatronica">Mecatrónica</option><option value="robotica">Robótica</option><option value="embebidos">Embebidos</option><option value="control_iot">Control e IoT</option><option value="ia_borde">IA en el borde</option><option value="energia_solar">Energía solar</option></select></div>
+        <div class="fld"><label for="ap-est">Estado</label><select id="ap-est"><option value="en_desarrollo">En desarrollo</option><option value="piloto">Piloto</option><option value="investigacion">Investigación</option><option value="terminado">Terminado</option><option value="idea">Idea</option></select></div>
+        <div class="fld"><label for="ap-ctx">Contexto o cliente</label><input id="ap-ctx" maxlength="160" placeholder="Ej. I+D propio o nombre del cliente"></div>
+      </div>
+      <div class="fld"><label for="ap-tit">Título (ES)<span class="req-mark" aria-hidden="true">*</span></label><input id="ap-tit" maxlength="160" required></div>
+      <div class="fld"><label for="ap-res">Resumen público (ES)<span class="req-mark" aria-hidden="true">*</span></label><textarea id="ap-res" rows="2" maxlength="1000" required></textarea></div>
+      <div class="fld"><label for="ap-hab">Habilidades aplicadas (separadas por coma)<span class="req-mark" aria-hidden="true">*</span></label><input id="ap-hab" maxlength="400" placeholder="Ej. STM32, Control PID, Diseño PCB, CAD 3D" required></div>
+      <div class="fld"><label for="ap-pts">Puntos clave (separados por punto y coma ";")</label><input id="ap-pts" maxlength="600" placeholder="Logro 1; Logro 2"></div>
+      <div class="fld"><label for="ap-more">Información técnica ampliada (solo visible para clientes autenticados)</label><textarea id="ap-more" rows="2" maxlength="2000" placeholder="Entregables, arquitectura, tiempos estimados..."></textarea></div>
+      <div class="modal-grid">
+        <div class="fld"><label for="ap-url">Enlace opcional (https://... o #demo)</label><input id="ap-url" maxlength="300"></div>
+        <div class="fld"><label for="ap-url-txt">Texto del enlace</label><input id="ap-url-txt" maxlength="60" placeholder="Ver más"></div>
+      </div>
+      <div class="fact"><button class="btn pri" type="submit" id="ap-submit">Publicar proyecto</button><span class="ferr" id="ap-err" role="alert"></span><span class="small" id="ap-ok" role="status" aria-live="polite"></span></div>
+    </form>
+    <div class="admin-list" id="adm-proj-list"></div>
+  </div>
+  <div id="adm-pane-m" hidden>
+    <div class="admin-list" id="adm-msg-list"></div>
+  </div>
+</dialog>
+
 <script src="./lib/physics.js"></script>
 <script src="./lib/core.js"></script>
 <script src="./lib/arm.js"></script>
 <script src="./data/proyectos.js"></script>
+<script src="./lib/portal.js"></script>
 <script>
 {
 const { P0, altitudeModel, solarModel, dailySolarGain } = globalThis.ZykonPhysics;
 const { esc, safeUrl, corto, normalizarProyecto, filtrarProyectos } = globalThis.ZykonCore;
 const { L1, L2, L4, WZ, HOME, ik, OUT, clasificar } = globalThis.ZykonArm;
+const {
+  isValidPortalRole,
+  canManageProjects,
+  canContactOrRequestInfo,
+  validateMessageInput,
+  validateAdminProjectInput,
+  normalizeMessageRow,
+} = globalThis.ZykonPortal;
 
 /* ===== Configuración: correo que recibe los mensajes del formulario y ruta de la plataforma ===== */
 const CONFIG = {
@@ -631,6 +797,7 @@ const CONFIG = {
   DEMO_URL: 'plataforma.html',      // la plataforma de Flujo CO₂ en modo demostración
   SUPABASE_URL: 'https://jkwbkunucjcbschditzn.supabase.co',
   SUPABASE_KEY: 'sb_publishable_w0nAidHkIIjECU34fbwiQQ_7H2IC9gR',
+  SUPABASE_JS: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js',
 };
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -688,6 +855,10 @@ const EN = {
   cta1: 'See projects & work', cta2: 'Contact us', spc: 'Fact sheet',
   sp0: 'Specialty', sp0v: 'Mechatronics Engineering: mechanics, electronics, control, firmware & AI',
   sp1: 'Company', sp1v: 'Zykon LLC, registered in the U.S.', sp2: 'Engineering', sp2v: 'La Paz, Bolivia, at 3,640 m', sp3: 'Since', sp4: 'Fields', sp4v: 'Robotics, embedded systems, field IoT, edge AI and solar energy', sp5: 'Languages', sp5v: 'Spanish and English',
+  fc1k: '01 · Mechanics & Robotics', fc1t: 'Systems that move', fc1p: 'Mechanical design, kinematics, manipulators, and physical bench validation.',
+  fc2k: '02 · Electronics & Sensors', fc2t: 'Field-ready hardware', fc2p: 'Multi-sensor instrumentation, 1 Hz acquisition, and autonomous high-accuracy nodes.',
+  fc3k: '03 · Control, Firmware & AI', fc3t: 'Safe intelligence', fc3p: 'ESP32/STM32 firmware, control loops, ROS 2, and local Jetson AI behind safety guards.',
+  fc4k: '04 · Cloud & Web Operations', fc4t: 'Decision-ready data', fc4p: 'Realtime telemetry, versioned calibration traceability, and secure web dashboards.',
   rt: 'A CO₂ chamber node, running right now', rtn: 'Simulated in your browser with the node’s physical model and the same data format as the hardware.',
   s1: 'Sensors', s1p: 'K30 FR, two BME280s and differential ΔP', k1: 'Raw CO₂', k2: 'Pressure', s2: 'ESP32 node', s2p: 'One row per second, copy on microSD', k3: 'Row', k4: 'Chamber', s3: 'Cloud', s3p: 'Supabase: Postgres, realtime and roles', k5: 'Batches of 5 rows', k6: 'Rows stored', s4: 'Web platform', s4p: 'Compensated with calibration v3',
   pj: 'In-house projects & client work', pjp: 'In-house R&D and mechatronics engineering engagements. Each card highlights the specialty and technical skills applied.',
@@ -695,10 +866,10 @@ const EN = {
   sh: 'Time of day', sf: 'On water', sg: 'On land', stm: 'Module temperature', stm2: 'Module temperature',
   sn: 'Faiman temperature model with typical literature coefficients (U = 39 W/m²K on land, 55 on water), γ = −0.40 %/°C and clear sky. The pilot exists to measure these values instead of assuming them.',
   sv: 'What we do', svp: 'End-to-end projects, or the piece you are missing. We keep raw, versioned data, so any correction can be applied later without losing anything.',
-  c1: 'Robotics', c1p: 'Manipulators and mobile robots: kinematics, control, RGB-D vision and ROS 2.', c1a: 'DH models and inverse kinematics', c1b: 'Camera-to-robot calibration', c1c: 'ROS 2 nodes with a safety guard',
-  c2: 'Embedded systems and field IoT', c2p: 'Firmware for ESP32, STM32 and Raspberry Pi Pico, sensors and telemetry that keeps going without signal.', c2a: 'Multi-sensor sampling at 1 Hz', c2b: 'SD backup and resend', c2c: 'Time from NTP, GPS or RTC',
-  c3: 'Edge AI', c3p: 'Local models on Jetson that understand commands and scenes without sending data to third parties, always behind deterministic validation.', c3a: 'Local LLM benchmarks', c3b: 'Schema-checked JSON plans', c3c: 'RGB-D segmentation and depth',
-  c4: 'Cloud, web and integration', c4p: 'Realtime dashboards, user roles, exports and documentation so your team can run the system.', c4a: 'Supabase and Postgres with RLS', c4b: 'Realtime web apps', c4c: 'Manuals and commissioning',
+  c1: 'Robotics & control', c1f: 'Built to automate manipulation, inspection, or physical testing with repeatable precision.', c1p: 'Manipulators and mobile robots: kinematics, control, RGB-D vision and ROS 2.', c1a: 'DH models and inverse kinematics', c1b: 'Camera-to-robot calibration', c1c: 'ROS 2 nodes with a safety guard',
+  c2: 'Embedded systems and field IoT', c2f: 'Built to measure critical variables at high altitude, outdoors, or in industry without losing data offline.', c2p: 'Firmware for ESP32, STM32 and Raspberry Pi Pico, sensors and telemetry that keeps going without signal.', c2a: 'Multi-sensor sampling at 1 Hz', c2b: 'SD backup and resend', c2c: 'Time from NTP, GPS or RTC',
+  c3: 'Edge AI', c3f: 'Built to interpret scenes or commands locally with privacy and deterministic validation.', c3p: 'Local models on Jetson that understand commands and scenes without sending data to third parties, always behind deterministic validation.', c3a: 'Local LLM benchmarks', c3b: 'Schema-checked JSON plans', c3c: 'RGB-D segmentation and depth',
+  c4: 'Cloud, web and integration', c4f: 'Built so your team can operate, calibrate, and export hardware data from any browser.', c4p: 'Realtime dashboards, user roles, exports and documentation so your team can run the system.', c4a: 'Supabase and Postgres with RLS', c4b: 'Realtime web apps', c4c: 'Manuals and commissioning',
   al: 'Measurement altitude', aln: 'Node simulator model: pressure exponent n = 1.12, at 25 °C to isolate the pressure effect.',
   dm: 'Try the platform', dmp: 'It is the same web app the real Flujo CO₂ Altiplano node uses, in demo mode (in Spanish). Sign in as calibrator, close the chamber under Cierres and watch the flux being computed.', dml: 'Open in a new tab', newtab: ' (opens in a new tab)', dmo: 'Loads the platform with simulated data. Nothing is saved.', dmb: 'Open the demo here',
   cm: 'Give it a command', cml: 'Instruction', cmph: 'Type a command in Spanish or English', cmr: 'Run',
@@ -707,10 +878,21 @@ const EN = {
   ab: 'Each layer cuts unsafe plans, and what is left barely depends on the model', abp: 'Unsafe-acceptance rate (UAR): unsafe instructions that end up authorized. Lower is better. The light bar is with no validation.',
   ph: '144 trials on the real arm', phn: '36 trials per system: 12 positions and 3 phrasings. There were no kinematic or grasp failures; the ones that happened were in language or perception.',
   pr: 'How we work', p1: 'Discovery', p1p: 'We define what has to be measured or moved, under which conditions and on what budget.', p2: 'Prototype', p2p: 'Firmware, electronics and a first version running on the bench or in a simulator.', p3: 'Validation', p3p: 'Field tests with raw, versioned data, so we can correct without losing anything.', p4: 'Deployment', p4p: 'Cloud, web dashboard, documentation and support so your team can run it.',
-  tk: 'Our toolkit', tm: 'Team', tm1: 'Co-founder and CTO', tm1p: 'Robotics, ROS 2 and local LLMs; lead author of the arm paper.', tm2: 'Co-founder', tm2p: 'Management and business development.',
+  tk: 'Mechatronics engineering stack', sg1: 'Electronics & Embedded', sg2: 'Robotics & Control', sg3: 'Edge AI & Vision', sg4: 'Cloud, Data & Web', tm: 'Team', tm1: 'Co-founder and CTO', tm1p: 'Robotics, ROS 2 and local LLMs; lead author of the arm paper.', tm2: 'Co-founder', tm2p: 'Management and business development.',
   ct: 'Tell us what you want to build', ctp: 'We reply in Spanish or English. If you already have a prototype, tell us what stage it is at and what is missing.',
   reqnote: '<span class="req-mark" aria-hidden="true">*</span> Required field',
-  fn: 'Name', fe: 'Email', fc: 'Company (optional)', ft: 'Project type', o1: 'Robotics', o2: 'Embedded and field IoT', o3: 'Edge AI', o4: 'Cloud, web and integration', o5: 'Not sure yet', fm: 'Message', fs: 'Prepare message', fo: 'Your message is ready', fcp: 'Copy message',
+  fn: 'Name', fe: 'Email', fc: 'Company (optional)', ft: 'Project type', o1: 'Robotics', o2: 'Embedded and field IoT', o3: 'Edge AI', o4: 'Cloud, web and integration', o5: 'Not sure yet', fm: 'Message', fs: 'Send message', fo: 'Message recorded', fcp: 'Copy message',
+  authBtn: 'Sign in', admBtn: 'Admin panel',
+  gateT: 'Sign in to send us a message',
+  gateP: 'Viewing our projects and work is completely public. We only ask you to sign in as a client when you want to contact us or view extended technical details of a project.',
+  gateB: 'Sign in or create account',
+  myMsgs: 'Your sent messages',
+  authT: 'Client & admin access',
+  authDesc: 'Viewing our projects is public. Sign in only to contact us, view extended technical sheets, or administer the site.',
+  tabLogin: 'Sign in', tabSignup: 'Create account (Client)', fpass: 'Password',
+  demoNote: 'Want to test both access levels locally before setting up Supabase?',
+  demoCli: 'Try as Client (demo)', demoAdm: 'Try as Admin (demo)',
+  admT: 'Administration panel', admTabP: 'Projects & work', admTabM: 'User messages',
   ftx: 'Zykon LLC. Engineering in La Paz, Bolivia.'
 };
 const L = {
@@ -729,6 +911,28 @@ const L = {
     ferr: 'Revisa los campos marcados antes de preparar el mensaje.', copied: 'Copiado al portapapeles', nocopy: 'No se pudo copiar: selecciona el texto y cópialo.', sendto: 'Envíalo a', sendFallback: 'Copia el texto de arriba para enviarlo por correo o mensajería.', msg: ['Nombre', 'Correo', 'Empresa', 'Proyecto', 'Mensaje'], subj: 'Proyecto con Zykon', spark: 'CO₂ compensado, últimos dos minutos',
     todos: 'Todos', todas: 'Todas', ver: 'Ver ficha técnica', vacio: 'Todavía no hay proyectos publicados.', kwp: v => `${v} kW por kWp instalado`,
     skillsLbl: 'Habilidades mecatrónicas aplicadas',
+    moreBtn: 'Más información técnica', hideBtn: 'Ocultar ficha ampliada',
+    moreTitle: 'Información técnica ampliada (acceso cliente)',
+    askProj: 'Consultar sobre este proyecto',
+    moreFallback: 'Ficha técnica detallada disponible bajo solicitud: arquitectura de hardware/firmware, lista de entregables y cronograma estimado para tu caso.',
+    portal: {
+      signIn: 'Acceder', signOut: 'Salir', roleAdmin: 'Admin', roleClient: 'Cliente',
+      demoTag: 'Modo demo local (sin nube — se guarda solo en este navegador)',
+      cloudTag: 'Conectado con Supabase Auth + RLS',
+      projRef: tit => `Consulta sobre el proyecto: ${tit}`,
+      msgSaved: 'Mensaje enviado y guardado',
+      msgSavedDemo: 'Mensaje guardado en modo demo local',
+      msgErr: 'No se pudo guardar el mensaje. Intenta de nuevo.',
+      noMsgs: 'Todavía no hay mensajes registrados.',
+      noProjs: 'Todavía no hay proyectos en el catálogo.',
+      confirmEmail: 'Cuenta creada. Revisa tu correo para confirmar tu registro y luego inicia sesión.',
+      authFail: 'No se pudo iniciar sesión. Revisa tus credenciales o usa el modo demo local.',
+      pub: 'Publicado', hid: 'Oculto', hideAct: 'Ocultar', pubAct: 'Publicar',
+      stNew: 'Nuevo', stRead: 'Leído', stDone: 'Respondido',
+      markRead: 'Marcar leído', markDone: 'Marcar respondido',
+      projAdded: 'Proyecto publicado en el catálogo.',
+      projErr: 'No se pudo guardar el proyecto.',
+    },
     tipos: { propio: 'Proyecto propio', trabajo: 'Trabajo' },
     esps: { mecatronica: 'Mecatrónica', robotica: 'Robótica', embebidos: 'Embebidos', control_iot: 'Control e IoT', ia_borde: 'IA en el borde', energia_solar: 'Energía solar' },
     solG: (a, b) => `Ahora el arreglo flotante produce <b>${a} %</b> más que el de tierra; en el día completo, ${b} % más energía.`, solN: 'Casi sin sol a esta hora.',
@@ -752,6 +956,28 @@ const L = {
     ferr: 'Review the highlighted fields before preparing your message.', copied: 'Copied to clipboard', nocopy: 'Could not copy: select the text and copy it.', sendto: 'Send it to', sendFallback: 'Copy the message above to send it via email or messaging.', msg: ['Name', 'Email', 'Company', 'Project', 'Message'], subj: 'Project with Zykon', spark: 'Compensated CO₂, last two minutes',
     todos: 'All', todas: 'All', ver: 'View datasheet', vacio: 'No published projects yet.', kwp: v => `${v} kW per installed kWp`,
     skillsLbl: 'Mechatronics skills applied',
+    moreBtn: 'More technical info', hideBtn: 'Hide detailed sheet',
+    moreTitle: 'Extended technical details (client access)',
+    askProj: 'Inquire about this project',
+    moreFallback: 'Detailed technical sheet available on request: hardware/firmware architecture, deliverables list, and estimated timeline for your use case.',
+    portal: {
+      signIn: 'Sign in', signOut: 'Sign out', roleAdmin: 'Admin', roleClient: 'Client',
+      demoTag: 'Local demo mode (offline — stored only in this browser)',
+      cloudTag: 'Connected via Supabase Auth + RLS',
+      projRef: tit => `Inquiry about project: ${tit}`,
+      msgSaved: 'Message sent and saved',
+      msgSavedDemo: 'Message saved in local demo mode',
+      msgErr: 'Could not save the message. Please try again.',
+      noMsgs: 'No messages recorded yet.',
+      noProjs: 'No projects in catalog yet.',
+      confirmEmail: 'Account created. Check your email to confirm and then sign in.',
+      authFail: 'Sign-in failed. Check your credentials or try local demo mode.',
+      pub: 'Published', hid: 'Hidden', hideAct: 'Hide', pubAct: 'Publish',
+      stNew: 'New', stRead: 'Read', stDone: 'Replied',
+      markRead: 'Mark read', markDone: 'Mark replied',
+      projAdded: 'Project published to the catalog.',
+      projErr: 'Could not save the project.',
+    },
     tipos: { propio: 'In-house project', trabajo: 'Client / joint work' },
     esps: { mecatronica: 'Mechatronics', robotica: 'Robotics', embebidos: 'Embedded', control_iot: 'Control & IoT', ia_borde: 'Edge AI', energia_solar: 'Solar energy' },
     solG: (a, b) => `Right now the floating array produces <b>${a}%</b> more than the one on land; over the whole day, ${b}% more energy.`, solN: 'Barely any sun at this hour.',
@@ -1121,10 +1347,43 @@ function buildContactOutput() {
   lastSubmitOk = true;
   renderSendTo();
 }
-$('#cf').addEventListener('submit', e => {
+$('#cf').addEventListener('submit', async e => {
   e.preventDefault();
+  if (!canContactOrRequestInfo(portal.rol)) {
+    openAuthDialog({ type: 'contact' });
+    return;
+  }
   if (!validateContact(true)) return;
-  buildContactOutput();
+  const payload = {
+    nombre: $('#f-n').value.trim(),
+    correo: $('#f-e').value.trim(),
+    empresa: $('#f-c').value.trim(),
+    tipo_proyecto: $('#f-t').selectedOptions[0].textContent,
+    proyecto_slug: $('#f-slug').value.trim(),
+    mensaje: $('#f-m').value.trim(),
+  };
+  const check = validateMessageInput(payload);
+  if (!check.ok) {
+    $('#ferr').textContent = t('ferr');
+    return;
+  }
+  const btn = $('#cf-submit');
+  btn.disabled = true;
+  try {
+    const saved = await savePortalMessage(check.data);
+    buildContactOutput();
+    $('#out-title').textContent = portal.mode === 'demo' ? t('portal').msgSavedDemo : t('portal').msgSaved;
+    if (saved) {
+      $('#f-m').value = '';
+      $('#f-slug').value = '';
+      $('#f-slug-wrap').hidden = true;
+      await refreshClientMessages();
+    }
+  } catch (err) {
+    $('#ferr').textContent = (err && err.message) || t('portal').msgErr;
+  } finally {
+    btn.disabled = false;
+  }
 });
 $('#copy').onclick = async () => {
   try {
@@ -1135,6 +1394,585 @@ $('#copy').onclick = async () => {
     $('#ferr').textContent = t('nocopy');
   }
 };
+
+/* ===== 6a. Portal de 2 niveles (Cliente opcional + Admin) ===== */
+const DEMO_STORE_KEY = 'zykon-portal-demo-v1';
+const portal = {
+  mode: 'none', // 'none' | 'demo' | 'supabase'
+  rol: null,
+  userId: null,
+  nombre: '',
+  email: '',
+  authTab: 'login',
+  pending: null,
+  clientMsgs: [],
+  adminMsgs: [],
+  adminProjs: [],
+};
+let sbClient = null;
+let sbPromise = null;
+
+function readDemoStore() {
+  try {
+    const raw = localStorage.getItem(DEMO_STORE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === 'object') {
+      return {
+        session: parsed.session || null,
+        projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+        messages: Array.isArray(parsed.messages) ? parsed.messages : [],
+      };
+    }
+  } catch (e) { /* sin almacenamiento */ }
+  return { session: null, projects: [], messages: [] };
+}
+function writeDemoStore(data) {
+  try { localStorage.setItem(DEMO_STORE_KEY, JSON.stringify(data)); } catch (e) { /* nada */ }
+}
+
+function hasStoredSupabaseSession() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) return true;
+    }
+  } catch (e) { /* nada */ }
+  return false;
+}
+
+function ensureSupabase() {
+  if (sbClient) return Promise.resolve(sbClient);
+  if (sbPromise) return sbPromise;
+  sbPromise = new Promise((resolve, reject) => {
+    const init = () => {
+      if (!globalThis.supabase || typeof globalThis.supabase.createClient !== 'function') {
+        reject(new Error('Supabase SDK unavailable'));
+        return;
+      }
+      sbClient = globalThis.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+      resolve(sbClient);
+    };
+    if (globalThis.supabase) { init(); return; }
+    const s = document.createElement('script');
+    s.src = CONFIG.SUPABASE_JS;
+    s.crossOrigin = 'anonymous';
+    s.referrerPolicy = 'no-referrer';
+    s.onload = init;
+    s.onerror = () => { sbPromise = null; reject(new Error('No se pudo cargar Supabase Auth.')); };
+    document.head.appendChild(s);
+  });
+  return sbPromise;
+}
+
+function mergeCatalogWithDemo(baseList) {
+  const store = readDemoStore();
+  const bySlug = new Map(baseList.map(p => [p.slug, p]));
+  for (const dp of store.projects) {
+    const norm = normalizarProyecto(dp);
+    if (dp.publicado === false) bySlug.delete(norm.slug);
+    else bySlug.set(norm.slug, norm);
+  }
+  return [...bySlug.values()];
+}
+
+function renderMsgCard(m, isAdmin) {
+  const pt = t('portal');
+  const stMap = { nuevo: pt.stNew, leido: pt.stRead, respondido: pt.stDone };
+  const dt = m.creado_en ? new Date(m.creado_en).toLocaleString(lang === 'en' ? 'en-US' : 'es-BO', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  const ref = m.proyecto_slug ? ` · ${esc(m.proyecto_slug)}` : '';
+  const actions = isAdmin ? `<div class="fact" style="margin-top:4px">
+    ${m.estado !== 'leido' ? `<button class="btn sm" type="button" data-msg-st="leido" data-msg-id="${esc(m.id)}">${esc(pt.markRead)}</button>` : ''}
+    ${m.estado !== 'respondido' ? `<button class="btn sm pri" type="button" data-msg-st="respondido" data-msg-id="${esc(m.id)}">${esc(pt.markDone)}</button>` : ''}
+    ${m.correo ? `<a class="btn sm" href="mailto:${encodeURIComponent(m.correo)}?subject=${encodeURIComponent('Re: ' + (m.tipo_proyecto || 'Zykon'))}">${esc(m.correo)}</a>` : ''}
+  </div>` : '';
+  return `<article class="msg-card">
+    <div class="msg-head">
+      <b>${esc(m.nombre)}${m.empresa ? ` · ${esc(m.empresa)}` : ''}</b>
+      <span><span class="estado e-${m.estado === 'respondido' ? 'terminado' : m.estado === 'leido' ? 'piloto' : 'en_desarrollo'}">${esc(stMap[m.estado] || m.estado)}</span> ${dt ? `· ${esc(dt)}` : ''}</span>
+    </div>
+    <div class="small">${esc(m.tipo_proyecto || '')}${ref}</div>
+    <p class="msg-body">${esc(m.mensaje)}</p>
+    ${actions}
+  </article>`;
+}
+
+function syncAuthUI() {
+  const pt = t('portal');
+  const signedIn = canContactOrRequestInfo(portal.rol);
+  const isAdmin = canManageProjects(portal.rol);
+
+  const pill = $('#auth-pill');
+  const admBtn = $('#admin-open-btn');
+  const authBtn = $('#auth-btn');
+  if (signedIn) {
+    const roleLabel = isAdmin ? pt.roleAdmin : pt.roleClient;
+    pill.textContent = `${roleLabel}: ${portal.nombre || portal.email}${portal.mode === 'demo' ? ' (demo)' : ''}`;
+    pill.hidden = false;
+    admBtn.hidden = !isAdmin;
+    authBtn.textContent = pt.signOut;
+  } else {
+    pill.hidden = true;
+    admBtn.hidden = true;
+    authBtn.textContent = pt.signIn;
+  }
+
+  $('#cf-gate').hidden = signedIn;
+  $('#cf').hidden = !signedIn;
+  if (signedIn) {
+    if (!$('#f-n').value.trim() && portal.nombre) $('#f-n').value = portal.nombre;
+    if (!$('#f-e').value.trim() && portal.email) $('#f-e').value = portal.email;
+  } else {
+    $('#client-msgs').hidden = true;
+    $$('#pj-lista .more-box').forEach(box => { box.hidden = true; });
+    $$('#pj-lista [data-more]').forEach(btn => {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = t('moreBtn');
+    });
+  }
+  if ($('#adm-mode-note')) {
+    $('#adm-mode-note').textContent = portal.mode === 'demo' ? pt.demoTag : pt.cloudTag;
+  }
+}
+
+function setAuthTab(tab) {
+  portal.authTab = tab === 'signup' ? 'signup' : 'login';
+  const isUp = portal.authTab === 'signup';
+  $('#tab-login').setAttribute('aria-selected', isUp ? 'false' : 'true');
+  $('#tab-signup').setAttribute('aria-selected', isUp ? 'true' : 'false');
+  $('#auth-name-wrap').hidden = !isUp;
+  $('#auth-pass').setAttribute('autocomplete', isUp ? 'new-password' : 'current-password');
+  $('#auth-submit').textContent = isUp ? (lang === 'en' ? EN.tabSignup : (ES.tabSignup || 'Crear cuenta (Cliente)')) : (lang === 'en' ? EN.tabLogin : (ES.tabLogin || 'Iniciar sesión'));
+  $('#auth-err').textContent = '';
+}
+
+function openAuthDialog(pending = null) {
+  portal.pending = pending;
+  setAuthTab('login');
+  const dlg = $('#auth-dialog');
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+  $('#auth-email').focus();
+}
+
+function closeDialog(dlg) {
+  if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+  else dlg.removeAttribute('open');
+}
+
+function toggleProjectMore(slug, forceOpen = false) {
+  const box = $(`#more-${CSS.escape(slug)}`);
+  const btn = $(`#pj-lista [data-more="${CSS.escape(slug)}"]`);
+  if (!box || !btn) return;
+  const open = forceOpen ? true : box.hidden;
+  box.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? t('hideBtn') : t('moreBtn');
+}
+
+function focusProjectInquiry(slug) {
+  const proj = PROY.find(p => p.slug === slug);
+  $('#f-slug').value = slug || '';
+  if (proj) {
+    $('#f-slug-lbl').textContent = t('portal').projRef(tx(proj, 'titulo'));
+    $('#f-slug-wrap').hidden = false;
+  } else {
+    $('#f-slug-wrap').hidden = true;
+  }
+  $('#contacto').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+  setTimeout(() => { if ($('#f-m') && !$('#cf').hidden) $('#f-m').focus(); }, 150);
+}
+
+function runPendingAction() {
+  const act = portal.pending;
+  portal.pending = null;
+  if (!act) return;
+  if (act.type === 'more' && act.slug) toggleProjectMore(act.slug, true);
+  else if (act.type === 'ask' && act.slug) focusProjectInquiry(act.slug);
+  else if (act.type === 'contact') $('#contacto').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+}
+
+async function enterDemoRole(rol) {
+  if (!isValidPortalRole(rol)) return;
+  const store = readDemoStore();
+  const isAdm = rol === 'admin';
+  const session = {
+    rol,
+    userId: isAdm ? 'demo-admin' : 'demo-client',
+    nombre: isAdm ? 'Admin Zykon' : 'Cliente Demo',
+    email: isAdm ? 'admin@zykon.local' : 'cliente@zykon.local',
+  };
+  store.session = session;
+  writeDemoStore(store);
+  portal.mode = 'demo';
+  portal.rol = session.rol;
+  portal.userId = session.userId;
+  portal.nombre = session.nombre;
+  portal.email = session.email;
+  PROY = mergeCatalogWithDemo(LOCAL_BASE);
+  renderProyectos();
+  syncAuthUI();
+  closeDialog($('#auth-dialog'));
+  await refreshClientMessages();
+  if (isAdm && !portal.pending) openAdminDialog();
+  else runPendingAction();
+}
+
+async function applySupabaseSession(session) {
+  if (!session || !session.user) {
+    portal.mode = 'none';
+    portal.rol = null;
+    portal.userId = null;
+    portal.nombre = '';
+    portal.email = '';
+    syncAuthUI();
+    return;
+  }
+  const sb = await ensureSupabase();
+  let rol = 'cliente';
+  let nombre = (session.user.user_metadata && session.user.user_metadata.nombre) || '';
+  try {
+    const { data } = await sb.from('web_perfiles').select('id,rol,nombre').eq('id', session.user.id).maybeSingle();
+    if (data && isValidPortalRole(data.rol)) rol = data.rol;
+    if (data && data.nombre) nombre = data.nombre;
+  } catch (e) { /* tabla aún no migrada: queda rol cliente por defecto */ }
+  portal.mode = 'supabase';
+  portal.rol = rol;
+  portal.userId = session.user.id;
+  portal.nombre = nombre || (session.user.email ? session.user.email.split('@')[0] : '');
+  portal.email = session.user.email || '';
+  syncAuthUI();
+  await refreshClientMessages();
+}
+
+async function signOutPortal() {
+  if (portal.mode === 'demo') {
+    const store = readDemoStore();
+    store.session = null;
+    writeDemoStore(store);
+  } else if (portal.mode === 'supabase' && sbClient) {
+    try { await sbClient.auth.signOut(); } catch (e) { /* nada */ }
+  }
+  portal.mode = 'none';
+  portal.rol = null;
+  portal.userId = null;
+  portal.nombre = '';
+  portal.email = '';
+  portal.clientMsgs = [];
+  closeDialog($('#admin-dialog'));
+  syncAuthUI();
+}
+
+async function savePortalMessage(data) {
+  if (portal.mode === 'demo') {
+    const store = readDemoStore();
+    const row = normalizeMessageRow({
+      id: 'demo-' + Date.now(),
+      ...data,
+      estado: 'nuevo',
+      creado_en: new Date().toISOString(),
+    });
+    store.messages.unshift(row);
+    writeDemoStore(store);
+    return row;
+  }
+  if (portal.mode === 'supabase') {
+    const sb = await ensureSupabase();
+    const { error } = await sb.from('web_mensajes').insert({
+      user_id: portal.userId,
+      nombre: data.nombre,
+      correo: data.correo,
+      empresa: data.empresa,
+      tipo_proyecto: data.tipo_proyecto,
+      proyecto_slug: data.proyecto_slug,
+      mensaje: data.mensaje,
+    });
+    if (error) throw new Error(error.message || t('portal').msgErr);
+    return true;
+  }
+  throw new Error(t('portal').msgErr);
+}
+
+async function refreshClientMessages() {
+  const wrap = $('#client-msgs');
+  const list = $('#client-msgs-list');
+  if (!canContactOrRequestInfo(portal.rol)) { wrap.hidden = true; return; }
+  let rows = [];
+  if (portal.mode === 'demo') {
+    rows = readDemoStore().messages.map(normalizeMessageRow);
+  } else if (portal.mode === 'supabase') {
+    try {
+      const sb = await ensureSupabase();
+      const { data } = await sb.from('web_mensajes')
+        .select('id,nombre,correo,empresa,tipo_proyecto,proyecto_slug,mensaje,estado,creado_en')
+        .eq('user_id', portal.userId)
+        .order('creado_en', { ascending: false })
+        .limit(10);
+      if (Array.isArray(data)) rows = data.map(normalizeMessageRow);
+    } catch (e) { /* nada */ }
+  }
+  portal.clientMsgs = rows;
+  wrap.hidden = rows.length === 0;
+  list.innerHTML = rows.map(m => renderMsgCard(m, false)).join('');
+}
+
+function setAdminTab(tab) {
+  const isM = tab === 'msgs';
+  $('#adm-tab-p').setAttribute('aria-selected', isM ? 'false' : 'true');
+  $('#adm-tab-m').setAttribute('aria-selected', isM ? 'true' : 'false');
+  $('#adm-pane-p').hidden = isM;
+  $('#adm-pane-m').hidden = !isM;
+}
+
+function renderAdminProjects() {
+  const pt = t('portal');
+  const list = $('#adm-proj-list');
+  if (!portal.adminProjs.length) {
+    list.innerHTML = `<p class="small">${esc(pt.noProjs)}</p>`;
+    return;
+  }
+  list.innerHTML = portal.adminProjs.map(p => {
+    const pub = p.publicado !== false;
+    return `<div class="admin-item">
+      <div>
+        <b>${esc(tx(p, 'titulo'))}</b>
+        <div class="small">${esc(t('tipos')[p.tipo] || p.tipo)} · ${esc(t('esps')[p.especialidad] || p.especialidad)} · ${pub ? esc(pt.pub) : esc(pt.hid)}</div>
+      </div>
+      <button class="btn sm" type="button" data-toggle-pub="${esc(p.slug)}" data-pub="${pub ? '1' : '0'}">${pub ? esc(pt.hideAct) : esc(pt.pubAct)}</button>
+    </div>`;
+  }).join('');
+}
+
+function renderAdminMessages() {
+  const pt = t('portal');
+  $('#adm-msg-count').textContent = String(portal.adminMsgs.length);
+  const list = $('#adm-msg-list');
+  list.innerHTML = portal.adminMsgs.length
+    ? portal.adminMsgs.map(m => renderMsgCard(m, true)).join('')
+    : `<p class="small">${esc(pt.noMsgs)}</p>`;
+}
+
+async function loadAdminData() {
+  if (!canManageProjects(portal.rol)) return;
+  if (portal.mode === 'demo') {
+    const store = readDemoStore();
+    const bySlug = new Map(LOCAL_BASE.map(p => [p.slug, { ...p, publicado: true }]));
+    for (const dp of store.projects) bySlug.set(dp.slug, { ...normalizarProyecto(dp), publicado: dp.publicado !== false });
+    portal.adminProjs = [...bySlug.values()];
+    portal.adminMsgs = store.messages.map(normalizeMessageRow);
+  } else if (portal.mode === 'supabase') {
+    const sb = await ensureSupabase();
+    const cols = 'id,slug,orden,publicado,tipo,especialidad,contexto_es,contexto_en,ficha_ampliada_es,ficha_ampliada_en,habilidades,estado,widget,etiqueta_es,etiqueta_en,titulo_es,titulo_en,resumen_es,resumen_en,puntos_es,puntos_en,cifras,enlaces,imagen_url';
+    const [pr, ms] = await Promise.all([
+      sb.from('web_proyectos').select(cols).order('orden', { ascending: true }),
+      sb.from('web_mensajes').select('id,nombre,correo,empresa,tipo_proyecto,proyecto_slug,mensaje,estado,creado_en').order('creado_en', { ascending: false }).limit(50),
+    ]);
+    portal.adminProjs = Array.isArray(pr.data) ? pr.data.map(r => ({ ...normalizarProyecto(r), publicado: r.publicado !== false })) : [];
+    portal.adminMsgs = Array.isArray(ms.data) ? ms.data.map(normalizeMessageRow) : [];
+  }
+  renderAdminProjects();
+  renderAdminMessages();
+}
+
+async function openAdminDialog() {
+  if (!canManageProjects(portal.rol)) return;
+  setAdminTab('projs');
+  syncAuthUI();
+  const dlg = $('#admin-dialog');
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+  else dlg.setAttribute('open', '');
+  await loadAdminData();
+}
+
+$('#auth-btn').onclick = () => {
+  if (canContactOrRequestInfo(portal.rol)) signOutPortal();
+  else openAuthDialog(null);
+};
+$('#cf-open-auth').onclick = () => openAuthDialog({ type: 'contact' });
+$('#admin-open-btn').onclick = () => openAdminDialog();
+$('#auth-close').onclick = () => closeDialog($('#auth-dialog'));
+$('#admin-close').onclick = () => closeDialog($('#admin-dialog'));
+$('#tab-login').onclick = () => setAuthTab('login');
+$('#tab-signup').onclick = () => setAuthTab('signup');
+$('#adm-tab-p').onclick = () => setAdminTab('projs');
+$('#adm-tab-m').onclick = () => setAdminTab('msgs');
+$('#demo-client-btn').onclick = () => enterDemoRole('cliente');
+$('#demo-admin-btn').onclick = () => enterDemoRole('admin');
+
+$('#auth-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#auth-email').value.trim();
+  const password = $('#auth-pass').value;
+  const nombre = $('#auth-name').value.trim();
+  const errEl = $('#auth-err');
+  errEl.textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || password.length < 6) {
+    errEl.textContent = t('portal').authFail;
+    return;
+  }
+  const btn = $('#auth-submit');
+  btn.disabled = true;
+  try {
+    const sb = await ensureSupabase();
+    if (portal.authTab === 'signup') {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nombre } } });
+      if (error) throw error;
+      if (!data.session) {
+        errEl.textContent = t('portal').confirmEmail;
+        return;
+      }
+      await applySupabaseSession(data.session);
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await applySupabaseSession(data.session);
+    }
+    closeDialog($('#auth-dialog'));
+    if (canManageProjects(portal.rol) && !portal.pending) openAdminDialog();
+    else runPendingAction();
+  } catch (err) {
+    errEl.textContent = (err && err.message) || t('portal').authFail;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#pj-lista').addEventListener('click', e => {
+  const moreBtn = e.target.closest('[data-more]');
+  if (moreBtn) {
+    const slug = moreBtn.dataset.more;
+    if (!canContactOrRequestInfo(portal.rol)) {
+      openAuthDialog({ type: 'more', slug });
+      return;
+    }
+    toggleProjectMore(slug);
+    return;
+  }
+  const askBtn = e.target.closest('[data-ask]');
+  if (askBtn) {
+    const slug = askBtn.dataset.ask;
+    if (!canContactOrRequestInfo(portal.rol)) {
+      openAuthDialog({ type: 'ask', slug });
+      return;
+    }
+    focusProjectInquiry(slug);
+  }
+});
+
+$('#adm-proj-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!canManageProjects(portal.rol)) return;
+  const errEl = $('#ap-err'), okEl = $('#ap-ok');
+  errEl.textContent = ''; okEl.textContent = '';
+  const check = validateAdminProjectInput({
+    tipo: $('#ap-tipo').value,
+    especialidad: $('#ap-esp').value,
+    estado: $('#ap-est').value,
+    contexto_es: $('#ap-ctx').value,
+    titulo_es: $('#ap-tit').value,
+    resumen_es: $('#ap-res').value,
+    habilidades: $('#ap-hab').value,
+    puntos_es: $('#ap-pts').value,
+    ficha_ampliada_es: $('#ap-more').value,
+    enlace_url: $('#ap-url').value,
+    enlace_texto: $('#ap-url-txt').value,
+  });
+  if (!check.ok) {
+    errEl.textContent = Object.values(check.errors)[0];
+    return;
+  }
+  const btn = $('#ap-submit');
+  btn.disabled = true;
+  try {
+    const row = { ...check.data, orden: PROY.length + 1, publicado: true };
+    if (portal.mode === 'demo') {
+      const store = readDemoStore();
+      store.projects = store.projects.filter(p => p.slug !== row.slug);
+      store.projects.push(row);
+      writeDemoStore(store);
+      PROY = mergeCatalogWithDemo(LOCAL_BASE);
+      renderProyectos();
+    } else if (portal.mode === 'supabase') {
+      const sb = await ensureSupabase();
+      const { error } = await sb.from('web_proyectos').insert(row);
+      if (error) throw error;
+      await cargarRemoto();
+    }
+    $('#adm-proj-form').reset();
+    okEl.textContent = t('portal').projAdded;
+    await loadAdminData();
+  } catch (err) {
+    errEl.textContent = (err && err.message) || t('portal').projErr;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#adm-proj-list').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-toggle-pub]');
+  if (!btn || !canManageProjects(portal.rol)) return;
+  const slug = btn.dataset.togglePub;
+  const nextPub = btn.dataset.pub !== '1';
+  if (portal.mode === 'demo') {
+    const store = readDemoStore();
+    const base = portal.adminProjs.find(p => p.slug === slug);
+    if (!base) return;
+    store.projects = store.projects.filter(p => p.slug !== slug);
+    store.projects.push({ ...base, publicado: nextPub });
+    writeDemoStore(store);
+    PROY = mergeCatalogWithDemo(LOCAL_BASE);
+    renderProyectos();
+    await loadAdminData();
+  } else if (portal.mode === 'supabase') {
+    const sb = await ensureSupabase();
+    await sb.from('web_proyectos').update({ publicado: nextPub }).eq('slug', slug);
+    await cargarRemoto();
+    await loadAdminData();
+  }
+});
+
+$('#adm-msg-list').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-msg-st]');
+  if (!btn || !canManageProjects(portal.rol)) return;
+  const id = btn.dataset.msgId;
+  const nextSt = btn.dataset.msgSt;
+  if (portal.mode === 'demo') {
+    const store = readDemoStore();
+    const item = store.messages.find(m => String(m.id) === String(id));
+    if (item) { item.estado = nextSt; writeDemoStore(store); }
+    await loadAdminData();
+    await refreshClientMessages();
+  } else if (portal.mode === 'supabase') {
+    const sb = await ensureSupabase();
+    await sb.from('web_mensajes').update({ estado: nextSt }).eq('id', id);
+    await loadAdminData();
+  }
+});
+
+async function initPortal() {
+  const store = readDemoStore();
+  if (store.projects.length) {
+    PROY = mergeCatalogWithDemo(LOCAL_BASE);
+    renderProyectos();
+  }
+  if (store.session && isValidPortalRole(store.session.rol)) {
+    portal.mode = 'demo';
+    portal.rol = store.session.rol;
+    portal.userId = store.session.userId;
+    portal.nombre = store.session.nombre;
+    portal.email = store.session.email;
+    syncAuthUI();
+    await refreshClientMessages();
+    return;
+  }
+  syncAuthUI();
+  if (hasStoredSupabaseSession()) {
+    try {
+      const sb = await ensureSupabase();
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) await applySupabaseSession(data.session);
+    } catch (e) { /* queda público */ }
+  }
+}
 
 /* ===== 6b. Solar Flow: flotante contra tierra (modelo térmico) ===== */
 let solDia = null;
@@ -1252,14 +2090,17 @@ function articulo(p, i, usados) {
       const ext = href.startsWith('https://');
       return `<a class="btn${j ? '' : ' pri'}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc((lang === 'en' && e.en) || e.es || href)}${ext ? `<span class="sr-only">${t('newTabSr')}</span>` : ''}</a>`;
     }).join('');
-  const enlH = enl ? `<div class="enl">${enl}</div>` : '';
+  const moreBtn = `<button class="btn" type="button" data-more="${esc(p.slug)}" aria-expanded="false" aria-controls="more-${esc(p.slug)}">${esc(t('moreBtn'))}</button>`;
+  const enlH = `<div class="enl">${enl}${moreBtn}</div>`;
+  const moreTxt = tx(p, 'ficha_ampliada') || t('moreFallback');
+  const moreBox = `<div class="more-box" id="more-${esc(p.slug)}" hidden><h3>${esc(t('moreTitle'))}</h3><p>${esc(moreTxt)}</p><div><button class="btn pri sm" type="button" data-ask="${esc(p.slug)}">${esc(t('askProj'))}</button></div></div>`;
   const abre = `<section class="band pjx${i % 2 === 0 ? ' alt' : ''}" id="p-${esc(p.slug)}" data-tipo="${esc(p.tipo)}" data-esp="${esc(p.especialidad)}" data-estado="${esc(p.estado)}" ${oculto(p)}>`;
-  if (w === 'brazo') return `${abre}<div class="wrap"><div class="shead"><div>${meta}${ctxH}<h2>${tit}</h2></div><div><p class="lead">${res}</p>${skillsH}${enlH}</div></div>${img}${feat}${cif}<div class="slot" data-w="brazo"></div></div></section>`;
+  if (w === 'brazo') return `${abre}<div class="wrap"><div class="shead"><div>${meta}${ctxH}<h2>${tit}</h2></div><div><p class="lead">${res}</p>${skillsH}${enlH}${moreBox}</div></div>${img}${feat}${cif}<div class="slot" data-w="brazo"></div></div></section>`;
   let der = '', izqCif = cif, izqImg = '';
   if (w) { der = `<div class="slot" data-w="${w}"></div>`; izqImg = img; }
   else if (img) der = img;
   else if (cif) { der = `<div class="panel">${cif}</div>`; izqCif = ''; }
-  return `${abre}<div class="wrap ${der ? 'pgrid' : 'solo'}"><div>${meta}${ctxH}<h2>${tit}</h2><p class="lead">${res}</p>${skillsH}${izqImg}${feat}${izqCif}${enlH}</div>${der}</div></section>`;
+  return `${abre}<div class="wrap ${der ? 'pgrid' : 'solo'}"><div>${meta}${ctxH}<h2>${tit}</h2><p class="lead">${res}</p>${skillsH}${izqImg}${feat}${izqCif}${enlH}${moreBox}</div>${der}</div></section>`;
 }
 
 function aplicarFiltroEnSitio() {
@@ -1328,12 +2169,17 @@ function renderProyectos() {
 async function cargarRemoto() {
   if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY) return;
   try {
-    const cols = 'id,slug,orden,publicado,estado,widget,etiqueta_es,etiqueta_en,titulo_es,titulo_en,resumen_es,resumen_en,puntos_es,puntos_en,cifras,enlaces,imagen_url';
-    const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/web_proyectos?select=${cols}&publicado=eq.true&order=orden.asc,id.asc`, { headers: { apikey: CONFIG.SUPABASE_KEY, Accept: 'application/json' } });
+    const extCols = 'id,slug,orden,publicado,tipo,especialidad,contexto_es,contexto_en,ficha_ampliada_es,ficha_ampliada_en,habilidades,estado,widget,etiqueta_es,etiqueta_en,titulo_es,titulo_en,resumen_es,resumen_en,puntos_es,puntos_en,cifras,enlaces,imagen_url';
+    const baseCols = 'id,slug,orden,publicado,estado,widget,etiqueta_es,etiqueta_en,titulo_es,titulo_en,resumen_es,resumen_en,puntos_es,puntos_en,cifras,enlaces,imagen_url';
+    const headers = { apikey: CONFIG.SUPABASE_KEY, Accept: 'application/json' };
+    let r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/web_proyectos?select=${extCols}&publicado=eq.true&order=orden.asc,id.asc`, { headers });
+    if (!r.ok) {
+      r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/web_proyectos?select=${baseCols}&publicado=eq.true&order=orden.asc,id.asc`, { headers });
+    }
     if (!r.ok) return;
     const d = await r.json();
     if (Array.isArray(d) && d.length) {
-      const next = d.map(row => {
+      const next = mergeCatalogWithDemo(d.map(row => {
         const norm = normalizarProyecto(row);
         const local = LOCAL_BY_SLUG.get(norm.slug);
         if (!local) return norm;
@@ -1343,9 +2189,11 @@ async function cargarRemoto() {
           especialidad: row.especialidad ? norm.especialidad : local.especialidad,
           contexto_es: norm.contexto_es || local.contexto_es,
           contexto_en: norm.contexto_en || local.contexto_en,
+          ficha_ampliada_es: norm.ficha_ampliada_es || local.ficha_ampliada_es,
+          ficha_ampliada_en: norm.ficha_ampliada_en || local.ficha_ampliada_en,
           habilidades: norm.habilidades.length ? norm.habilidades : local.habilidades,
         };
-      });
+      }));
       if (JSON.stringify(next) !== JSON.stringify(PROY)) {
         PROY = next;
         renderProyectos();
